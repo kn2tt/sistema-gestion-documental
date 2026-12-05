@@ -1147,12 +1147,17 @@ function renderizarChecklist(items) {
                 const inputArchivo = document.createElement("input");
                 inputArchivo.type = "file";
                 inputArchivo.accept = ".jpg,.jpeg,.png,.webp";
+                inputArchivo.multiple = true;
                 inputArchivo.hidden = true;
 
                 inputArchivo.addEventListener("change", async () => {
-                    const archivo = inputArchivo.files[0];
+                    const archivos = Array.from(inputArchivo.files || []);
 
-                    if (archivo) {
+                    if (!archivos.length) {
+                        return;
+                    }
+
+                    for (const archivo of archivos) {
                         await subirEvidenciaItem(
                             itemId,
                             archivo,

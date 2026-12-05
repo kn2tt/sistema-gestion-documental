@@ -688,11 +688,9 @@ async function cargarUsuarios() {
             "usuariosTablaBody"
         );
 
-
     if (!tabla) {
         return;
     }
-
 
     try {
 
@@ -701,7 +699,6 @@ async function cargarUsuarios() {
                 `${API_URL}/usuarios/`
             );
 
-
         if (!respuesta.ok) {
 
             throw new Error(
@@ -709,7 +706,6 @@ async function cargarUsuarios() {
             );
 
         }
-
 
         const usuarios =
             await respuesta.json();
@@ -721,7 +717,6 @@ async function cargarUsuarios() {
         }
 
         tabla.innerHTML = "";
-
 
         usuarios.forEach(
             function (usuario) {
@@ -758,7 +753,6 @@ async function cargarUsuarios() {
 
                 };
 
-
                 const rol =
                     roles[usuario.rol] ||
                     {
@@ -766,22 +760,18 @@ async function cargarUsuarios() {
                         clase: ""
                     };
 
-
                 const estadoTexto =
                     usuario.activo
                         ? "Activo"
                         : "Inactivo";
-
 
                 const estadoClase =
                     usuario.activo
                         ? "success"
                         : "danger";
 
-
                 const fila =
                     document.createElement("tr");
-
 
                 /*
                  * USUARIO
