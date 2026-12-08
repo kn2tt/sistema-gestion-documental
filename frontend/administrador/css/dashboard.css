@@ -2032,3 +2032,37 @@ body {
         animation: none;
     }
 }
+
+
+/* =========================================
+   SIDEBAR: USUARIO Y CIERRE DE SESIÓN FIJOS
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .sidebar-brand {
+        flex-shrink: 0;
+    }
+
+    .sidebar-nav {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .sidebar-footer {
+        flex-shrink: 0;
+        padding-bottom: max(15px, env(safe-area-inset-bottom));
+        background: var(--dark);
+    }
+
+}

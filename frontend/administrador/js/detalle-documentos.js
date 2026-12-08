@@ -9,6 +9,20 @@ function apiFetch(url, opciones = {}) {
 
 const params = new URLSearchParams(window.location.search);
 const assignmentId = params.get("id");
+const origen = params.get("origen");
+
+// Ajustar el botón de regreso según el origen de navegación.
+const backLink = document.querySelector(".page-header .back-link");
+
+if (origen === "asignacion" && assignmentId) {
+    backLink.href =
+        `detalle-asignacion.html?id=${encodeURIComponent(assignmentId)}`;
+
+    backLink.innerHTML = `
+        <i class="bi bi-arrow-left"></i>
+        Volver a detalles de asignación
+    `;
+}
 
 let documentoActual = null;
 let estadoAsignacionActual = null;

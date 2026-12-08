@@ -3839,7 +3839,7 @@ function abrirDocumentoAsignacion() {
     }
 
     window.location.href =
-        `detalle-documentos.html?id=${encodeURIComponent(assignmentId)}`;
+        `detalle-documentos.html?id=${encodeURIComponent(assignmentId)}&origen=asignacion`;
 }
 
 document.getElementById("documentBtn")?.addEventListener(
@@ -3857,7 +3857,7 @@ document.getElementById("evidencesBtn")?.addEventListener("click", function () {
     }
 
     window.location.href =
-        `detalle-evidencias.html?id=${encodeURIComponent(assignmentId)}`;
+        `detalle-evidencias.html?id=${encodeURIComponent(assignmentId)}&origen=asignacion`;
 });
 
 
