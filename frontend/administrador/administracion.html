@@ -366,11 +366,41 @@
 
                             <thead>
                                 <tr>
-                                    <th>Usuario</th>
-                                    <th>Correo</th>
-                                    <th>Rol</th>
-                                    <th>Estado</th>
-                                    <th>Último acceso</th>
+                                    <th data-sort-column="user">
+                                        <button type="button" class="user-sort-button" data-user-sort="user">
+                                            Usuario
+                                            <i class="bi bi-arrow-up" aria-hidden="true"></i>
+                                        </button>
+                                    </th>
+
+                                    <th data-sort-column="email">
+                                        <button type="button" class="user-sort-button" data-user-sort="email">
+                                            Correo
+                                            <i class="bi bi-arrow-down-up" aria-hidden="true"></i>
+                                        </button>
+                                    </th>
+
+                                    <th data-sort-column="role">
+                                        <button type="button" class="user-sort-button" data-user-sort="role">
+                                            Rol
+                                            <i class="bi bi-arrow-down-up" aria-hidden="true"></i>
+                                        </button>
+                                    </th>
+
+                                    <th data-sort-column="status">
+                                        <button type="button" class="user-sort-button" data-user-sort="status">
+                                            Estado
+                                            <i class="bi bi-arrow-down-up" aria-hidden="true"></i>
+                                        </button>
+                                    </th>
+
+                                    <th data-sort-column="lastAccess">
+                                        <button type="button" class="user-sort-button" data-user-sort="lastAccess">
+                                            Último acceso
+                                            <i class="bi bi-arrow-down-up" aria-hidden="true"></i>
+                                        </button>
+                                    </th>
+
                                     <th></th>
                                 </tr>
                             </thead>

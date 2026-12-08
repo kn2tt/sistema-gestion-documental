@@ -537,6 +537,204 @@ function limpiarCampos(ids) {
    8. USUARIOS
    ========================================================= */
 
+/* ORDENAMIENTO DE LA TABLA DE USUARIOS */
+
+let ordenUsuarios = {
+    columna: "user",
+    criterio: "id",
+    direccion: "asc"
+};
+
+// Ciclo especial de la columna Usuario:
+// Nombre A-Z → Nombre Z-A → ID ascendente → ID descendente.
+let cicloOrdenUsuario = -1;
+
+const criteriosOrdenUsuario = [
+    { criterio: "name", direccion: "asc" },
+    { criterio: "name", direccion: "desc" },
+    { criterio: "id", direccion: "asc" },
+    { criterio: "id", direccion: "desc" }
+];
+
+const comparadorUsuarios = new Intl.Collator("es", {
+    sensitivity: "base",
+    numeric: true
+});
+
+
+function obtenerFechaOrdenamiento(valor) {
+
+    if (!valor) {
+        return null;
+    }
+
+    const fecha = new Date(
+        /(?:Z|[+-]\d{2}:\d{2})$/i.test(valor)
+            ? valor
+            : `${valor}Z`
+    );
+
+    return isNaN(fecha.getTime())
+        ? null
+        : fecha.getTime();
+}
+
+
+function ordenarTablaUsuarios() {
+
+    const tabla = document.getElementById("usuariosTablaBody");
+
+    if (!tabla) {
+        return;
+    }
+
+    const filas = Array.from(tabla.querySelectorAll("tr"));
+
+    const { criterio, direccion } = ordenUsuarios;
+
+    const factor = direccion === "asc" ? 1 : -1;
+
+    filas.sort((a, b) => {
+
+        const valorA = a.dataset[criterio];
+        const valorB = b.dataset[criterio];
+
+        // Los usuarios sin último acceso siempre quedan al final.
+        if (criterio === "lastAccess") {
+
+            const fechaA = valorA === ""
+                ? null
+                : Number(valorA);
+
+            const fechaB = valorB === ""
+                ? null
+                : Number(valorB);
+
+            // Los conectados siempre aparecen primero.
+            const conectadoA = a.dataset.online === "true";
+            const conectadoB = b.dataset.online === "true";
+
+            if (conectadoA !== conectadoB) {
+                return conectadoA ? -1 : 1;
+            }
+
+            // Los usuarios sin último acceso quedan al final
+            // dentro de su respectivo grupo.
+            if (fechaA === null && fechaB !== null) {
+                return 1;
+            }
+
+            if (fechaB === null && fechaA !== null) {
+                return -1;
+            }
+
+            if (fechaA === null && fechaB === null) {
+                return 0;
+            }
+
+            return (fechaA - fechaB) * factor;
+        }
+
+        // Ordenamiento numérico para el ID.
+        if (criterio === "id") {
+            return (Number(valorA) - Number(valorB)) * factor;
+        }
+
+        // Ordenamiento alfabético para nombre, correo y rol.
+        return comparadorUsuarios.compare(
+            valorA || "",
+            valorB || ""
+        ) * factor;
+    });
+
+    filas.forEach(fila => tabla.appendChild(fila));
+}
+
+
+function actualizarIndicadoresOrdenamiento() {
+
+    document.querySelectorAll("[data-user-sort]").forEach(boton => {
+
+        const columna = boton.dataset.userSort;
+        const icono = boton.querySelector("i");
+        const encabezado = boton.closest("th");
+
+        if (!icono || !encabezado) {
+            return;
+        }
+
+        const activo = ordenUsuarios.columna === columna;
+
+        encabezado.setAttribute(
+            "aria-sort",
+            activo
+                ? (ordenUsuarios.direccion === "asc"
+                    ? "ascending"
+                    : "descending")
+                : "none"
+        );
+
+        if (!activo) {
+            icono.className = "bi bi-arrow-down-up";
+            return;
+        }
+
+        icono.className = ordenUsuarios.direccion === "asc"
+            ? "bi bi-arrow-up"
+            : "bi bi-arrow-down";
+    });
+}
+
+
+function configurarOrdenamientoUsuarios() {
+
+    document.querySelectorAll("[data-user-sort]").forEach(boton => {
+
+        boton.addEventListener("click", function () {
+
+            const columna = this.dataset.userSort;
+
+            if (columna === "user") {
+
+                cicloOrdenUsuario =
+                    (cicloOrdenUsuario + 1) %
+                    criteriosOrdenUsuario.length;
+
+                const siguiente =
+                    criteriosOrdenUsuario[cicloOrdenUsuario];
+
+                ordenUsuarios = {
+                    columna: "user",
+                    criterio: siguiente.criterio,
+                    direccion: siguiente.direccion
+                };
+
+            } else {
+
+                if (ordenUsuarios.columna === columna) {
+
+                    ordenUsuarios.direccion =
+                        ordenUsuarios.direccion === "asc"
+                            ? "desc"
+                            : "asc";
+
+                } else {
+
+                    ordenUsuarios = {
+                        columna: columna,
+                        criterio: columna,
+                        direccion: "asc"
+                    };
+                }
+            }
+
+            ordenarTablaUsuarios();
+            actualizarIndicadoresOrdenamiento();
+        });
+    });
+
+    actualizarIndicadoresOrdenamiento();
+}
 
 /* FORMATEAR FECHA DEL ÚLTIMO ACCESO */
 
@@ -663,15 +861,33 @@ async function actualizarEstadosConexion() {
 
         usuarios.forEach(function (usuario) {
 
+            const fila = tabla.querySelector(
+                `tr[data-id="${usuario.id}"]`
+            );
+
             const celda = tabla.querySelector(
                 `.user-last-access[data-user-id="${usuario.id}"]`
             );
+
+            if (fila) {
+
+                fila.dataset.online = String(Boolean(usuario.online));
+
+                fila.dataset.lastAccess =
+                    obtenerFechaOrdenamiento(usuario.ultimo_acceso) ?? "";
+            }
 
             if (celda) {
                 renderizarAccesoUsuario(celda, usuario);
             }
 
         });
+
+        // Si el usuario está ordenando por último acceso,
+        // actualizar también la posición de las filas.
+        if (ordenUsuarios.columna === "lastAccess") {
+            ordenarTablaUsuarios();
+        }
 
     } catch (error) {
         // La actualización periódica no debe interrumpir el módulo.
@@ -772,6 +988,24 @@ async function cargarUsuarios() {
 
                 const fila =
                     document.createElement("tr");
+
+                fila.dataset.id = usuario.id;
+
+                fila.dataset.name =
+                    `${usuario.nombre} ${usuario.apellido}`;
+
+                fila.dataset.email = usuario.correo;
+
+                fila.dataset.role =
+                    roles[usuario.rol]?.texto || usuario.rol;
+
+                fila.dataset.status =
+                    usuario.activo ? "Activo" : "Inactivo";
+
+                fila.dataset.online = String(Boolean(usuario.online));
+
+                fila.dataset.lastAccess =
+                    obtenerFechaOrdenamiento(usuario.ultimo_acceso) ?? "";
 
                 /*
                  * USUARIO
@@ -1108,6 +1342,8 @@ async function cargarUsuarios() {
 
             }
         );
+
+        ordenarTablaUsuarios();
 
     } catch (error) {
 
@@ -13580,6 +13816,8 @@ document
 /* =========================================================
    20. INICIALIZACIÓN
    ========================================================= */
+
+configurarOrdenamientoUsuarios();
 
 cargarUsuarios();
 cargarClientes();

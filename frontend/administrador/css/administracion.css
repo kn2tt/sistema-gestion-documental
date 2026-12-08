@@ -2948,3 +2948,51 @@
         flex-basis: 34px;
     }
 }
+
+/* =========================================
+   ORDENAMIENTO DE LA TABLA DE USUARIOS
+   ========================================= */
+
+#panel-usuarios .admin-table th[data-sort-column] {
+    white-space: nowrap;
+}
+
+#panel-usuarios .user-sort-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+#panel-usuarios .user-sort-button:hover {
+    color: #2563eb;
+}
+
+#panel-usuarios .user-sort-button:focus-visible {
+    outline: 2px solid rgba(37, 99, 235, 0.35);
+    outline-offset: 4px;
+    border-radius: 3px;
+}
+
+#panel-usuarios .user-sort-button i {
+    font-size: 11px;
+    color: #94a3b8;
+    transition: color 0.2s ease;
+}
+
+#panel-usuarios .user-sort-button:hover i {
+    color: #2563eb;
+}
+
+#panel-usuarios .user-sort-button i.bi-arrow-up,
+#panel-usuarios .user-sort-button i.bi-arrow-down {
+    color: #2563eb;
+}
