@@ -71,3 +71,26 @@ def marcar_como_leida(
     return {
         "mensaje": "Notificación marcada como leída.",
     }
+
+
+@router.delete("/{notificacion_id}")
+def eliminar_notificacion(
+    notificacion_id: int,
+    db: Session = Depends(get_db),
+    usuario: User = Depends(get_current_user),
+):
+    resultado = NotificationService.eliminar(
+        db=db,
+        notificacion_id=notificacion_id,
+        usuario_id=usuario.id,
+    )
+
+    if not resultado:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="La notificación no existe.",
+        )
+
+    return {
+        "mensaje": "Notificación eliminada correctamente.",
+    }

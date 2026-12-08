@@ -296,3 +296,26 @@ class NotificationService:
 
         return creadas
 
+
+    @staticmethod
+    def eliminar(
+        db: Session,
+        notificacion_id: int,
+        usuario_id: int,
+    ) -> bool:
+        notificacion = db.execute(
+            select(Notification).where(
+                Notification.id == notificacion_id,
+                Notification.usuario_id == usuario_id,
+            )
+        ).scalar_one_or_none()
+
+        if notificacion is None:
+            return False
+
+        db.delete(notificacion)
+        db.commit()
+
+        return True
+
+

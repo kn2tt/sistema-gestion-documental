@@ -1,3 +1,4 @@
+
 (function () {
     "use strict";
 
@@ -6,7 +7,8 @@
     if (!logoutButton) return;
 
     const API_URL = (
-        logoutButton.dataset.apiUrl || "https://sistema-gestion-documental-dtnr.onrender.com"
+        logoutButton.dataset.apiUrl ||
+        "https://sistema-gestion-documental-dtnr.onrender.com"
     ).replace(/\/$/, "");
 
     const rutaActual = window.location.pathname;
@@ -33,15 +35,12 @@
 
     const topbarRight = document.querySelector(".topbar-right");
 
-    // Si la página no tiene barra superior, no continuar.
     if (!topbarRight) return;
 
-    // Buscar si ya existe el botón.
     let botonNotificaciones = topbarRight.querySelector(
         ".notification-button"
     );
 
-    // Crear la campana si todavía no existe.
     if (!botonNotificaciones) {
         botonNotificaciones = document.createElement("button");
 
@@ -72,21 +71,18 @@
     }
 
     // =========================================
-    // CONTENEDOR DEL CENTRO DE NOTIFICACIONES
+    // CONTENEDOR
     // =========================================
 
-    // Comprobar si la campana ya está dentro de un contenedor.
     let notificationWrapper = botonNotificaciones.closest(
         ".notification-center-wrapper"
     );
 
-    // Si todavía no existe, crearlo.
     if (!notificationWrapper) {
         notificationWrapper = document.createElement("div");
 
         notificationWrapper.className = "notification-center-wrapper";
 
-        // Utilizar el padre real de la campana.
         const padreBoton = botonNotificaciones.parentNode;
 
         padreBoton.insertBefore(
@@ -115,7 +111,10 @@
     panel.className = "notification-center-panel";
     panel.hidden = true;
 
-    panel.setAttribute("aria-label", "Centro de notificaciones");
+    panel.setAttribute(
+        "aria-label",
+        "Centro de notificaciones"
+    );
 
     panel.innerHTML = `
         <div class="notification-center-header">
@@ -153,6 +152,7 @@
 
     const lista = panel.querySelector("#notificationList");
     const vacio = panel.querySelector("#notificationEmpty");
+
     const botonMarcarTodas = panel.querySelector(
         "#notificationReadAll"
     );
@@ -262,10 +262,228 @@
     }
 
     // =========================================
-    // RENDERIZAR NOTIFICACIONES
+    // ELIMINAR NOTIFICACIÓN
+    // =========================================
+
+    async function eliminarNotificacion(item, elemento) {
+        if (elemento.classList.contains("is-removing")) {
+            return;
+        }
+
+        const boton = elemento.querySelector(
+            ".notification-center-item"
+        );
+
+        if (boton) {
+            boton.disabled = true;
+        }
+
+        try {
+            const resultado = await solicitar(
+                `/notificaciones/${item.id}`,
+                {
+                    method: "DELETE"
+                }
+            );
+
+            if (!resultado) {
+                throw new Error(
+                    "No se pudo validar tu sesión."
+                );
+            }
+
+            elemento.classList.add("is-removing");
+
+            notificacionesActuales = notificacionesActuales.filter(
+                notificacion => notificacion.id !== item.id
+            );
+
+            window.setTimeout(async function () {
+                await cargarNotificaciones();
+
+                if (!panel.hidden) {
+                    renderizarNotificaciones(
+                        notificacionesActuales
+                    );
+                }
+            }, 230);
+
+        } catch (error) {
+            console.error(
+                "No se pudo eliminar la notificación:",
+                error
+            );
+
+            elemento.classList.remove("is-removing");
+
+            elemento.classList.remove("is-deleting");
+
+            if (boton) {
+                boton.style.transform = "";
+                boton.style.transition = "";
+            }
+
+            if (boton) {
+                boton.disabled = false;
+            }
+
+            elemento.classList.add("delete-error");
+
+            window.setTimeout(function () {
+                elemento.classList.remove("delete-error");
+            }, 500);
+        }
+    }
+
+    // =========================================
+    // GESTO DE DESLIZAMIENTO
+    // =========================================
+
+    function configurarDeslizamiento(boton, elemento, item) {
+        let inicioX = 0;
+        let inicioY = 0;
+        let desplazamientoX = 0;
+        let arrastrando = false;
+        let gestoHorizontal = false;
+        let ignorarClick = false;
+        let pointerId = null;
+
+        const distanciaEliminar = 90;
+        const desplazamientoMaximo = 120;
+
+        boton.addEventListener("pointerdown", function (evento) {
+            if (evento.button !== 0 && evento.pointerType === "mouse") {
+                return;
+            }
+
+            if (elemento.classList.contains("is-deleting")) {
+                return;
+            }
+
+            inicioX = evento.clientX;
+            inicioY = evento.clientY;
+
+            desplazamientoX = 0;
+            arrastrando = true;
+            gestoHorizontal = false;
+            pointerId = evento.pointerId;
+
+            boton.classList.add("is-dragging");
+
+            try {
+                boton.setPointerCapture(pointerId);
+            } catch (_) {
+                // Algunos navegadores pueden no permitir capturar el puntero.
+            }
+        });
+
+        boton.addEventListener("pointermove", function (evento) {
+            if (!arrastrando || evento.pointerId !== pointerId) {
+                return;
+            }
+
+            const diferenciaX = evento.clientX - inicioX;
+            const diferenciaY = evento.clientY - inicioY;
+
+            if (
+                !gestoHorizontal &&
+                Math.abs(diferenciaX) > 8 &&
+                Math.abs(diferenciaX) > Math.abs(diferenciaY)
+            ) {
+                gestoHorizontal = true;
+            }
+
+            if (!gestoHorizontal) return;
+
+            desplazamientoX = Math.max(
+                -desplazamientoMaximo,
+                Math.min(0, diferenciaX)
+            );
+
+            boton.style.transform = (
+                `translateX(${desplazamientoX}px)`
+            );
+
+            boton.style.transition = "none";
+
+            if (evento.cancelable) {
+                evento.preventDefault();
+            }
+        });
+
+        function finalizarGesto(evento) {
+            if (!arrastrando || evento.pointerId !== pointerId) {
+                return;
+            }
+
+            arrastrando = false;
+
+            boton.classList.remove("is-dragging");
+            boton.style.transition = "";
+
+            if (
+                gestoHorizontal &&
+                Math.abs(desplazamientoX) >= distanciaEliminar
+            ) {
+                ignorarClick = true;
+
+                boton.style.transform = (
+                    "translateX(-120%)"
+                );
+
+                elemento.classList.add("is-deleting");
+
+                eliminarNotificacion(item, elemento);
+
+            } else {
+                boton.style.transform = "";
+
+                if (gestoHorizontal) {
+                    ignorarClick = true;
+
+                    window.setTimeout(function () {
+                        ignorarClick = false;
+                    }, 350);
+                }
+            }
+
+            pointerId = null;
+            desplazamientoX = 0;
+        }
+
+        boton.addEventListener("pointerup", finalizarGesto);
+        boton.addEventListener("pointercancel", finalizarGesto);
+
+        boton.addEventListener("click", function (evento) {
+            if (ignorarClick) {
+                evento.preventDefault();
+                evento.stopPropagation();
+
+                ignorarClick = false;
+            }
+        }, true);
+    }
+
+    // =========================================
+    // CREAR ELEMENTO
     // =========================================
 
     function crearElementoNotificacion(item) {
+        const elemento = document.createElement("div");
+
+        elemento.className = "notification-center-swipe";
+
+        const accionEliminar = document.createElement("div");
+
+        accionEliminar.className = (
+            "notification-center-delete-action"
+        );
+
+        accionEliminar.innerHTML = `
+            <i class="bi bi-trash3"></i>
+            <span>Eliminar</span>
+        `;
+
         const boton = document.createElement("button");
 
         boton.type = "button";
@@ -308,7 +526,20 @@
             indicador
         );
 
+        configurarDeslizamiento(
+            boton,
+            elemento,
+            item
+        );
+
         boton.addEventListener("click", async function () {
+            if (
+                elemento.classList.contains("is-deleting") ||
+                elemento.classList.contains("is-removing")
+            ) {
+                return;
+            }
+
             try {
                 if (!item.leida) {
                     await solicitar(
@@ -328,8 +559,17 @@
             window.location.href = obtenerDestino(item);
         });
 
-        return boton;
+        elemento.append(
+            accionEliminar,
+            boton
+        );
+
+        return elemento;
     }
+
+    // =========================================
+    // RENDERIZAR NOTIFICACIONES
+    // =========================================
 
     function renderizarNotificaciones(items) {
         lista.replaceChildren();

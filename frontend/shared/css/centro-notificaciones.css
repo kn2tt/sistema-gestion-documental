@@ -346,3 +346,112 @@
         animation: none;
     }
 }
+
+
+/* =========================================
+   DESLIZAMIENTO PARA ELIMINAR
+   ========================================= */
+
+.notification-center-swipe {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #dc2626;
+}
+
+/* Fondo de la acción eliminar */
+
+.notification-center-delete-action {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+
+    width: 104px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    background: #dc2626;
+    color: #ffffff;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.notification-center-delete-action i {
+    font-size: 19px;
+}
+
+/* Elemento desplazable */
+
+.notification-center-swipe .notification-center-item {
+    position: relative;
+    z-index: 1;
+
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+
+    will-change: transform;
+    transition: transform 0.22s ease;
+}
+
+/* Mientras se desliza */
+
+.notification-center-swipe .notification-center-item.is-dragging {
+    transition: none;
+    cursor: grabbing;
+}
+
+/* Evitar selección de texto durante el gesto */
+
+.notification-center-swipe .notification-center-item * {
+    pointer-events: none;
+}
+
+/* Animación de eliminación */
+
+.notification-center-swipe.is-removing {
+    animation: notificationRemove 0.22s ease forwards;
+    pointer-events: none;
+}
+
+@keyframes notificationRemove {
+    from {
+        max-height: 100px;
+        opacity: 1;
+    }
+
+    to {
+        max-height: 0;
+        opacity: 0;
+    }
+}
+
+/* Estado de error */
+
+.notification-center-swipe.delete-error {
+    animation: notificationDeleteError 0.35s ease;
+}
+
+@keyframes notificationDeleteError {
+    0%, 100% {
+        background: transparent;
+    }
+
+    50% {
+        background: rgba(220, 38, 38, 0.12);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .notification-center-swipe .notification-center-item,
+    .notification-center-swipe.is-removing {
+        animation: none;
+        transition: none;
+    }
+}
