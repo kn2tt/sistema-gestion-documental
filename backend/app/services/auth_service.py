@@ -48,6 +48,7 @@ class AuthService:
         password: str,
         client_ip: str,
         previous_token: str | None = None,
+        remember_me: bool = False,
     ) -> tuple[User, str, str]:
 
         correo = correo.strip().lower()
@@ -141,14 +142,22 @@ class AuthService:
             session_token = secrets.token_urlsafe(32)
             csrf_token = secrets.token_urlsafe(32)
 
+            # Determinar la duración de la sesión.
+            if remember_me:
+                session_expiration = now + timedelta(
+                    days=settings.SESSION_REMEMBER_DAYS
+                )
+            else:
+                session_expiration = now + timedelta(
+                    hours=settings.SESSION_TTL_HOURS
+                )
+
             user_session = UserSession(
                 user_id=user.id,
                 token_hash=self.hash_token(session_token),
                 csrf_token_hash=self.hash_token(csrf_token),
                 created_at=now,
-                expires_at=now + timedelta(
-                    hours=settings.SESSION_TTL_HOURS
-                ),
+                expires_at=session_expiration,
                 last_activity_at=now,
             )
 

@@ -8,6 +8,7 @@ const correoInput = document.getElementById("correo");
 const loginForm = document.getElementById("loginForm");
 const loginMessage = document.getElementById("loginMessage");
 const loginButton = document.getElementById("loginButton");
+const rememberInput = document.getElementById("remember");
 
 let temporizadorBloqueo = null;
 let bloqueoActivo = false;
@@ -187,7 +188,8 @@ loginForm.addEventListener("submit", async function (event) {
             credentials: "include",
             body: JSON.stringify({
                 correo: correo,
-                password: passwordValue
+                password: passwordValue,
+                remember_me: rememberInput.checked
             })
         });
 

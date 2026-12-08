@@ -39,6 +39,7 @@ router = APIRouter(
 def configurar_cookie(
     response: Response,
     token: str,
+    remember_me: bool = False,
 ) -> None:
 
     same_site = settings.SESSION_COOKIE_SAMESITE.lower()
@@ -53,15 +54,23 @@ def configurar_cookie(
             "SameSite=None requiere SESSION_COOKIE_SECURE=True."
         )
 
-    response.set_cookie(
-        key=settings.SESSION_COOKIE_NAME,
-        value=token,
-        max_age=settings.SESSION_TTL_HOURS * 60 * 60,
-        httponly=True,
-        secure=settings.SESSION_COOKIE_SECURE,
-        samesite=same_site,
-        path="/",
-    )
+    cookie_options = {
+        "key": settings.SESSION_COOKIE_NAME,
+        "value": token,
+        "httponly": True,
+        "secure": settings.SESSION_COOKIE_SECURE,
+        "samesite": same_site,
+        "path": "/",
+    }
+
+    # Solo crear una cookie persistente si el usuario
+    # seleccionó la opción Recordarme.
+    if remember_me:
+        cookie_options["max_age"] = (
+            settings.SESSION_REMEMBER_DAYS * 24 * 60 * 60
+        )
+
+    response.set_cookie(**cookie_options)
 
 
 @router.post(
@@ -93,6 +102,7 @@ def iniciar_sesion(
             password=data.password,
             client_ip=client_ip,
             previous_token=previous_token,
+            remember_me=data.remember_me,
         )
 
     except AuthenticationLockedError as error:
@@ -111,7 +121,11 @@ def iniciar_sesion(
             detail=str(error),
         )
 
-    configurar_cookie(response, session_token)
+    configurar_cookie(
+        response,
+        session_token,
+        remember_me=data.remember_me,
+    )
 
     return LoginResponse(
         usuario=user,

@@ -13,6 +13,7 @@ class Settings(BaseSettings):
 
     SESSION_COOKIE_NAME: str = "sgd_session"
     SESSION_TTL_HOURS: int = 8
+    SESSION_REMEMBER_DAYS: int = 7
     SESSION_COOKIE_SECURE: bool = False
     SESSION_COOKIE_SAMESITE: str = "lax"
 

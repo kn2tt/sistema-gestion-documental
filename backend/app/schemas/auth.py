@@ -6,6 +6,7 @@ from app.schemas.user import UserResponse
 class LoginRequest(BaseModel):
     correo: EmailStr
     password: str
+    remember_me: bool = False
 
 
 class LoginResponse(BaseModel):
