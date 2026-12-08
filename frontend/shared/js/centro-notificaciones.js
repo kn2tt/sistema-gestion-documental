@@ -1,4 +1,3 @@
-
 (function () {
     "use strict";
 
@@ -158,6 +157,7 @@
     );
 
     let notificacionesActuales = [];
+    let noLeidasActuales = 0;
 
     // =========================================
     // UTILIDADES
@@ -270,6 +270,12 @@
             return;
         }
 
+        const indiceOriginal = notificacionesActuales.findIndex(
+            notificacion => notificacion.id === item.id
+        );
+
+        if (indiceOriginal === -1) return;
+
         const boton = elemento.querySelector(
             ".notification-center-item"
         );
@@ -277,6 +283,39 @@
         if (boton) {
             boton.disabled = true;
         }
+
+        // =====================================
+        // ACTUALIZACIÓN VISUAL INMEDIATA
+        // =====================================
+
+        elemento.classList.add("is-removing");
+
+        notificacionesActuales.splice(indiceOriginal, 1);
+
+        if (!item.leida) {
+            noLeidasActuales = Math.max(
+                0,
+                noLeidasActuales - 1
+            );
+        }
+
+        actualizarIndicador(noLeidasActuales);
+
+        vacio.hidden = notificacionesActuales.length > 0;
+        lista.hidden = notificacionesActuales.length === 0;
+
+        botonMarcarTodas.hidden = !notificacionesActuales.some(
+            notificacion => !notificacion.leida
+        );
+
+        // Retirar el elemento después de su animación.
+        window.setTimeout(function () {
+            elemento.remove();
+        }, 230);
+
+        // =====================================
+        // ELIMINACIÓN EN EL SERVIDOR
+        // =====================================
 
         try {
             const resultado = await solicitar(
@@ -292,46 +331,40 @@
                 );
             }
 
-            elemento.classList.add("is-removing");
-
-            notificacionesActuales = notificacionesActuales.filter(
-                notificacion => notificacion.id !== item.id
-            );
-
-            window.setTimeout(async function () {
-                await cargarNotificaciones();
-
-                if (!panel.hidden) {
-                    renderizarNotificaciones(
-                        notificacionesActuales
-                    );
-                }
-            }, 230);
-
         } catch (error) {
             console.error(
                 "No se pudo eliminar la notificación:",
                 error
             );
 
-            elemento.classList.remove("is-removing");
+            // =================================
+            // RESTAURAR SI FALLA EL SERVIDOR
+            // =================================
 
-            elemento.classList.remove("is-deleting");
+            const yaExiste = notificacionesActuales.some(
+                notificacion => notificacion.id === item.id
+            );
 
-            if (boton) {
-                boton.style.transform = "";
-                boton.style.transition = "";
+            if (!yaExiste) {
+                notificacionesActuales.splice(
+                    Math.min(
+                        indiceOriginal,
+                        notificacionesActuales.length
+                    ),
+                    0,
+                    item
+                );
+
+                if (!item.leida) {
+                    noLeidasActuales++;
+                }
             }
 
-            if (boton) {
-                boton.disabled = false;
-            }
+            actualizarIndicador(noLeidasActuales);
 
-            elemento.classList.add("delete-error");
-
-            window.setTimeout(function () {
-                elemento.classList.remove("delete-error");
-            }, 500);
+            renderizarNotificaciones(
+                notificacionesActuales
+            );
         }
     }
 
@@ -356,7 +389,7 @@
                 return;
             }
 
-            if (elemento.classList.contains("is-deleting")) {
+            if (elemento.classList.contains("is-removing")) {
                 return;
             }
 
@@ -395,6 +428,8 @@
 
             if (!gestoHorizontal) return;
 
+            elemento.classList.add("is-swiping");
+
             desplazamientoX = Math.max(
                 -desplazamientoMaximo,
                 Math.min(0, diferenciaX)
@@ -419,6 +454,8 @@
             arrastrando = false;
 
             boton.classList.remove("is-dragging");
+            elemento.classList.remove("is-swiping");
+
             boton.style.transition = "";
 
             if (
@@ -534,7 +571,6 @@
 
         boton.addEventListener("click", async function () {
             if (
-                elemento.classList.contains("is-deleting") ||
                 elemento.classList.contains("is-removing")
             ) {
                 return;
@@ -609,9 +645,11 @@
                 ? resultado.items
                 : [];
 
-            actualizarIndicador(
+            noLeidasActuales = Number(
                 resultado.no_leidas || 0
             );
+
+            actualizarIndicador(noLeidasActuales);
 
             if (!panel.hidden) {
                 renderizarNotificaciones(
