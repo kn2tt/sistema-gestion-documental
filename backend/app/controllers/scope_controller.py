@@ -134,15 +134,9 @@ def eliminar_alcance(
         ScopeService(db).delete(scope_id)
 
     except ValueError as error:
-        mensaje = str(error)
-
-        codigo = (
-            status.HTTP_404_NOT_FOUND
-            if mensaje == "El alcance no existe."
-            else status.HTTP_409_CONFLICT
-        )
-
         raise HTTPException(
-            status_code=codigo,
-            detail=mensaje
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=str(error)
         )
+
+    return None

@@ -1,4 +1,3 @@
-from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.models.scope import Scope
@@ -102,10 +101,4 @@ class ScopeService:
         if scope is None:
             raise ValueError("El alcance no existe.")
 
-        try:
-            self.repository.delete(scope)
-        except IntegrityError:
-            raise ValueError(
-                "No se puede eliminar el alcance porque está relacionado "
-                "con otros registros."
-            )
+        self.repository.delete(scope)

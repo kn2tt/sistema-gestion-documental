@@ -1,6 +1,9 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi import Depends
+from fastapi import Request
+from fastapi.responses import JSONResponse
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy import text
 
 from fastapi import HTTPException
@@ -105,6 +108,48 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan,
 )
+
+
+@app.exception_handler(IntegrityError)
+async def manejar_error_integridad(
+    request: Request,
+    exc: IntegrityError,
+):
+    error_original = exc.orig
+
+    codigo_error = (
+        getattr(error_original, "sqlstate", None)
+        or getattr(error_original, "pgcode", None)
+    )
+
+    # Error de clave foránea en PostgreSQL.
+    if codigo_error == "23503":
+
+        if request.method == "DELETE":
+            mensaje = (
+                "No se puede eliminar este registro porque tiene "
+                "información relacionada. Primero elimina o reasigna "
+                "los registros asociados."
+            )
+        else:
+            mensaje = (
+                "No se puede completar la operación porque existen "
+                "referencias a registros que no están disponibles."
+            )
+
+    else:
+        mensaje = (
+            "No se pudo completar la operación debido a un conflicto "
+            "con los datos existentes."
+        )
+
+    return JSONResponse(
+        status_code=409,
+        content={
+            "detail": mensaje
+        },
+    )
+
 
 app.add_middleware(
     CORSMiddleware,

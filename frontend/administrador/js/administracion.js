@@ -6309,19 +6309,11 @@ document.getElementById(
 
 
             if (!respuesta.ok) {
-
-                let resultado = null;
-
-                try {
-                    resultado =
-                        await respuesta.json();
-                } catch (error) {
-                    resultado = null;
-                }
-
                 throw new Error(
-                    resultado?.detail ||
-                    "No se pudo eliminar el proyecto."
+                    await obtenerMensajeError(
+                        respuesta,
+                        "No se pudo eliminar el proyecto."
+                    )
                 );
             }
 
@@ -7656,19 +7648,11 @@ document.getElementById(
                 );
 
             if (!respuesta.ok) {
-
-                let resultado = null;
-
-                try {
-                    resultado =
-                        await respuesta.json();
-                } catch (error) {
-                    resultado = null;
-                }
-
                 throw new Error(
-                    resultado?.detail ||
-                    "No se pudo eliminar el site."
+                    await obtenerMensajeError(
+                        respuesta,
+                        "No se pudo eliminar el site."
+                    )
                 );
             }
 
@@ -8802,13 +8786,11 @@ document.getElementById(
                 );
 
             if (!respuesta.ok) {
-
-                const error =
-                    await respuesta.json();
-
                 throw new Error(
-                    error.detail ||
-                    "No se pudo eliminar el tipo de documento."
+                    await obtenerMensajeError(
+                        respuesta,
+                        "No se pudo eliminar el tipo de documento."
+                    )
                 );
             }
 
@@ -12318,12 +12300,11 @@ document.getElementById(
                 );
 
             if (!respuesta.ok) {
-                const error =
-                    await respuesta.json();
-
                 throw new Error(
-                    error.detail ||
-                    "No se pudo eliminar el alcance."
+                    await obtenerMensajeError(
+                        respuesta,
+                        "No se pudo eliminar el alcance."
+                    )
                 );
             }
 
