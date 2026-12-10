@@ -1,4 +1,3 @@
-
 const API_URL = "http://127.0.0.1:8000";
 
 // Elementos del formulario
@@ -29,6 +28,20 @@ function mostrarMensaje(mensaje, tipo = "error") {
     loginMessage.className = "login-message";
     loginMessage.textContent = mensaje;
     loginMessage.classList.add(tipo);
+}
+
+// Mostrar aviso cuando el usuario llega por expiración de sesión.
+const parametrosURL = new URLSearchParams(window.location.search);
+
+const sesionExpirada =
+    parametrosURL.get("expired") === "1" ||
+    sessionStorage.getItem("session_expired") === "1";
+
+if (sesionExpirada) {
+    mostrarMensaje(
+        "Tu sesión ha expirado por seguridad. Inicia sesión nuevamente para continuar.",
+        "error"
+    );
 }
 
 // Restaurar botón
@@ -118,6 +131,80 @@ function iniciarBloqueo(segundos) {
     );
 }
 
+// Obtener la pantalla de destino según el rol del usuario.
+function obtenerDestinoPorRol(rol) {
+
+    const destinosPorRol = {
+        administrador: "administrador/dashboard.html",
+        tecnico: "tecnico/asignaciones.html",
+        documentador: "documentador/asignaciones.html"
+    };
+
+    // Obtener la ruta base de la aplicación.
+    // Ejemplo: /frontend/index.html -> /frontend
+    const basePath = window.location.pathname
+        .replace(/\/index\.html$/i, "")
+        .replace(/\/$/, "");
+
+    // Construir los prefijos permitidos según la ubicación real.
+    const prefijosPorRol = {
+        administrador: `${basePath}/administrador/`,
+        tecnico: `${basePath}/tecnico/`,
+        documentador: `${basePath}/documentador/`
+    };
+
+    const rolNormalizado = rol?.toLowerCase();
+
+    const destinoPredeterminado = destinosPorRol[rolNormalizado];
+    const prefijoPermitido = prefijosPorRol[rolNormalizado];
+
+    if (!destinoPredeterminado || !prefijoPermitido) {
+        return null;
+    }
+
+    const rutaGuardada = sessionStorage.getItem("return_after_login");
+
+    // Limpiar los datos temporales después de recuperar la ruta.
+    sessionStorage.removeItem("return_after_login");
+    sessionStorage.removeItem("session_expired");
+
+    if (!rutaGuardada) {
+        return `${basePath}/${destinoPredeterminado}`;
+    }
+
+    try {
+        const destino = new URL(
+            rutaGuardada,
+            window.location.origin
+        );
+
+        // Evitar redirecciones hacia otros dominios.
+        if (destino.origin !== window.location.origin) {
+            return `${basePath}/${destinoPredeterminado}`;
+        }
+
+        // Evitar acceder a módulos de otro rol.
+        if (!destino.pathname.startsWith(prefijoPermitido)) {
+            return `${basePath}/${destinoPredeterminado}`;
+        }
+
+        // Conservar la ruta, los parámetros y el fragmento.
+        return (
+            destino.pathname +
+            destino.search +
+            destino.hash
+        );
+
+    } catch (error) {
+        console.error(
+            "No se pudo recuperar la página anterior:",
+            error
+        );
+
+        return `${basePath}/${destinoPredeterminado}`;
+    }
+}
+
 // Comprobar si ya existe una sesión
 async function comprobarSesion() {
     try {
@@ -126,31 +213,31 @@ async function comprobarSesion() {
             credentials: "include"
         });
 
+        if (response.status === 401) {
+            return;
+        }
+
         if (!response.ok) {
+            console.warn(
+                "No se pudo comprobar la sesión:",
+                response.status
+            );
             return;
         }
 
         const data = await response.json();
 
-        const rol = data.rol?.toLowerCase();
+        const destino = obtenerDestinoPorRol(data.rol);
 
-        if (rol === "administrador") {
-            window.location.href = "administrador/dashboard.html";
-            return;
-        }
-
-        if (rol === "tecnico") {
-            window.location.href = "tecnico/asignaciones.html";
-            return;
-        }
-
-        if (rol === "documentador") {
-            window.location.href = "documentador/asignaciones.html";
-            return;
+        if (destino) {
+            window.location.replace(destino);
         }
 
     } catch (error) {
-        console.error("No se pudo comprobar la sesión:", error);
+        console.error(
+            "No se pudo comprobar la sesión:",
+            error
+        );
     }
 }
 
@@ -230,20 +317,10 @@ loginForm.addEventListener("submit", async function (event) {
             return;
         }
 
-        const rol = usuario.rol?.toLowerCase();
+        const destino = obtenerDestinoPorRol(usuario.rol);
 
-        if (rol === "administrador") {
-            window.location.href = "administrador/dashboard.html";
-            return;
-        }
-
-        if (rol === "tecnico") {
-            window.location.href = "tecnico/asignaciones.html";
-            return;
-        }
-
-        if (rol === "documentador") {
-            window.location.href = "documentador/asignaciones.html";
+        if (destino) {
+            window.location.replace(destino);
             return;
         }
 

@@ -22,6 +22,97 @@
     let cerrandoSesion = false;
     let intervaloActividad = null;
 
+    let redirigiendoPorExpiracion = false;
+
+    // Guardar la pantalla actual y regresar al login.
+    function redirigirPorSesionExpirada() {
+        if (cerrandoSesion || redirigiendoPorExpiracion) return;
+
+        redirigiendoPorExpiracion = true;
+        clearInterval(intervaloActividad);
+
+        const rutaActual =
+            window.location.pathname +
+            window.location.search +
+            window.location.hash;
+
+        const coincidencia = window.location.pathname.match(
+            /\/(administrador|tecnico|documentador)\//
+        );
+
+        if (coincidencia) {
+            const posicion = coincidencia.index;
+            const basePath = window.location.pathname.substring(0, posicion);
+            const rutaPermitida = [
+                `${basePath}/administrador/`,
+                `${basePath}/tecnico/`,
+                `${basePath}/documentador/`
+            ];
+
+            const rutaValida = rutaPermitida.some(
+                prefijo => window.location.pathname.startsWith(prefijo)
+            );
+
+            if (rutaValida) {
+                sessionStorage.setItem("return_after_login", rutaActual);
+            }
+        }
+
+        sessionStorage.setItem("session_expired", "1");
+
+        const urlLogin = new URL(LOGIN_URL, window.location.href);
+        urlLogin.searchParams.set("expired", "1");
+
+        window.location.replace(urlLogin.href);
+    }
+
+
+    // Interceptar respuestas 401 de las peticiones a la API.
+    const fetchOriginal = window.fetch.bind(window);
+
+    window.fetch = async function (...args) {
+
+        const respuesta = await fetchOriginal(...args);
+
+        if (
+            respuesta.status === 401 &&
+            !cerrandoSesion
+        ) {
+            try {
+                const entrada = args[0];
+
+                const urlOriginal = entrada instanceof Request
+                    ? entrada.url
+                    : entrada instanceof URL
+                        ? entrada.href
+                        : entrada;
+
+                const urlPeticion = new URL(
+                    urlOriginal,
+                    window.location.href
+                );
+
+                const origenAPI = new URL(
+                    API_URL,
+                    window.location.href
+                ).origin;
+
+                if (urlPeticion.origin === origenAPI) {
+                    redirigirPorSesionExpirada();
+                }
+
+            } catch (error) {
+                console.error(
+                    "No se pudo comprobar la sesión:",
+                    error
+                );
+            }
+        }
+
+        return respuesta;
+    };
+
+
     async function registrarActividad() {
 
         if (cerrandoSesion) {
@@ -30,16 +121,11 @@
 
         try {
 
-            const respuesta = await fetch(`${API_URL}/auth/me`, {
+            await fetch(`${API_URL}/auth/me`, {
                 method: "GET",
                 credentials: "include",
                 cache: "no-store"
             });
-
-            // Si la sesión expiró, detener las señales.
-            if (respuesta.status === 401) {
-                clearInterval(intervaloActividad);
-            }
 
         } catch (error) {
             // No mostrar notificaciones por fallos temporales.
@@ -232,6 +318,11 @@
                 throw new Error("No se pudo cerrar la sesión.");
             }
 
+            // Limpiar cualquier ruta guardada por una sesión expirada.
+            sessionStorage.removeItem("return_after_login");
+            sessionStorage.removeItem("session_expired");
+
+            // Volver al inicio de sesión.
             window.location.replace(LOGIN_URL);
 
         } catch (error) {
