@@ -269,6 +269,27 @@ def descargar_documento(
 
 
 # =====================================================
+# CONFIRMAR DESCARGA Y LIBERAR ARCHIVO FÍSICO
+# Solo el administrador.
+# =====================================================
+
+@router.post("/{documento_id}/liberar-archivo")
+def liberar_archivo_documento(
+    documento_id: int,
+    db: Session = Depends(get_db),
+    administrador: User = Depends(
+        require_roles("administrador")
+    ),
+):
+    service = DocumentService(db)
+
+    return service.confirmar_descarga_y_purgar_archivo(
+        documento_id,
+        administrador,
+    )
+
+
+# =====================================================
 # CONSULTAR BITÁCORA
 # Administrador o documentador asignado.
 # =====================================================

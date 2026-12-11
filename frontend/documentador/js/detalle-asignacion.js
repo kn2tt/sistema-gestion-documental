@@ -982,8 +982,15 @@ async function cargarDocumentoActual() {
 }
 
 function actualizarBotonCarga() {
+    const asignacionAprobada =
+        asignacionActual?.estado === "completado";
+
     btnCargarDocumento.disabled =
-        !archivoSeleccionado || cargandoDocumento;
+        !archivoSeleccionado ||
+        cargandoDocumento ||
+        asignacionAprobada;
+
+    documentFileInput.disabled = asignacionAprobada;
 }
 
 function validarArchivo(archivo) {
@@ -1193,7 +1200,8 @@ function obtenerOperacionLabel(tipo) {
         subida: "Documento cargado",
         reemplazo: "Documento reemplazado",
         descarga: "Documento descargado",
-        eliminacion: "Documento eliminado"
+        eliminacion: "Documento eliminado",
+        purga_archivo: "Archivo físico liberado",
     };
 
     return etiquetas[tipo] || tipo || "Operación";
@@ -1204,7 +1212,8 @@ function obtenerOperacionIcono(tipo) {
         subida: "bi-cloud-arrow-up",
         reemplazo: "bi-arrow-repeat",
         descarga: "bi-download",
-        eliminacion: "bi-trash3"
+        eliminacion: "bi-trash3",
+        purga_archivo: "bi-cloud-slash",
     };
 
     return iconos[tipo] || "bi-clock-history";

@@ -27,6 +27,10 @@ if (origen === "asignacion" && assignmentId) {
 let documentoActual = null;
 let estadoAsignacionActual = null;
 
+const liberarArchivoModal = new bootstrap.Modal(
+    document.getElementById("liberarArchivoModal")
+);
+
 function escaparHTML(valor) {
     return String(valor ?? "").replace(/[&<>"']/g, caracter => ({
         "&": "&amp;",
@@ -147,6 +151,15 @@ function obtenerEstadoAsignacion(estado) {
 
 function actualizarEstadoAsignacion(estado) {
     estadoAsignacionActual = estado;
+
+    const botonLiberar = document.getElementById("btnLiberarArchivo");
+
+    if (botonLiberar) {
+        botonLiberar.hidden = !(
+            estado === "completado" &&
+            documentoActual?.archivo_disponible
+        );
+    }
 
     const botonAprobar = document.getElementById(
         "btnAprobarAsignacion"
@@ -397,12 +410,24 @@ function renderizarDocumento(documento) {
         ? "Descargar documento"
         : "El archivo no está disponible en el almacenamiento";
 
-    if (!documento.archivo_disponible) {
-        botonDescarga.innerHTML = `
+    botonDescarga.innerHTML = documento.archivo_disponible
+        ? `
+            <i class="bi bi-download"></i>
+            Descargar documento
+        `
+        : `
             <i class="bi bi-exclamation-circle"></i>
             Archivo no disponible
         `;
-    }
+
+    // El botón de liberación solo se muestra cuando la asignación
+    // está aprobada y el archivo todavía existe en R2.
+    const botonLiberar = document.getElementById("btnLiberarArchivo");
+
+    botonLiberar.hidden = !(
+        estadoAsignacionActual === "completado" &&
+        documento.archivo_disponible
+    );
 
     contenido.hidden = false;
     vacio.hidden = true;
@@ -626,6 +651,99 @@ async function descargarDocumento() {
     }
 }
 
+/* =========================================
+   LIBERAR DOCUMENTO
+   ========================================= */
+
+function abrirModalLiberarArchivo() {
+    if (
+        !documentoActual?.id ||
+        estadoAsignacionActual !== "completado" ||
+        !documentoActual.archivo_disponible
+    ) {
+        return;
+    }
+
+    const mensaje = document.getElementById(
+        "liberarArchivoMensaje"
+    );
+
+    mensaje.textContent =
+        `Se eliminará físicamente el archivo "${documentoActual.nombre_archivo}" ` +
+        `de Cloudflare R2. El registro documental, la versión y el historial ` +
+        `de operaciones se conservarán. Esta acción no se puede deshacer.`;
+
+    liberarArchivoModal.show();
+}
+
+
+async function confirmarLiberacionArchivo() {
+    if (
+        !documentoActual?.id ||
+        estadoAsignacionActual !== "completado" ||
+        !documentoActual.archivo_disponible
+    ) {
+        liberarArchivoModal.hide();
+        return;
+    }
+
+    const boton = document.getElementById(
+        "btnConfirmarLiberarArchivo"
+    );
+
+    const contenidoOriginal = boton.innerHTML;
+
+    if (boton.disabled) return;
+
+    boton.disabled = true;
+    boton.innerHTML = `
+        <span class="spinner-border spinner-border-sm me-1"></span>
+        Liberando...
+    `;
+
+    try {
+        const respuesta = await apiFetch(
+            `${API_URL}/documentos/${encodeURIComponent(documentoActual.id)}/liberar-archivo`,
+            {
+                method: "POST"
+            }
+        );
+
+        const resultado = await respuesta.json().catch(() => ({}));
+
+        if (!respuesta.ok) {
+            throw new Error(
+                resultado.detail ||
+                "No se pudo liberar el archivo."
+            );
+        }
+
+        const documentoActualizado = await obtenerJSON(
+            `${API_URL}/documentos/asignacion/${encodeURIComponent(assignmentId)}`,
+            "No se pudo actualizar la información del documento"
+        );
+
+        renderizarDocumento(documentoActualizado);
+
+        liberarArchivoModal.hide();
+
+        mostrarNotificacion(
+            resultado.mensaje ||
+            "El archivo físico fue liberado correctamente.",
+            "success"
+        );
+
+    } catch (error) {
+        mostrarNotificacion(
+            error.message || "No se pudo liberar el archivo.",
+            "error"
+        );
+
+    } finally {
+        boton.disabled = false;
+        boton.innerHTML = contenidoOriginal;
+    }
+}
 
 /* =========================================
    CARGA DEL DETALLE
@@ -710,6 +828,12 @@ async function cargarDetalleDocumento() {
 
 document.getElementById("btnDescargarDocumento")
     ?.addEventListener("click", descargarDocumento);
+
+document.getElementById("btnLiberarArchivo")
+    ?.addEventListener("click", abrirModalLiberarArchivo);
+
+document.getElementById("btnConfirmarLiberarArchivo")
+    ?.addEventListener("click", confirmarLiberacionArchivo);
 
 document.getElementById("btnAprobarAsignacion")
     ?.addEventListener("click", () => {

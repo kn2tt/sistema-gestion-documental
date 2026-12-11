@@ -262,6 +262,15 @@ class DocumentService:
             user,
         )
 
+        if assignment.estado == "completado":
+            raise HTTPException(
+                status_code=409,
+                detail=(
+                    "La asignación ya fue aprobada. "
+                    "No se permite cargar ni reemplazar el documento."
+                ),
+            )
+
         if assignment.documentador_id != user.id:
             raise HTTPException(
                 status_code=403,
@@ -317,7 +326,7 @@ class DocumentService:
                     status_code=502,
                     detail=(
                         "No se pudo completar la eliminación del "
-                        "documento anterior en Backblaze. "
+                        "documento anterior en Cloudflare R2. "
                         "Inténtalo nuevamente antes de reemplazarlo."
                     ),
                 ) from error
@@ -332,7 +341,6 @@ class DocumentService:
         es_reemplazo = (
             document is not None
             and not document.eliminado
-            and bool(document.storage_key)
         )
 
         try:
@@ -366,7 +374,7 @@ class DocumentService:
                 document.storage_key_pendiente_eliminacion = (
                     clave_anterior
                 )
-                document.version = 1
+                document.version = (document.version or 1) + 1
                 document.estado = "en_revision"
                 document.usuario_id = user.id
                 document.fecha_carga = datetime.utcnow()
@@ -470,6 +478,131 @@ class DocumentService:
             raise
 
         return contenido, document.nombre_archivo
+
+    def confirmar_descarga_y_purgar_archivo(
+        self,
+        documento_id: int,
+        user: User,
+    ) -> dict:
+
+        if not self._es_administrador(user):
+            raise HTTPException(
+                status_code=403,
+                detail="Solo el administrador puede liberar el archivo.",
+            )
+
+        document = self._obtener_documento(
+            documento_id,
+            user,
+        )
+
+        assignment = document.asignacion
+
+        if assignment.estado != "completado":
+            raise HTTPException(
+                status_code=409,
+                detail=(
+                    "Solo se puede liberar el archivo de una "
+                    "asignación aprobada."
+                ),
+            )
+
+        # Se exige que el administrador haya descargado
+        # previamente este documento.
+        descarga_previa = self.db.execute(
+            select(DocumentOperation.id)
+            .where(
+                DocumentOperation.documento_id == document.id,
+                DocumentOperation.usuario_id == user.id,
+                DocumentOperation.tipo_operacion == "descarga",
+            )
+            .limit(1)
+        ).scalar_one_or_none()
+
+        if descarga_previa is None:
+            raise HTTPException(
+                status_code=409,
+                detail=(
+                    "Primero debes descargar el documento "
+                    "antes de liberar el archivo."
+                ),
+            )
+
+        claves = [
+            (
+                "storage_key_pendiente_eliminacion",
+                document.storage_key_pendiente_eliminacion,
+            ),
+            (
+                "storage_key",
+                document.storage_key,
+            ),
+        ]
+
+        if not any(clave for _, clave in claves):
+            raise HTTPException(
+                status_code=409,
+                detail="El archivo ya fue liberado del almacenamiento.",
+            )
+
+        # Se eliminan los archivos físicos de R2.
+        # Cada clave se limpia en la base de datos solamente
+        # después de que su eliminación física haya terminado.
+        for atributo, clave in claves:
+
+            if not clave:
+                continue
+
+            try:
+                self._validar_clave(
+                    clave,
+                    document.asignacion_id,
+                )
+
+                eliminar_documento(clave)
+
+                setattr(document, atributo, None)
+                self.db.commit()
+
+            except Exception as error:
+                self.db.rollback()
+
+                raise HTTPException(
+                    status_code=502,
+                    detail=(
+                        "No se pudo completar la liberación del "
+                        "archivo en Cloudflare R2. Puedes volver "
+                        "a intentarlo."
+                    ),
+                ) from error
+
+        try:
+            self._registrar_operacion(
+                document=document,
+                user_id=user.id,
+                tipo="purga_archivo",
+                nombre_archivo=document.nombre_archivo,
+                detalles=(
+                    "El administrador confirmó la descarga y se "
+                    "liberó el archivo físico de Cloudflare R2. "
+                    "El registro documental y su historial se conservaron."
+                ),
+            )
+
+            self.db.commit()
+
+        except Exception:
+            self.db.rollback()
+            raise
+
+        return {
+            "mensaje": (
+                "El archivo físico fue liberado correctamente. "
+                "El registro documental y su historial se conservaron."
+            ),
+            "documento_id": document.id,
+            "archivo_disponible": False,
+        }
 
     # =====================================================
     # ELIMINAR DOCUMENTO (ADMINISTRADOR)
