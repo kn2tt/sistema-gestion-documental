@@ -658,7 +658,7 @@
                         <label for="assignmentSubproject" class="form-label">
                             Subproyecto
                         </label>
-                        <select class="form-select" id="assignmentSubproject" disabled>
+                        <select class="form-select" id="assignmentSubproject" disabled required>
                             <option value="">Sin subproyecto</option>
                         </select>
                     </div>
@@ -676,8 +676,8 @@
                         <label for="assignmentTemplate" class="form-label">
                             Plantilla
                         </label>
-                        <select class="form-select" id="assignmentTemplate" disabled>
-                            <option value="">Seleccionar plantilla (opcional)</option>
+                        <select class="form-select" id="assignmentTemplate" disabled required>
+                            <option value="">Seleccionar plantilla</option>
                         </select>
                     </div>
 
@@ -698,6 +698,7 @@
                                 id="technicianSearch"
                                 placeholder="Buscar técnico..."
                                 autocomplete="off"
+                                required
                             >
 
                             <div
@@ -738,6 +739,7 @@
                             type="date"
                             class="form-control"
                             id="assignmentStartDate"
+                            required
                         >
                     </div>
 
@@ -749,6 +751,7 @@
                             type="date"
                             class="form-control"
                             id="assignmentDueDate"
+                            required
                         >
                     </div>
 

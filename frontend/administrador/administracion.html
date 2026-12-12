@@ -771,12 +771,13 @@
                 <div class="row g-3">
 
                     <div class="col-md-6">
-                        <label class="form-label">Nombre</label>
+                        <label for="usuarioNombre" class="form-label">Nombre</label>
                         <input
                             type="text"
                             class="form-control"
                             id="usuarioNombre"
                             placeholder="Nombre"
+                            required
                         >
                     </div>
 
@@ -787,6 +788,7 @@
                             class="form-control"
                             id="usuarioApellido"
                             placeholder="Apellido"
+                            required
                         >
                     </div>
 
@@ -797,34 +799,31 @@
                             class="form-control"
                             id="usuarioCorreo"
                             placeholder="usuario@empresa.com"
+                            required
                         >
                     </div>
 
                     <div class="col-12">
-                        <label class="form-label">Rol</label>
-
-                        <select class="form-select" id="usuarioRol">
-
+                        <label for="usuarioRol" class="form-label">Rol</label>
+                        <select class="form-select" id="usuarioRol" required>
                             <option value="" selected disabled>
                                 Seleccionar rol
                             </option>
-
                             <option value="administrador">Administrador</option>
                             <option value="tecnico">Técnico</option>
                             <option value="documentador">Documentador</option>
-
                         </select>
-
                     </div>
 
                     <div class="col-12">
-                        <label class="form-label">Contraseña temporal</label>
+                        <label class="form-label">Contraseña</label>
 
                         <input
                             type="password"
                             class="form-control"
                             id="usuarioPassword"
                             placeholder="Contraseña"
+                            required
                         >
                     </div>
 
@@ -895,12 +894,12 @@
 
                     <div class="col-md-6">
                         <label class="form-label">Nombre</label>
-
                         <input
                             type="text"
                             class="form-control"
                             id="editarUsuarioNombre"
                             placeholder="Nombre"
+                            required
                         >
                     </div>
 
@@ -913,6 +912,7 @@
                             class="form-control"
                             id="editarUsuarioApellido"
                             placeholder="Apellido"
+                            required
                         >
                     </div>
 
@@ -927,6 +927,7 @@
                             class="form-control"
                             id="editarUsuarioCorreo"
                             placeholder="usuario@empresa.com"
+                            required
                         >
                     </div>
 
@@ -937,6 +938,7 @@
                         <select
                             class="form-select"
                             id="editarUsuarioRol"
+                            required
                         >
 
                             <option value="" disabled>
@@ -966,6 +968,7 @@
                         <select
                             class="form-select"
                             id="editarUsuarioEstado"
+                            required
                         >
 
                             <option value="true">
@@ -1155,6 +1158,7 @@
                             class="form-control"
                             id="clienteNombre"
                             placeholder="Ingrese el nombre del cliente"
+                            required
                         >
                     </div>
 
@@ -1490,6 +1494,7 @@
                             class="form-control"
                             id="editarClienteNombre"
                             placeholder="Ingrese el nombre del cliente"
+                            required
                         >
 
                     </div>
@@ -1596,6 +1601,7 @@
                         <select
                             class="form-select"
                             id="editarClienteEstado"
+                            required
                         >
 
                             <option
@@ -1765,7 +1771,8 @@
 
                     <select
                         class="form-select"
-                        id="proyectoCliente">
+                        id="proyectoCliente"
+                        required>
 
                         <option value="">
                             Seleccionar cliente
@@ -1792,7 +1799,9 @@
                         type="text"
                         class="form-control"
                         id="proyectoNombre"
-                        placeholder="Ej. SPACEX">
+                        placeholder="Ej. SPACEX"
+                        required
+                    >
 
                 </div>
 
@@ -1877,7 +1886,8 @@
 
                     <select
                         class="form-select"
-                        id="editarProyectoCliente">
+                        id="editarProyectoCliente"
+                        required>
 
                         <option value="">
                             Seleccionar cliente
@@ -1900,7 +1910,9 @@
                         type="text"
                         class="form-control"
                         id="editarProyectoNombre"
-                        placeholder="Ej. SPACEX">
+                        placeholder="Ej. SPACEX"
+                        required
+                    >
 
                 </div>
 
@@ -1966,7 +1978,8 @@
 
                     <select
                         class="form-select"
-                        id="editarProyectoEstado">
+                        id="editarProyectoEstado"
+                        required>
 
                         <option value="activo">
                             Activo
@@ -2134,7 +2147,8 @@
 
                     <select
                         class="form-select"
-                        id="siteCliente">
+                        id="siteCliente"
+                        required>
 
                         <option value="">
                             Seleccionar cliente
@@ -2156,7 +2170,8 @@
                     <select
                         class="form-select"
                         id="siteProyecto"
-                        disabled>
+                        disabled
+                        required>
 
                         <option value="">
                             Selecciona primero un cliente
@@ -2183,7 +2198,9 @@
                         type="text"
                         class="form-control"
                         id="siteNombre"
-                        placeholder="Ej. 012938_LM_Miraflores">
+                        placeholder="Ej. 012938_LM_Miraflores"
+                        required
+                    >
 
                 </div>
 
@@ -2200,7 +2217,9 @@
                         type="text"
                         class="form-control"
                         id="siteDireccion"
-                        placeholder="Ej. Av. Larco 1234">
+                        placeholder="Ej. Av. Larco 1234"
+                        required
+                    >
 
                 </div>
 
@@ -2217,7 +2236,9 @@
                         type="text"
                         class="form-control"
                         id="siteDepartamento"
-                        placeholder="Ej. Lima">
+                        placeholder="Ej. Lima"
+                        required
+                    >
 
                 </div>
 
@@ -2234,7 +2255,9 @@
                         type="text"
                         class="form-control"
                         id="siteProvincia"
-                        placeholder="Ej. Lima">
+                        placeholder="Ej. Lima"
+                        required
+                    >
 
                 </div>
 
@@ -2251,7 +2274,9 @@
                         type="text"
                         class="form-control"
                         id="siteDistrito"
-                        placeholder="Ej. Miraflores">
+                        placeholder="Ej. Miraflores"
+                        required
+                    >
 
                 </div>
 
@@ -2311,7 +2336,8 @@
 
                     <select
                         class="form-select"
-                        id="editarSiteCliente">
+                        id="editarSiteCliente"
+                        required>
                         <option value="">
                             Seleccionar cliente
                         </option>
@@ -2324,7 +2350,8 @@
                     <select
                         class="form-select"
                         id="editarSiteProyecto"
-                        disabled>
+                        disabled
+                        required>
                         <option value="">
                             Selecciona primero un cliente
                         </option>
@@ -2344,7 +2371,9 @@
                         type="text"
                         class="form-control"
                         id="editarSiteNombre"
-                        placeholder="Ej. 012938_LM_Miraflores">
+                        placeholder="Ej. 012938_LM_Miraflores"
+                        required
+                    >
                 </div>
 
                 <div class="mb-3">
@@ -2356,7 +2385,9 @@
                         type="text"
                         class="form-control"
                         id="editarSiteDireccion"
-                        placeholder="Ej. Av. Larco 1234">
+                        placeholder="Ej. Av. Larco 1234"
+                        required
+                    >
                 </div>
 
                 <div class="mb-3">
@@ -2368,7 +2399,9 @@
                         type="text"
                         class="form-control"
                         id="editarSiteDepartamento"
-                        placeholder="Ej. Lima">
+                        placeholder="Ej. Lima"
+                        required
+                    >
                 </div>
 
                 <div class="mb-3">
@@ -2380,7 +2413,9 @@
                         type="text"
                         class="form-control"
                         id="editarSiteProvincia"
-                        placeholder="Ej. Lima">
+                        placeholder="Ej. Lima"
+                        required
+                    >
                 </div>
 
                 <div class="mb-3">
@@ -2392,7 +2427,9 @@
                         type="text"
                         class="form-control"
                         id="editarSiteDistrito"
-                        placeholder="Ej. Miraflores">
+                        placeholder="Ej. Miraflores"
+                        required
+                    >
                 </div>
 
                 <div>
@@ -2402,7 +2439,8 @@
 
                     <select
                         class="form-select"
-                        id="editarSiteEstado">
+                        id="editarSiteEstado"
+                        required>
                         <option value="true">
                             Activo
                         </option>
@@ -2572,11 +2610,12 @@
                     </label>
 
                     <input type="text"
-                           class="form-control"
-                           id="subproyectoNombre"
-                           placeholder="Ej. Ampliación DWDM"
-                           maxlength="200"
-                           required>
+                        class="form-control"
+                        id="subproyectoNombre"
+                        placeholder="Ej. Ampliación DWDM"
+                        maxlength="200"
+                        required
+                    >
 
                 </div>
 
@@ -2588,7 +2627,14 @@
                     <div class="subproject-section-header">
 
                         <div>
-                            <h6>Alcances</h6>
+                            <h6>
+                                Alcances
+                                <span
+                                    class="required-field-indicator"
+                                    aria-hidden="true"
+                                    style="color: #dc2626; font-weight: 700; margin-left: 3px;"
+                                >*</span>
+                            </h6>
                             <p>
                                 Selecciona los trabajos que forman parte del subproyecto.
                             </p>
@@ -2689,7 +2735,14 @@
                     <div class="subproject-section-header">
 
                         <div>
-                            <h6>Alcances</h6>
+                            <h6>
+                                Alcances
+                                <span
+                                    class="required-field-indicator"
+                                    aria-hidden="true"
+                                    style="color: #dc2626; font-weight: 700; margin-left: 3px;"
+                                >*</span>
+                            </h6>
                             <p>
                                 Selecciona los trabajos que forman parte
                                 del subproyecto.
@@ -2717,6 +2770,7 @@
                     <select
                         class="form-select"
                         id="editarSubproyectoEstado"
+                        required
                     >
                         <option value="true">
                             Activo
@@ -2889,6 +2943,7 @@
                         class="form-control"
                         id="tipoDocumentoNombre"
                         placeholder="Ej. TSS"
+                        required
                     >
 
                 </div>
@@ -2985,6 +3040,7 @@
                         class="form-control"
                         id="editarTipoDocumentoNombre"
                         placeholder="Ej. TSS"
+                        required
                     >
 
                 </div>
@@ -3019,6 +3075,7 @@
                     <select
                         class="form-select"
                         id="editarTipoDocumentoEstado"
+                        required
                     >
                         <option value="true">
                             Activo
@@ -3188,6 +3245,7 @@
                         <select
                             class="form-select"
                             id="plantillaCliente"
+                            required
                         >
                             <option value="" selected>
                                 Seleccione un cliente
@@ -3253,7 +3311,14 @@
 
                             <div class="subproject-section-header">
                                 <div>
-                                    <h6>Alcances</h6>
+                                    <h6>
+                                        Alcances
+                                        <span
+                                            class="required-field-indicator"
+                                            aria-hidden="true"
+                                            style="color: #dc2626; font-weight: 700; margin-left: 3px;"
+                                        >*</span>
+                                    </h6>
                                     <p>
                                         Selecciona uno o varios alcances asociados a la plantilla.
                                     </p>
@@ -3693,7 +3758,14 @@
 
                             <div class="subproject-section-header">
                                 <div>
-                                    <h6>Alcances</h6>
+                                    <h6>
+                                        Alcances
+                                        <span
+                                            class="required-field-indicator"
+                                            aria-hidden="true"
+                                            style="color: #dc2626; font-weight: 700; margin-left: 3px;"
+                                        >*</span>
+                                    </h6>
                                     <p>
                                         Selecciona uno o varios alcances asociados a la plantilla.
                                     </p>
@@ -3896,6 +3968,7 @@
                             id="alcanceNombre"
                             maxlength="150"
                             placeholder="Ej. Instalación de gabinete"
+                            required
                         >
                     </div>
 
@@ -4112,6 +4185,7 @@
                             id="editarAlcanceNombre"
                             placeholder="Ingrese el nombre del alcance"
                             maxlength="150"
+                            required
                         >
 
                     </div>
@@ -4150,6 +4224,7 @@
                         <select
                             class="form-select"
                             id="editarAlcanceEstado"
+                            required
                         >
 
                             <option value="activo" selected>
@@ -4369,7 +4444,14 @@
                             <div class="subproject-section-header">
 
                                 <div>
-                                    <h6>Tipos de documento</h6>
+                                    <h6>
+                                        Tipos de documento
+                                        <span
+                                            class="required-field-indicator"
+                                            aria-hidden="true"
+                                            style="color: #dc2626; font-weight: 700; margin-left: 3px;"
+                                        >*</span>
+                                    </h6>
                                     <p>
                                         Selecciona uno o varios tipos asociados al requisito.
                                     </p>
@@ -4544,7 +4626,14 @@
                             <div class="subproject-section-header">
 
                                 <div>
-                                    <h6>Tipos de documento</h6>
+                                    <h6>
+                                        Tipos de documento
+                                        <span
+                                            class="required-field-indicator"
+                                            aria-hidden="true"
+                                            style="color: #dc2626; font-weight: 700; margin-left: 3px;"
+                                        >*</span>
+                                    </h6>
                                     <p>
                                         Selecciona uno o varios tipos asociados al requisito.
                                     </p>
@@ -4602,6 +4691,7 @@
                         <select
                             class="form-select"
                             id="editarRequisitoEstado"
+                            required
                         >
 
                             <option value="activo">
