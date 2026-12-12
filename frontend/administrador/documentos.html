@@ -135,222 +135,224 @@
                 </div>
             </div>
 
-            <div class="document-summary">
+            <!-- =========================================
+                SELECTOR DE CLIENTES
+                ========================================= -->
 
-                <div class="summary-card is-loading" aria-busy="true">
-                    <div class="summary-icon blue">
-                        <i class="bi bi-file-earmark-text"></i>
-                    </div>
-                    <div>
-                        <span class="summary-label">Documentos recibidos</span>
-                        <strong id="totalDocumentCount" class="skeleton-value">0</strong>
-                    </div>
+            <div class="document-client-card">
+                <div class="document-client-icon">
+                    <i class="bi bi-building"></i>
                 </div>
 
-                <div class="summary-card is-loading" aria-busy="true">
-                    <div class="summary-icon orange">
-                        <i class="bi bi-hourglass-split"></i>
-                    </div>
-                    <div>
-                        <span class="summary-label">En proceso</span>
-                        <strong id="processDocumentCount" class="skeleton-value">0</strong>
-                    </div>
+                <div class="document-client-info">
+                    <span>CLIENTE SELECCIONADO</span>
+                    <strong id="clienteDocumentosNombre">Seleccionar cliente</strong>
                 </div>
 
-                <div class="summary-card is-loading" aria-busy="true">
-                    <div class="summary-icon green">
-                        <i class="bi bi-check-circle"></i>
-                    </div>
-                    <div>
-                        <span class="summary-label">Completados</span>
-                        <strong id="completeDocumentCount" class="skeleton-value">0</strong>
-                    </div>
+                <button
+                    type="button"
+                    id="btnCambiarClienteDocumentos"
+                    class="document-client-toggle"
+                    aria-expanded="false"
+                    aria-controls="selectorClientesDocumentos"
+                >
+                    Cambiar cliente
+                    <i class="bi bi-chevron-down"></i>
+                </button>
+            </div>
+
+            <div
+                id="selectorClientesDocumentos"
+                class="document-client-selector"
+                hidden
+            >
+                <div class="document-client-selector-header">
+                    <strong>Seleccionar cliente</strong>
+                    <span>Elige el cliente cuyos documentos deseas consultar.</span>
                 </div>
 
-                <div class="summary-card is-loading" aria-busy="true">
-                    <div class="summary-icon red">
+                <div id="listaClientesDocumentos" class="document-client-list"></div>
+
+                <p id="mensajeClientesDocumentosVacios" hidden>
+                    No hay clientes disponibles.
+                </p>
+            </div>
+
+            <select
+                id="clienteDocumentosSelect"
+                class="visually-hidden"
+                tabindex="-1"
+                aria-hidden="true"
+            ></select>
+
+
+            <!-- =========================================
+                VISTAS POR ESTADO DE ASIGNACIÓN
+                ========================================= -->
+
+            <div class="document-status-views">
+
+                <button
+                    type="button"
+                    class="document-status-card active"
+                    data-document-view="pendientes"
+                    aria-pressed="true"
+                >
+                    <span class="document-status-icon pending">
+                        <i class="bi bi-clock-history"></i>
+                    </span>
+
+                    <span class="document-status-info">
+                        <strong>Pendientes</strong>
+                        <small>Asignaciones en proceso</small>
+                    </span>
+
+                    <span class="document-status-count" id="countDocumentosPendientes">
+                        0
+                    </span>
+                </button>
+
+                <button
+                    type="button"
+                    class="document-status-card"
+                    data-document-view="observadas"
+                    aria-pressed="false"
+                >
+                    <span class="document-status-icon observed">
                         <i class="bi bi-exclamation-circle"></i>
-                    </div>
-                    <div>
-                        <span class="summary-label">Observados</span>
-                        <strong id="observedDocumentCount" class="skeleton-value">0</strong>
-                    </div>
-                </div>
+                    </span>
+
+                    <span class="document-status-info">
+                        <strong>Observadas</strong>
+                        <small>Asignaciones observadas</small>
+                    </span>
+
+                    <span class="document-status-count" id="countDocumentosObservados">
+                        0
+                    </span>
+                </button>
+
+                <button
+                    type="button"
+                    class="document-status-card"
+                    data-document-view="completadas"
+                    aria-pressed="false"
+                >
+                    <span class="document-status-icon completed">
+                        <i class="bi bi-check-circle"></i>
+                    </span>
+
+                    <span class="document-status-info">
+                        <strong>Completadas</strong>
+                        <small>Asignaciones finalizadas</small>
+                    </span>
+
+                    <span class="document-status-count" id="countDocumentosCompletados">
+                        0
+                    </span>
+                </button>
 
             </div>
 
-            <div class="content-card filters-card">
-                <div class="filters-header">
-                    <div>
-                        <h2>Filtrar documentos</h2>
-                        <span>Busca por proyecto, site, asignación o nombre del archivo.</span>
-                    </div>
+            <!-- =========================================
+                BUSCADOR Y FILTROS
+                ========================================= -->
 
-                    <button type="button" class="btn-filter-reset" id="resetFilters">
-                        <i class="bi bi-arrow-counterclockwise"></i>
-                        Limpiar
-                    </button>
+            <div class="document-toolbar">
+
+                <div class="document-search">
+                    <i class="bi bi-search"></i>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        class="form-control"
+                        placeholder="Buscar proyecto, site, archivo o asignación..."
+                    >
                 </div>
 
-                <div class="filters-grid">
+                <button
+                    type="button"
+                    class="document-filter-toggle"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#filtrosDocumentos"
+                    aria-expanded="false"
+                    aria-controls="filtrosDocumentos"
+                >
+                    <i class="bi bi-sliders"></i>
+                    Filtros
+                    <i class="bi bi-chevron-down"></i>
+                </button>
 
-                    <div class="filter-group search-filter">
-                        <label for="searchInput">Buscar</label>
-                        <div class="input-icon">
-                            <i class="bi bi-search"></i>
+            </div>
+
+            <div class="collapse" id="filtrosDocumentos">
+
+                <div class="content-card document-filters-card">
+
+                    <div class="document-filters-grid">
+
+                        <div class="filter-group">
+                            <label for="typeFilter">Tipo de documento</label>
+
+                            <select id="typeFilter" class="form-select">
+                                <option value="">Todos los tipos</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="technicianFilter">Técnico responsable</label>
+
+                            <select id="technicianFilter" class="form-select">
+                                <option value="">Todos los técnicos</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="deliveryDateFilter">Fecha de entrega</label>
+
                             <input
-                                type="text"
-                                id="searchInput"
+                                type="date"
+                                id="deliveryDateFilter"
                                 class="form-control"
-                                placeholder="Proyecto, site, archivo o asignación..."
                             >
                         </div>
+
                     </div>
 
-                    <div class="filter-group">
-                        <label for="typeFilter">Tipo de documento</label>
-                        <select id="typeFilter" class="form-select">
-                            <option value="">Todos</option>
-                        </select>
-                    </div>
-
-                    <div class="filter-group">
-                        <label for="statusFilter">Estado del documento</label>
-                        <select id="statusFilter" class="form-select">
-                            <option value="">Todos</option>
-                            <option value="en_proceso">En proceso</option>
-                            <option value="completado">Completado</option>
-                            <option value="observado">Observado</option>
-                        </select>
-                    </div>
-
-                    <div class="filter-group">
-                        <label for="versionFilter">Versión</label>
-                        <select id="versionFilter" class="form-select">
-                            <option value="">Todas</option>
-                        </select>
+                    <div class="document-filter-footer">
+                        <button
+                            type="button"
+                            class="btn-filter-reset"
+                            id="resetFilters"
+                        >
+                            <i class="bi bi-arrow-counterclockwise"></i>
+                            Limpiar filtros
+                        </button>
                     </div>
 
                 </div>
+
             </div>
 
-            <div class="document-groups" id="documentTableBody" aria-busy="true">
+            <!-- =========================================
+                LISTADO DE DOCUMENTOS
+                ========================================= -->
 
-                <article class="content-card document-assignment document-skeleton">
-                    <div class="document-assignment-header">
-                        <div class="document-assignment-main">
-                            <div class="skeleton-placeholder skeleton-icon"></div>
-                            <div class="document-assignment-title skeleton-heading">
-                                <div class="skeleton-placeholder skeleton-short"></div>
-                                <div class="skeleton-placeholder skeleton-title"></div>
-                                <div class="skeleton-placeholder skeleton-medium"></div>
-                            </div>
-                        </div>
-                        <div class="skeleton-placeholder skeleton-status"></div>
-                    </div>
+            <div
+                class="document-groups"
+                id="documentTableBody"
+                aria-busy="true"
+            >
+                <div class="content-card document-loading">
+                    <div
+                        class="spinner-border spinner-border-sm"
+                        role="status"
+                    ></div>
 
-                    <div class="document-assignment-meta">
-                        <div class="skeleton-meta">
-                            <div class="skeleton-placeholder skeleton-label"></div>
-                            <div class="skeleton-placeholder skeleton-file"></div>
-                        </div>
-                        <div class="skeleton-meta">
-                            <div class="skeleton-placeholder skeleton-label"></div>
-                            <div class="skeleton-placeholder skeleton-medium"></div>
-                        </div>
-                        <div class="skeleton-meta">
-                            <div class="skeleton-placeholder skeleton-label"></div>
-                            <div class="skeleton-placeholder skeleton-medium"></div>
-                        </div>
-                        <div class="skeleton-meta">
-                            <div class="skeleton-placeholder skeleton-label"></div>
-                            <div class="skeleton-placeholder skeleton-medium"></div>
-                        </div>
-                    </div>
-
-                    <div class="document-assignment-footer">
-                        <div class="skeleton-placeholder skeleton-footer-text"></div>
-                        <div class="skeleton-placeholder skeleton-button"></div>
-                    </div>
-                </article>
-
-                <article class="content-card document-assignment document-skeleton">
-                    <div class="document-assignment-header">
-                        <div class="document-assignment-main">
-                            <div class="skeleton-placeholder skeleton-icon"></div>
-                            <div class="document-assignment-title skeleton-heading">
-                                <div class="skeleton-placeholder skeleton-short"></div>
-                                <div class="skeleton-placeholder skeleton-title"></div>
-                                <div class="skeleton-placeholder skeleton-medium"></div>
-                            </div>
-                        </div>
-                        <div class="skeleton-placeholder skeleton-status"></div>
-                    </div>
-
-                    <div class="document-assignment-meta">
-                        <div class="skeleton-meta">
-                            <div class="skeleton-placeholder skeleton-label"></div>
-                            <div class="skeleton-placeholder skeleton-file"></div>
-                        </div>
-                        <div class="skeleton-meta">
-                            <div class="skeleton-placeholder skeleton-label"></div>
-                            <div class="skeleton-placeholder skeleton-medium"></div>
-                        </div>
-                        <div class="skeleton-meta">
-                            <div class="skeleton-placeholder skeleton-label"></div>
-                            <div class="skeleton-placeholder skeleton-medium"></div>
-                        </div>
-                        <div class="skeleton-meta">
-                            <div class="skeleton-placeholder skeleton-label"></div>
-                            <div class="skeleton-placeholder skeleton-medium"></div>
-                        </div>
-                    </div>
-
-                    <div class="document-assignment-footer">
-                        <div class="skeleton-placeholder skeleton-footer-text"></div>
-                        <div class="skeleton-placeholder skeleton-button"></div>
-                    </div>
-                </article>
-
-                <article class="content-card document-assignment document-skeleton">
-                    <div class="document-assignment-header">
-                        <div class="document-assignment-main">
-                            <div class="skeleton-placeholder skeleton-icon"></div>
-                            <div class="document-assignment-title skeleton-heading">
-                                <div class="skeleton-placeholder skeleton-short"></div>
-                                <div class="skeleton-placeholder skeleton-title"></div>
-                                <div class="skeleton-placeholder skeleton-medium"></div>
-                            </div>
-                        </div>
-                        <div class="skeleton-placeholder skeleton-status"></div>
-                    </div>
-
-                    <div class="document-assignment-meta">
-                        <div class="skeleton-meta">
-                            <div class="skeleton-placeholder skeleton-label"></div>
-                            <div class="skeleton-placeholder skeleton-file"></div>
-                        </div>
-                        <div class="skeleton-meta">
-                            <div class="skeleton-placeholder skeleton-label"></div>
-                            <div class="skeleton-placeholder skeleton-medium"></div>
-                        </div>
-                        <div class="skeleton-meta">
-                            <div class="skeleton-placeholder skeleton-label"></div>
-                            <div class="skeleton-placeholder skeleton-medium"></div>
-                        </div>
-                        <div class="skeleton-meta">
-                            <div class="skeleton-placeholder skeleton-label"></div>
-                            <div class="skeleton-placeholder skeleton-medium"></div>
-                        </div>
-                    </div>
-
-                    <div class="document-assignment-footer">
-            <div class="skeleton-placeholder skeleton-footer-text"></div>
-            <div class="skeleton-placeholder skeleton-button"></div>
-        </div>
-    </article>
-
-</div>
+                    <span>Cargando documentos...</span>
+                </div>
+            </div>
 
         </section>
     </main>

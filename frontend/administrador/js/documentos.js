@@ -1,4 +1,3 @@
-
 const API_URL = "http://127.0.0.1:8000";
 
 function apiFetch(url, opciones = {}) {
@@ -11,11 +10,44 @@ function apiFetch(url, opciones = {}) {
 const contenedor = document.getElementById("documentTableBody");
 const buscar = document.getElementById("searchInput");
 const filtroTipo = document.getElementById("typeFilter");
-const filtroEstado = document.getElementById("statusFilter");
-const filtroVersion = document.getElementById("versionFilter");
+const filtroTecnico = document.getElementById("technicianFilter");
+const filtroFecha = document.getElementById("deliveryDateFilter");
 const btnReset = document.getElementById("resetFilters");
 
+// Selector de clientes
+const clienteDocumentosSelect = document.getElementById(
+    "clienteDocumentosSelect"
+);
+
+const clienteDocumentosNombre = document.getElementById(
+    "clienteDocumentosNombre"
+);
+
+const btnCambiarClienteDocumentos = document.getElementById(
+    "btnCambiarClienteDocumentos"
+);
+
+const selectorClientesDocumentos = document.getElementById(
+    "selectorClientesDocumentos"
+);
+
+const listaClientesDocumentos = document.getElementById(
+    "listaClientesDocumentos"
+);
+
+const mensajeClientesDocumentosVacios = document.getElementById(
+    "mensajeClientesDocumentosVacios"
+);
+
+// Vistas por estado de asignación
+const tarjetasVistaDocumentos = document.querySelectorAll(
+    "[data-document-view]"
+);
+
 let documentosData = [];
+let asignacionesData = [];
+let proyectosIdsClienteDocumentos = new Set();
+let vistaActualDocumentos = "pendientes";
 
 function escaparHTML(valor) {
     return String(valor ?? "").replace(/[&<>"']/g, caracter => ({
@@ -135,6 +167,8 @@ function iconoDocumento(nombreArchivo) {
    ========================================= */
 
 async function cargarDocumentos() {
+    if (!contenedor) return;
+
     contenedor.innerHTML = `
         <div class="content-card document-loading">
             <div class="spinner-border spinner-border-sm" role="status"></div>
@@ -143,17 +177,42 @@ async function cargarDocumentos() {
     `;
 
     try {
-        const documentos = await obtenerJSON(
-            `${API_URL}/documentos/`,
-            "No se pudieron consultar los documentos"
-        );
+        const [documentos, asignaciones] = await Promise.all([
+            obtenerJSON(
+                `${API_URL}/documentos/`,
+                "No se pudieron consultar los documentos"
+            ),
+            obtenerJSON(
+                `${API_URL}/asignaciones/`,
+                "No se pudieron consultar las asignaciones"
+            )
+        ]);
 
         documentosData = Array.isArray(documentos)
             ? documentos.filter(documento => !documento.eliminado)
             : [];
 
-        actualizarResumen();
-        finalizarSkeletonResumen();
+        asignacionesData = Array.isArray(asignaciones)
+            ? asignaciones
+            : [];
+
+        // Relacionar cada documento con su asignación.
+        const asignacionesPorId = new Map(
+            asignacionesData.map(asignacion => [
+                String(asignacion.id),
+                asignacion
+            ])
+        );
+
+        documentosData = documentosData.map(documento => ({
+            ...documento,
+            asignacion: asignacionesPorId.get(
+                String(documento.asignacion_id)
+            ) || null
+        }));
+
+        await cargarClientesDocumentos();
+
         cargarFiltros();
         aplicarFiltros();
 
@@ -167,79 +226,297 @@ async function cargarDocumentos() {
                 <span>${escaparHTML(error.message)}</span>
             </div>
         `;
-
-        actualizarResumen([]);
-        finalizarSkeletonResumen();
     }
 }
 
 /* =========================================
-   RESUMEN
+   SELECTOR DE CLIENTES
    ========================================= */
 
-function actualizarResumen(datos = documentosData) {
-    document.getElementById("totalDocumentCount").textContent =
-        datos.length;
+function mostrarSelectorClientesDocumentos(mostrar) {
+    if (!selectorClientesDocumentos || !btnCambiarClienteDocumentos) {
+        return;
+    }
 
-    document.getElementById("processDocumentCount").textContent =
-        datos.filter(documento =>
-            documento.estado === "en_proceso"
-        ).length;
+    selectorClientesDocumentos.hidden = !mostrar;
 
-    document.getElementById("completeDocumentCount").textContent =
-        datos.filter(documento =>
-            documento.estado === "completado"
-        ).length;
-
-    document.getElementById("observedDocumentCount").textContent =
-        datos.filter(documento =>
-            documento.estado === "observado"
-        ).length;
+    btnCambiarClienteDocumentos.setAttribute(
+        "aria-expanded",
+        String(mostrar)
+    );
 }
 
-function finalizarSkeletonResumen() {
-    document.querySelectorAll(".summary-card.is-loading").forEach(card => {
-        card.classList.remove("is-loading");
-        card.setAttribute("aria-busy", "false");
+function actualizarClienteSeleccionadoDocumentos() {
+    if (!clienteDocumentosSelect || !clienteDocumentosNombre) {
+        return;
+    }
+
+    const opcion = clienteDocumentosSelect.selectedOptions[0];
+
+    clienteDocumentosNombre.textContent =
+        opcion && opcion.value
+            ? opcion.textContent.trim()
+            : "Seleccionar cliente";
+}
+
+function actualizarOpcionesClientesDocumentos() {
+    if (!clienteDocumentosSelect || !listaClientesDocumentos) {
+        return;
+    }
+
+    listaClientesDocumentos
+        .querySelectorAll(".document-client-option")
+        .forEach(button => {
+            const seleccionado =
+                button.dataset.value === clienteDocumentosSelect.value;
+
+            button.classList.toggle("selected", seleccionado);
+            button.setAttribute(
+                "aria-pressed",
+                String(seleccionado)
+            );
+        });
+}
+
+function renderizarClientesDocumentos(clientes) {
+    if (!listaClientesDocumentos) return;
+
+    listaClientesDocumentos.innerHTML = "";
+
+    if (mensajeClientesDocumentosVacios) {
+        mensajeClientesDocumentosVacios.hidden = clientes.length > 0;
+    }
+
+    clientes.forEach(cliente => {
+        const id = cliente.id ?? cliente.client_id;
+        const nombre = cliente.nombre ?? cliente.name;
+
+        if (id == null || !nombre) return;
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "document-client-option";
+        button.dataset.value = String(id);
+
+        button.innerHTML = `
+            <span class="document-client-option-icon">
+                <i class="bi bi-building"></i>
+            </span>
+            <span class="document-client-option-name">
+                ${escaparHTML(nombre)}
+            </span>
+        `;
+
+        button.addEventListener("click", function () {
+            seleccionarClienteDocumentos(id);
+        });
+
+        listaClientesDocumentos.appendChild(button);
     });
 
-    document.querySelectorAll(".summary-card .skeleton-value").forEach(elemento => {
-        elemento.classList.remove("skeleton-value");
-    });
+    actualizarOpcionesClientesDocumentos();
 }
+
+async function cargarClientesDocumentos() {
+    if (!clienteDocumentosSelect || !listaClientesDocumentos) {
+        return;
+    }
+
+    try {
+        const clientes = await obtenerJSON(
+            `${API_URL}/clientes/activos`,
+            "No se pudieron consultar los clientes"
+        );
+
+        if (!Array.isArray(clientes)) {
+            throw new Error(
+                "El backend no devolvió una lista de clientes."
+            );
+        }
+
+        clienteDocumentosSelect.innerHTML = "";
+
+        clientes.forEach(cliente => {
+            const id = cliente.id ?? cliente.client_id;
+            const nombre = cliente.nombre ?? cliente.name;
+
+            if (id == null || !nombre) return;
+
+            const opcion = document.createElement("option");
+            opcion.value = String(id);
+            opcion.textContent = nombre;
+
+            clienteDocumentosSelect.appendChild(opcion);
+        });
+
+        renderizarClientesDocumentos(clientes);
+        actualizarClienteSeleccionadoDocumentos();
+
+        if (clienteDocumentosSelect.value) {
+            await aplicarFiltroClienteDocumentos(
+                clienteDocumentosSelect.value,
+                false
+            );
+        } else {
+            proyectosIdsClienteDocumentos.clear();
+        }
+
+    } catch (error) {
+        console.error(
+            "No se pudieron cargar los clientes:",
+            error
+        );
+
+        proyectosIdsClienteDocumentos.clear();
+
+        if (mensajeClientesDocumentosVacios) {
+            mensajeClientesDocumentosVacios.hidden = false;
+            mensajeClientesDocumentosVacios.textContent =
+                "No se pudieron cargar los clientes. Verifica la conexión con el servidor.";
+        }
+
+        throw error;
+    }
+}
+
+async function aplicarFiltroClienteDocumentos(
+    clienteId,
+    renderizar = true
+) {
+    proyectosIdsClienteDocumentos.clear();
+
+    if (!clienteId) {
+        if (renderizar) {
+            aplicarFiltros();
+        }
+
+        return;
+    }
+
+    const proyectos = await obtenerJSON(
+        `${API_URL}/proyectos/cliente/${encodeURIComponent(clienteId)}`,
+        "No se pudieron cargar los proyectos del cliente"
+    );
+
+    if (!Array.isArray(proyectos)) {
+        throw new Error(
+            "El backend no devolvió una lista de proyectos."
+        );
+    }
+
+    proyectos.forEach(proyecto => {
+        if (proyecto.id != null) {
+            proyectosIdsClienteDocumentos.add(
+                String(proyecto.id)
+            );
+        }
+    });
+
+    if (renderizar) {
+        aplicarFiltros();
+    }
+}
+
+function seleccionarClienteDocumentos(clienteId) {
+    if (!clienteDocumentosSelect) return;
+
+    clienteDocumentosSelect.value = String(clienteId);
+
+    clienteDocumentosSelect.dispatchEvent(
+        new Event("change", { bubbles: true })
+    );
+
+    actualizarClienteSeleccionadoDocumentos();
+    actualizarOpcionesClientesDocumentos();
+    mostrarSelectorClientesDocumentos(false);
+}
+
+btnCambiarClienteDocumentos?.addEventListener(
+    "click",
+    function () {
+        const abierto =
+            btnCambiarClienteDocumentos.getAttribute(
+                "aria-expanded"
+            ) === "true";
+
+        mostrarSelectorClientesDocumentos(!abierto);
+    }
+);
+
+clienteDocumentosSelect?.addEventListener(
+    "change",
+    async function () {
+        actualizarClienteSeleccionadoDocumentos();
+        actualizarOpcionesClientesDocumentos();
+
+        try {
+            await aplicarFiltroClienteDocumentos(this.value);
+        } catch (error) {
+            console.error(
+                "Error al filtrar documentos por cliente:",
+                error
+            );
+
+            mostrarNotificacion(
+                error.message ||
+                    "No se pudieron filtrar los documentos por cliente.",
+                "error"
+            );
+        }
+    }
+);
+
 
 /* =========================================
    FILTROS DINÁMICOS
    ========================================= */
 
 function cargarFiltros() {
-    const tipos = [...new Set(
-        documentosData
-            .map(documento => documento.tipo_documento_nombre)
-            .filter(Boolean)
-    )].sort((a, b) => a.localeCompare(b, "es"));
+    if (filtroTipo) {
+        const tipos = [...new Set(
+            documentosData
+                .map(documento => documento.tipo_documento_nombre)
+                .filter(Boolean)
+        )].sort((a, b) => a.localeCompare(b, "es"));
 
-    const versiones = [...new Set(
-        documentosData
-            .map(documento => Number(documento.version))
-            .filter(version => Number.isFinite(version))
-    )].sort((a, b) => a - b);
+        filtroTipo.innerHTML = `
+            <option value="">Todos</option>
+            ${tipos.map(tipo => `
+                <option value="${escaparHTML(tipo)}">
+                    ${escaparHTML(tipo)}
+                </option>
+            `).join("")}
+        `;
+    }
 
-    filtroTipo.innerHTML = `
-        <option value="">Todos</option>
-        ${tipos.map(tipo => `
-            <option value="${escaparHTML(tipo)}">
-                ${escaparHTML(tipo)}
-            </option>
-        `).join("")}
-    `;
+    if (filtroTecnico) {
+        const tecnicos = new Map();
 
-    filtroVersion.innerHTML = `
-        <option value="">Todas</option>
-        ${versiones.map(version => `
-            <option value="${version}">v${version}</option>
-        `).join("")}
-    `;
+        asignacionesData.forEach(asignacion => {
+            (asignacion.tecnicos || []).forEach(tecnico => {
+                if (tecnico.id == null) return;
+
+                const nombre = [
+                    tecnico.nombre,
+                    tecnico.apellido
+                ].filter(Boolean).join(" ").trim();
+
+                tecnicos.set(String(tecnico.id), nombre);
+            });
+        });
+
+        const opciones = [...tecnicos.entries()]
+            .sort((a, b) => a[1].localeCompare(b[1], "es"));
+
+        filtroTecnico.innerHTML = `
+            <option value="">Todos</option>
+            ${opciones.map(([id, nombre]) => `
+                <option value="${escaparHTML(id)}">
+                    ${escaparHTML(nombre)}
+                </option>
+            `).join("")}
+        `;
+    }
 }
 
 /* =========================================
@@ -360,16 +637,117 @@ function htmlTarjeta(documento) {
 }
 
 /* =========================================
-   APLICAR FILTROS
+   VISTAS Y FILTROS DE DOCUMENTOS
    ========================================= */
 
-function aplicarFiltros() {
-    const texto = normalizar(buscar.value);
-    const tipo = filtroTipo.value;
-    const estado = filtroEstado.value;
-    const version = filtroVersion.value;
+function estadoVistaDocumento(estado) {
+    if (estado === "observado") {
+        return "observadas";
+    }
 
-    const filtrados = documentosData.filter(documento => {
+    if (estado === "completado") {
+        return "completadas";
+    }
+
+    return "pendientes";
+}
+
+function nombreVistaDocumento(vista) {
+    const nombres = {
+        pendientes: "Pendiente",
+        observadas: "Observada",
+        completadas: "Completada"
+    };
+
+    return nombres[vista] || "Pendiente";
+}
+
+function actualizarContadoresDocumentos(documentos) {
+    const contadores = {
+        pendientes: 0,
+        observadas: 0,
+        completadas: 0
+    };
+
+    documentos.forEach(documento => {
+        const vista = estadoVistaDocumento(
+            documento.estado_asignacion
+        );
+
+        contadores[vista]++;
+    });
+
+    const elementos = {
+        pendientes: document.getElementById(
+            "countDocumentosPendientes"
+        ),
+        observadas: document.getElementById(
+            "countDocumentosObservados"
+        ),
+        completadas: document.getElementById(
+            "countDocumentosCompletados"
+        )
+    };
+
+    Object.entries(elementos).forEach(([vista, elemento]) => {
+        if (elemento) {
+            elemento.textContent = contadores[vista];
+        }
+    });
+}
+
+function actualizarVistaActivaDocumentos() {
+    tarjetasVistaDocumentos.forEach(button => {
+        const activa =
+            button.dataset.documentView === vistaActualDocumentos;
+
+        button.classList.toggle("active", activa);
+        button.setAttribute("aria-pressed", String(activa));
+    });
+}
+
+function aplicarFiltros() {
+    const texto = normalizar(buscar?.value);
+    const tipo = filtroTipo?.value || "";
+    const tecnicoId = filtroTecnico?.value || "";
+    const fecha = filtroFecha?.value || "";
+
+    // Primero se aplica el cliente seleccionado.
+    const documentosCliente = documentosData.filter(documento => {
+        if (!clienteDocumentosSelect?.value) {
+            return true;
+        }
+
+        return proyectosIdsClienteDocumentos.has(
+            String(documento.asignacion?.proyecto_id)
+        );
+    });
+
+    // Los contadores representan todos los documentos del cliente,
+    // independientemente de los filtros secundarios.
+    actualizarContadoresDocumentos(documentosCliente);
+
+    actualizarVistaActivaDocumentos();
+
+    const filtrados = documentosCliente.filter(documento => {
+        const asignacion = documento.asignacion;
+
+        const vistaDocumento = estadoVistaDocumento(
+            documento.estado_asignacion
+        );
+
+        const tecnicos = asignacion?.tecnicos || [];
+
+        const coincideTecnico =
+            !tecnicoId ||
+            tecnicos.some(tecnico =>
+                String(tecnico.id) === String(tecnicoId)
+            );
+
+        const fechaDocumento = documento.fecha_carga
+            ? String(documento.fecha_carga).substring(0, 10)
+            : "";
+
         const contenido = normalizar([
             documento.nombre_archivo,
             documento.proyecto_nombre,
@@ -377,13 +755,19 @@ function aplicarFiltros() {
             documento.tipo_documento_nombre,
             documento.asignacion_id,
             documento.estado,
-            documento.version
+            documento.estado_asignacion,
+            documento.version,
+            asignacion?.cliente_nombre,
+            ...tecnicos.map(tecnico =>
+                `${tecnico.nombre || ""} ${tecnico.apellido || ""}`
+            )
         ].join(" "));
 
-        return (!texto || contenido.includes(texto))
+        return vistaDocumento === vistaActualDocumentos
+            && (!texto || contenido.includes(texto))
             && (!tipo || documento.tipo_documento_nombre === tipo)
-            && (!estado || documento.estado === estado)
-            && (!version || String(documento.version) === version);
+            && coincideTecnico
+            && (!fecha || fechaDocumento === fecha);
     });
 
     if (!filtrados.length) {
@@ -391,9 +775,12 @@ function aplicarFiltros() {
             <div class="document-empty-state">
                 <i class="bi bi-search"></i>
                 <strong>No se encontraron documentos</strong>
-                <span>No hay documentos registrados que coincidan con los filtros.</span>
+                <span>
+                    No hay documentos registrados que coincidan con los filtros seleccionados.
+                </span>
             </div>
         `;
+
         return;
     }
 
@@ -402,20 +789,34 @@ function aplicarFiltros() {
         .join("");
 }
 
+
 /* =========================================
-   EVENTOS
+   EVENTOS DE FILTROS Y VISTAS
    ========================================= */
 
-buscar.addEventListener("input", aplicarFiltros);
-filtroTipo.addEventListener("change", aplicarFiltros);
-filtroEstado.addEventListener("change", aplicarFiltros);
-filtroVersion.addEventListener("change", aplicarFiltros);
+tarjetasVistaDocumentos.forEach(button => {
+    button.addEventListener("click", function () {
+        const vista = this.dataset.documentView;
 
-btnReset.addEventListener("click", () => {
-    buscar.value = "";
-    filtroTipo.value = "";
-    filtroEstado.value = "";
-    filtroVersion.value = "";
+        if (!["pendientes", "observadas", "completadas"].includes(vista)) {
+            return;
+        }
+
+        vistaActualDocumentos = vista;
+        aplicarFiltros();
+    });
+});
+
+buscar?.addEventListener("input", aplicarFiltros);
+filtroTipo?.addEventListener("change", aplicarFiltros);
+filtroTecnico?.addEventListener("change", aplicarFiltros);
+filtroFecha?.addEventListener("change", aplicarFiltros);
+
+btnReset?.addEventListener("click", function () {
+    if (buscar) buscar.value = "";
+    if (filtroTipo) filtroTipo.value = "";
+    if (filtroTecnico) filtroTecnico.value = "";
+    if (filtroFecha) filtroFecha.value = "";
 
     aplicarFiltros();
 });
