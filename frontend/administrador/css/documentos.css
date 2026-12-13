@@ -605,7 +605,7 @@
 
 .document-assignment-meta {
     display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    grid-template-columns: 1.5fr 1fr 1fr;
     gap: 18px;
     padding: 17px 22px;
     border-top: 1px solid #edf0f4;
@@ -1489,5 +1489,175 @@
 @media (prefers-reduced-motion: reduce) {
     .document-client-skeleton .skeleton-placeholder {
         animation: none;
+    }
+}
+
+/* =========================================
+   SKELETON - TARJETA DE CLIENTE
+   ========================================= */
+
+.document-client-card.is-loading {
+    background: #f7f8fa;
+}
+
+/* Icono */
+
+.document-client-card.is-loading .document-client-icon {
+    background: linear-gradient(
+        100deg,
+        #e9edf2 25%,
+        #dfe4ea 45%,
+        #e9edf2 65%
+    ) !important;
+    background-size: 200% 100% !important;
+    animation: documentos-shimmer 1.4s ease-in-out infinite;
+    color: transparent !important;
+}
+
+.document-client-card.is-loading .document-client-icon i {
+    visibility: hidden;
+}
+
+/* Información del cliente */
+
+.document-client-card.is-loading .document-client-info h2,
+.document-client-card.is-loading .document-client-info p {
+    color: transparent !important;
+    border-radius: 5px;
+    background: linear-gradient(
+        100deg,
+        #e9edf2 25%,
+        #dfe4ea 45%,
+        #e9edf2 65%
+    );
+    background-size: 200% 100%;
+    animation: documentos-shimmer 1.4s ease-in-out infinite;
+}
+
+.document-client-card.is-loading .document-client-info h2 {
+    width: 210px;
+    height: 22px;
+    margin-bottom: 6px;
+}
+
+.document-client-card.is-loading .document-client-info p {
+    width: 125px;
+    height: 14px;
+}
+
+/* Botón */
+
+.document-client-card.is-loading .document-client-toggle {
+    visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .document-client-card.is-loading .document-client-icon,
+    .document-client-card.is-loading .document-client-info h2,
+    .document-client-card.is-loading .document-client-info p {
+        animation: none;
+    }
+}
+
+
+/* =========================================
+   DESPLEGABLE DE INFORMACIÓN DEL DOCUMENTO
+   ========================================= */
+
+.document-assignment-dropdown {
+    margin: 0 22px;
+    border-top: 1px solid #edf0f4;
+}
+
+.document-details-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 45px;
+    padding: 0 2px;
+    border: 0;
+    background: transparent;
+    color: #566174;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.document-details-toggle:hover,
+.document-details-toggle[aria-expanded="true"] {
+    color: #246bce;
+}
+
+.document-details-toggle > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.document-details-toggle > span i {
+    font-size: 14px;
+}
+
+.document-details-chevron {
+    color: #8992a2;
+    font-size: 11px;
+    transition: transform 0.2s ease;
+}
+
+.document-details-toggle[aria-expanded="true"]
+.document-details-chevron {
+    transform: rotate(180deg);
+}
+
+.document-assignment-details[hidden] {
+    display: none !important;
+}
+
+.document-assignment-details {
+    padding-bottom: 17px;
+}
+
+.document-assignment-details .document-assignment-meta {
+    grid-template-columns: 1.5fr 1fr 1fr;
+    padding: 16px;
+    border: 1px solid #edf0f4;
+    border-radius: 9px;
+    background: #fcfcfd;
+}
+
+/* Estado En revisión */
+
+.status-review {
+    color: #8b5cc7;
+    background: #f3eefe;
+}
+
+/* Adaptación a pantallas pequeñas */
+
+@media (max-width: 1100px) {
+    .document-assignment-details .document-assignment-meta {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .document-assignment-dropdown {
+        margin: 0 17px;
+    }
+
+    .document-assignment-details .document-assignment-meta {
+        grid-template-columns: 1fr;
+        gap: 13px;
+        padding: 14px;
+    }
+
+    .document-details-toggle {
+        min-height: 43px;
+        font-size: 11px;
     }
 }

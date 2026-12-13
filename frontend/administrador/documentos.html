@@ -182,7 +182,11 @@
             </div>
 
             <!-- CLIENTE SELECCIONADO -->
-            <div class="assignment-client-card document-client-card">
+            <div
+                class="assignment-client-card document-client-card is-loading"
+                id="documentClientCard"
+                aria-busy="true"
+            >
 
                 <div class="assignment-client-icon document-client-icon">
                     <i class="bi bi-building"></i>
@@ -210,6 +214,7 @@
             <div
                 id="selectorClientesDocumentos"
                 class="assignment-client-dropdown document-client-dropdown"
+                hidden
             >
                 <div class="assignment-client-dropdown-header">
                     <div>

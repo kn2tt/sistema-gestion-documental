@@ -48,7 +48,6 @@ let documentosData = [];
 let asignacionesData = [];
 let proyectosIdsClienteDocumentos = new Set();
 let vistaActualDocumentos = "pendientes";
-let clientesDocumentosCargando = false;
 
 function escaparHTML(valor) {
     return String(valor ?? "").replace(/[&<>"']/g, caracter => ({
@@ -99,32 +98,77 @@ async function obtenerJSON(url, mensaje) {
    ESTADOS DEL DOCUMENTO
    ========================================= */
 
-function datosEstadoDocumento(estado) {
+
+function formatearEstado(estado) {
+    if (!estado) return "No disponible";
+
     const estados = {
+        en_revision: "En revisión",
+        en_proceso: "En proceso",
+        completado: "Completado",
+        completada: "Completada",
+        pendiente: "Pendiente",
+        observado: "Observado",
+        observada: "Observada",
+        cancelado: "Cancelado",
+        cancelada: "Cancelada"
+    };
+
+    const clave = normalizar(estado).replace(/[\s-]+/g, "_");
+
+    if (estados[clave]) {
+        return estados[clave];
+    }
+
+    return String(estado)
+        .replace(/[_-]+/g, " ")
+        .trim()
+        .replace(/\b\p{L}/gu, letra => letra.toUpperCase());
+}
+
+function datosEstadoDocumento(estado) {
+    const clave = normalizar(estado).replace(/[\s-]+/g, "_");
+
+    const estados = {
+        pendiente: {
+            texto: "Pendiente",
+            clase: "status-pending",
+            icono: "bi-clock"
+        },
+        pendiente_documentacion: {
+            texto: "Pendiente de documentación",
+            clase: "status-pending",
+            icono: "bi-clock"
+        },
         en_proceso: {
             texto: "En proceso",
             clase: "status-process",
             icono: "bi-hourglass-split"
         },
-        completado: {
-            texto: "Completado",
-            clase: "status-complete",
-            icono: "bi-check-circle"
+        en_documentacion: {
+            texto: "En documentación",
+            clase: "status-process",
+            icono: "bi-file-earmark-text"
+        },
+        en_revision: {
+            texto: "En revisión",
+            clase: "status-review",
+            icono: "bi-search"
         },
         observado: {
             texto: "Observado",
             clase: "status-observed",
             icono: "bi-exclamation-circle"
         },
-        pendiente: {
-            texto: "Pendiente",
-            clase: "status-pending",
-            icono: "bi-clock"
+        completado: {
+            texto: "Completado",
+            clase: "status-complete",
+            icono: "bi-check-circle"
         }
     };
 
-    return estados[estado] || {
-        texto: estado || "Sin estado",
+    return estados[clave] || {
+        texto: formatearEstado(estado),
         clase: "status-process",
         icono: "bi-file-earmark-text"
     };
@@ -170,8 +214,7 @@ function iconoDocumento(nombreArchivo) {
 async function cargarDocumentos() {
     if (!contenedor) return;
 
-    clientesDocumentosCargando = true;
-    mostrarSkeletonClientesDocumentos();
+    const inicioCargaClientes = Date.now();
 
     contenedor.innerHTML = `
         <div class="content-card document-loading">
@@ -224,13 +267,15 @@ async function cargarDocumentos() {
             };
         });
 
-        await cargarClientesDocumentos(clientes);
+        await cargarClientesDocumentos(
+            clientes,
+            inicioCargaClientes
+        );
 
         cargarFiltros();
         aplicarFiltros();
 
     } catch (error) {
-        clientesDocumentosCargando = false;
         console.error("Error al cargar documentos:", error);
 
         if (listaClientesDocumentos) {
@@ -248,6 +293,15 @@ async function cargarDocumentos() {
                 <span>${escaparHTML(error.message)}</span>
             </div>
         `;
+    } finally {
+        const clienteCard = document.getElementById(
+            "documentClientCard"
+        );
+
+        if (clienteCard) {
+            clienteCard.classList.remove("is-loading");
+            clienteCard.setAttribute("aria-busy", "false");
+        }
     }
 }
 
@@ -358,7 +412,10 @@ function renderizarClientesDocumentos(clientes) {
     actualizarOpcionesClientesDocumentos();
 }
 
-async function cargarClientesDocumentos(clientesCargados = null) {
+async function cargarClientesDocumentos(
+    clientesCargados = null,
+    inicioCarga = null
+) {
     if (!clienteDocumentosSelect || !listaClientesDocumentos) {
         return;
     }
@@ -375,6 +432,19 @@ async function cargarClientesDocumentos(clientesCargados = null) {
             throw new Error(
                 "El backend no devolvió una lista de clientes."
             );
+        }
+
+        // Mantener visible el skeleton al menos 350 ms
+        // para evitar que desaparezca antes de que el navegador lo muestre.
+        if (inicioCarga !== null) {
+            const tiempoTranscurrido = Date.now() - inicioCarga;
+            const tiempoRestante = 350 - tiempoTranscurrido;
+
+            if (tiempoRestante > 0) {
+                await new Promise(resolve =>
+                    setTimeout(resolve, tiempoRestante)
+                );
+            }
         }
 
         clienteDocumentosSelect.innerHTML = "";
@@ -577,13 +647,23 @@ function cargarFiltros() {
    TARJETAS DE DOCUMENTOS
    ========================================= */
 
+
 function htmlTarjeta(documento) {
-    const estado = datosEstadoDocumento(documento.estado);
+    const estado = datosEstadoDocumento(
+        documento.estado_asignacion ||
+        documento.asignacion?.estado ||
+        documento.estado
+    );
     const archivo = documento.nombre_archivo || "Documento sin nombre";
     const icono = iconoDocumento(archivo);
     const asignacionId = documento.asignacion_id;
+
     const detalleUrl =
         `detalle-documentos.html?id=${encodeURIComponent(asignacionId)}`;
+
+    const detallesId = "document-details-" +
+        String(documento.id ?? `${asignacionId}-${archivo}`)
+            .replace(/[^a-zA-Z0-9_-]/g, "-");
 
     return `
         <article class="content-card document-assignment">
@@ -601,10 +681,6 @@ function htmlTarjeta(documento) {
                         <div class="document-assignment-code">
                             <span class="assignment-code">
                                 ASG-${String(asignacionId).padStart(4, "0")}
-                            </span>
-
-                            <span class="document-project-type">
-                                ${escaparHTML(documento.tipo_documento_nombre || "Documento")}
                             </span>
                         </div>
 
@@ -630,42 +706,71 @@ function htmlTarjeta(documento) {
 
             </div>
 
-            <div class="document-assignment-meta">
+            <div class="document-assignment-dropdown">
 
-                <div class="document-meta-item">
-                    <span class="document-meta-label">Documento entregado</span>
+                <button
+                    type="button"
+                    class="document-details-toggle"
+                    aria-expanded="false"
+                    aria-controls="${detallesId}"
+                >
+                    <span>
+                        <i class="bi bi-info-circle"></i>
+                        Información del documento
+                    </span>
 
-                    <div class="document-file">
-                        <div class="document-file-icon ${icono.clase}">
-                            <i class="bi ${icono.icono}"></i>
+                    <i class="bi bi-chevron-down document-details-chevron"></i>
+                </button>
+
+                <div
+                    class="document-assignment-details"
+                    id="${detallesId}"
+                    hidden
+                >
+
+                    <div class="document-assignment-meta">
+
+                        <div class="document-meta-item">
+                            <span class="document-meta-label">
+                                Documento entregado
+                            </span>
+
+                            <div class="document-file">
+                                <div class="document-file-icon ${icono.clase}">
+                                    <i class="bi ${icono.icono}"></i>
+                                </div>
+
+                                <div class="document-file-info">
+                                    <strong title="${escaparHTML(archivo)}">
+                                        ${escaparHTML(archivo)}
+                                    </strong>
+                                    <span>
+                                        Versión ${escaparHTML(documento.version ?? "—")}
+                                    </span>
+                                </div>
+                            </div>
                         </div>
 
-                        <div class="document-file-info">
-                            <strong title="${escaparHTML(archivo)}">
-                                ${escaparHTML(archivo)}
+                        <div class="document-meta-item">
+                            <span class="document-meta-label">
+                                Tipo de documento
+                            </span>
+                            <strong>
+                                ${escaparHTML(documento.tipo_documento_nombre || "No especificado")}
                             </strong>
-                            <span>Versión ${escaparHTML(documento.version ?? "—")}</span>
                         </div>
+
+                        <div class="document-meta-item">
+                            <span class="document-meta-label">
+                                Fecha de entrega
+                            </span>
+                            <strong>
+                                ${escaparHTML(fechaTexto(documento.fecha_carga))}
+                            </strong>
+                        </div>
+
                     </div>
-                </div>
 
-                <div class="document-meta-item">
-                    <span class="document-meta-label">Tipo de documento</span>
-                    <strong>${escaparHTML(documento.tipo_documento_nombre || "No especificado")}</strong>
-                </div>
-
-                <div class="document-meta-item">
-                    <span class="document-meta-label">Fecha de entrega</span>
-                    <strong>${escaparHTML(fechaTexto(documento.fecha_carga))}</strong>
-                </div>
-
-                <div class="document-meta-item">
-                    <span class="document-meta-label">Estado de asignación</span>
-                    <strong>${escaparHTML(
-                    documento.asignacion?.estado ||
-                    documento.estado_asignacion ||
-                    "No disponible"
-                )}</strong>
                 </div>
 
             </div>
@@ -857,6 +962,27 @@ function aplicarFiltros() {
         .join("");
 }
 
+
+/* =========================================
+   DESPLEGABLE DE INFORMACIÓN DEL DOCUMENTO
+   ========================================= */
+
+contenedor?.addEventListener("click", function (event) {
+    const boton = event.target.closest(".document-details-toggle");
+
+    if (!boton) return;
+
+    const detallesId = boton.getAttribute("aria-controls");
+    const detalles = document.getElementById(detallesId);
+
+    if (!detalles) return;
+
+    const mostrar = detalles.hidden;
+
+    detalles.hidden = !mostrar;
+
+    boton.setAttribute("aria-expanded", String(mostrar));
+});
 
 /* =========================================
    EVENTOS DE FILTROS Y VISTAS
