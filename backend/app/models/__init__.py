@@ -26,3 +26,5 @@ from app.models.document_operation import DocumentOperation
 from app.models.document_checklist_progress import DocumentChecklistProgress
 from app.models.auth_protection import AuthProtectionState
 from app.models.notification import Notification
+from app.models.mobile_session import MobileSession
+from app.models.mobile_launch_code import MobileLaunchCode

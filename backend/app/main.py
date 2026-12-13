@@ -66,6 +66,12 @@ from app.controllers.indicator_controller import (
 from app.controllers.notification_controller import (
     router as notification_router,
 )
+from app.controllers.mobile_auth_controller import (
+    router as mobile_auth_router,
+)
+from app.controllers.mobile_evidence_controller import (
+    router as mobile_evidence_router,
+)
 
 scheduler = BackgroundScheduler(
     timezone=ZoneInfo("America/Lima")
@@ -166,6 +172,8 @@ app.add_middleware(
 
 app.include_router(auth_router)
 
+app.include_router(mobile_auth_router)
+
 app.include_router(
     notification_router,
     dependencies=[Depends(get_current_user)],
@@ -246,6 +254,10 @@ app.include_router(
 app.include_router(
     evidence_router,
     dependencies=[Depends(get_current_user)],
+)
+
+app.include_router(
+    mobile_evidence_router
 )
 
 app.include_router(
