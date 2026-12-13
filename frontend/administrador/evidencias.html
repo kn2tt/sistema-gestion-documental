@@ -228,200 +228,262 @@
 
             </div>
 
-
-            <!-- FILTROS -->
-            <div class="content-card filters-card">
-
-                <div class="filters-header">
-
-                    <div>
-                        <h2>Filtrar evidencias</h2>
-                        <span>Busca evidencias por proyecto, site o estado.</span>
-                    </div>
-
-                    <button
-                        type="button"
-                        class="btn-filter-reset"
-                        id="btnReset"
-                    >
-                        <i class="bi bi-arrow-counterclockwise"></i>
-                        Limpiar
-                    </button>
-
+            <!-- CLIENTE SELECCIONADO -->
+            <div
+                class="evidence-client-card is-loading"
+                id="evidenceClientCard"
+                aria-busy="true"
+            >
+                <div class="evidence-client-icon">
+                    <i class="bi bi-building"></i>
                 </div>
 
+                <div class="evidence-client-info">
+                    <h2 id="clienteEvidenciasNombre">Cargando clientes...</h2>
+                    <p>Cliente actual</p>
+                </div>
 
-                <div class="filters-grid">
+                <button
+                    type="button"
+                    id="btnCambiarClienteEvidencias"
+                    class="assignment-client-toggle"
+                    aria-label="Mostrar clientes"
+                    aria-expanded="false"
+                    aria-controls="selectorClientesEvidencias"
+                >
+                    <i class="bi bi-chevron-down"></i>
+                </button>
+            </div>
 
-                    <div class="filter-group search-filter">
+            <!-- SELECTOR DESPLEGABLE DE CLIENTES -->
+            <div
+                id="selectorClientesEvidencias"
+                class="evidence-client-dropdown"
+                hidden
+            >
+                <div class="evidence-client-dropdown-header">
+                    <div>
+                        <h3>Selecciona un cliente</h3>
+                        <p>Elige el cliente cuyas evidencias deseas consultar.</p>
+                    </div>
+                </div>
 
-                        <label for="searchInput">
-                            Buscar
-                        </label>
+                <div
+                    id="listaClientesEvidencias"
+                    class="evidence-client-list"
+                ></div>
 
-                        <div class="input-icon">
+                <p
+                    id="mensajeClientesEvidenciasVacios"
+                    class="evidence-client-empty"
+                    hidden
+                >
+                    No hay clientes disponibles.
+                </p>
+            </div>
 
-                            <i class="bi bi-search"></i>
+            <select
+                id="clienteEvidenciasSelect"
+                class="visually-hidden"
+                tabindex="-1"
+                aria-hidden="true"
+            >
+                <option value="">Cargando clientes...</option>
+            </select>
 
-                            <input
-                                type="text"
-                                id="searchInput"
-                                class="form-control"
-                                placeholder="Proyecto, site o requisito..."
+            <!-- VISTAS POR ESTADO -->
+            <div class="evidence-status-views">
+
+                <button
+                    type="button"
+                    class="evidence-view-card active"
+                    data-evidence-view="pendientes"
+                    aria-pressed="true"
+                >
+                    <span class="evidence-view-icon pending-icon">
+                        <i class="bi bi-clock-history"></i>
+                    </span>
+
+                    <span class="evidence-view-content">
+                        <strong>Pendientes</strong>
+                        <small>Asignaciones en proceso de documentación</small>
+                    </span>
+
+                    <i class="bi bi-chevron-right evidence-view-arrow"></i>
+                </button>
+
+                <button
+                    type="button"
+                    class="evidence-view-card"
+                    data-evidence-view="observadas"
+                    aria-pressed="false"
+                >
+                    <span class="evidence-view-icon observed-icon">
+                        <i class="bi bi-exclamation-circle"></i>
+                    </span>
+
+                    <span class="evidence-view-content">
+                        <strong>Observadas</strong>
+                        <small>Requieren corrección</small>
+                    </span>
+
+                    <i class="bi bi-chevron-right evidence-view-arrow"></i>
+                </button>
+
+                <button
+                    type="button"
+                    class="evidence-view-card"
+                    data-evidence-view="completadas"
+                    aria-pressed="false"
+                >
+                    <span class="evidence-view-icon completed-icon">
+                        <i class="bi bi-check-circle"></i>
+                    </span>
+
+                    <span class="evidence-view-content">
+                        <strong>Completadas</strong>
+                        <small>Asignaciones finalizadas</small>
+                    </span>
+
+                    <i class="bi bi-chevron-right evidence-view-arrow"></i>
+                </button>
+
+            </div>
+
+            <!-- BUSCADOR Y FILTROS -->
+            <div class="evidence-toolbar">
+
+                <div class="evidence-search">
+                    <i class="bi bi-search"></i>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        class="form-control"
+                        placeholder="Buscar proyecto, site, técnico o requisito..."
+                    >
+                </div>
+
+                <button
+                    type="button"
+                    class="btn btn-light evidence-filter-toggle"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#filtrosEvidencias"
+                    aria-expanded="false"
+                    aria-controls="filtrosEvidencias"
+                >
+                    <i class="bi bi-sliders"></i>
+                    Filtros
+                    <i class="bi bi-chevron-down"></i>
+                </button>
+
+            </div>
+
+            <div class="collapse" id="filtrosEvidencias">
+
+                <div class="evidence-filters-card">
+
+                    <div class="evidence-filters-grid">
+
+                        <div class="filter-group">
+                            <label for="documentTypeFilter">
+                                Tipo de documento
+                            </label>
+
+                            <select
+                                id="documentTypeFilter"
+                                class="form-select"
                             >
+                                <option value="">Todos</option>
+                            </select>
+                        </div>
 
+                        <div class="filter-group">
+                            <label for="dateFilter">
+                                Fecha de actualización
+                            </label>
+
+                            <select id="dateFilter" class="form-select">
+                                <option value="">Todas</option>
+                                <option value="today">Hoy</option>
+                                <option value="week">Últimos 7 días</option>
+                                <option value="month">Este mes</option>
+                            </select>
                         </div>
 
                     </div>
 
-
-                    <div class="filter-group">
-
-                        <label for="statusFilter">
-                            Estado
-                        </label>
-
-                        <select
-                            id="statusFilter"
-                            class="form-select"
+                    <div class="evidence-filter-footer">
+                        <button
+                            type="button"
+                            class="btn-filter-reset"
+                            id="btnReset"
                         >
-                            <option value="">Todos</option>
-                            <option value="completa">Completa</option>
-                            <option value="pendiente">Pendiente</option>
-                        </select>
-
-                    </div>
-
-
-                    <div class="filter-group">
-
-                        <label for="documentTypeFilter">
-                            Tipo de documento
-                        </label>
-
-                        <select
-                            id="documentTypeFilter"
-                            class="form-select"
-                        >
-                            <option value="">Todos</option>
-                        </select>
-
-                    </div>
-
-
-                    <div class="filter-group">
-
-                        <label for="dateFilter">
-                            Fecha
-                        </label>
-
-                        <select
-                            id="dateFilter"
-                            class="form-select"
-                        >
-                            <option value="">Todas</option>
-                            <option value="today">Hoy</option>
-                            <option value="week">Últimos 7 días</option>
-                            <option value="month">Este mes</option>
-                        </select>
-
+                            <i class="bi bi-arrow-counterclockwise"></i>
+                            Limpiar filtros
+                        </button>
                     </div>
 
                 </div>
 
             </div>
 
-            <!-- EVIDENCIAS AGRUPADAS POR ASIGNACIÓN -->
             <div class="evidence-groups" id="evidenceTableBody" aria-busy="true">
 
+                <!-- SKELETON 1 -->
                 <article class="content-card evidence-assignment evidence-skeleton">
+
                     <div class="evidence-assignment-header">
                         <div class="evidence-assignment-main">
                             <div class="skeleton-placeholder skeleton-icon"></div>
+
                             <div class="evidence-assignment-title skeleton-title-group">
                                 <div class="skeleton-placeholder skeleton-code"></div>
                                 <div class="skeleton-placeholder skeleton-title"></div>
                                 <div class="skeleton-placeholder skeleton-subtitle"></div>
                             </div>
                         </div>
+
                         <div class="skeleton-placeholder skeleton-status"></div>
                     </div>
 
-                    <div class="evidence-assignment-meta">
-                        <div class="evidence-meta-item">
-                            <div class="skeleton-placeholder skeleton-label"></div>
-                            <div class="skeleton-person">
-                                <div class="skeleton-placeholder skeleton-avatar"></div>
-                                <div class="skeleton-placeholder skeleton-person-name"></div>
-                            </div>
-                            <div class="skeleton-person">
-                                <div class="skeleton-placeholder skeleton-avatar"></div>
-                                <div class="skeleton-placeholder skeleton-person-name short"></div>
-                            </div>
-                        </div>
-
-                        <div class="evidence-meta-item">
-                            <div class="skeleton-placeholder skeleton-label"></div>
-                            <div class="skeleton-placeholder skeleton-medium"></div>
-                        </div>
-
-                        <div class="evidence-meta-item evidence-progress">
-                            <div class="skeleton-placeholder skeleton-label"></div>
-                            <div class="skeleton-placeholder skeleton-progress-text"></div>
-                            <div class="skeleton-placeholder skeleton-progress-bar"></div>
-                            <div class="skeleton-placeholder skeleton-caption"></div>
-                        </div>
+                    <div class="evidence-assignment-dropdown">
+                        <div class="skeleton-placeholder skeleton-details-toggle"></div>
                     </div>
 
                     <div class="evidence-assignment-footer">
                         <div class="skeleton-placeholder skeleton-footer-text"></div>
                         <div class="skeleton-placeholder skeleton-button"></div>
                     </div>
+
                 </article>
 
+                <!-- SKELETON 2 -->
                 <article class="content-card evidence-assignment evidence-skeleton">
+
                     <div class="evidence-assignment-header">
                         <div class="evidence-assignment-main">
                             <div class="skeleton-placeholder skeleton-icon"></div>
+
                             <div class="evidence-assignment-title skeleton-title-group">
                                 <div class="skeleton-placeholder skeleton-code"></div>
                                 <div class="skeleton-placeholder skeleton-title"></div>
                                 <div class="skeleton-placeholder skeleton-subtitle"></div>
                             </div>
                         </div>
+
                         <div class="skeleton-placeholder skeleton-status"></div>
                     </div>
 
-                    <div class="evidence-assignment-meta">
-                        <div class="evidence-meta-item">
-                            <div class="skeleton-placeholder skeleton-label"></div>
-                            <div class="skeleton-person">
-                                <div class="skeleton-placeholder skeleton-avatar"></div>
-                                <div class="skeleton-placeholder skeleton-person-name"></div>
-                            </div>
-                            <div class="skeleton-person">
-                                <div class="skeleton-placeholder skeleton-avatar"></div>
-                                <div class="skeleton-placeholder skeleton-person-name short"></div>
-                            </div>
-                        </div>
-
-                        <div class="evidence-meta-item">
-                            <div class="skeleton-placeholder skeleton-label"></div>
-                            <div class="skeleton-placeholder skeleton-medium"></div>
-                        </div>
-
-                        <div class="evidence-meta-item evidence-progress">
-                            <div class="skeleton-placeholder skeleton-label"></div>
-                            <div class="skeleton-placeholder skeleton-progress-text"></div>
-                            <div class="skeleton-placeholder skeleton-progress-bar"></div>
-                            <div class="skeleton-placeholder skeleton-caption"></div>
-                        </div>
+                    <div class="evidence-assignment-dropdown">
+                        <div class="skeleton-placeholder skeleton-details-toggle"></div>
                     </div>
 
                     <div class="evidence-assignment-footer">
                         <div class="skeleton-placeholder skeleton-footer-text"></div>
                         <div class="skeleton-placeholder skeleton-button"></div>
                     </div>
+
                 </article>
 
             </div>

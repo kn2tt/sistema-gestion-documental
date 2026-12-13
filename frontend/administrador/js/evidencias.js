@@ -9,12 +9,51 @@ function apiFetch(url, opciones = {}) {
 
 const contenedor = document.getElementById("evidenceTableBody");
 const buscar = document.getElementById("searchInput");
-const filtroEstado = document.getElementById("statusFilter");
+
+const vistasEstado = document.querySelectorAll(".evidence-view-card");
+let vistaActual = "pendientes";
+
 const filtroDocumento = document.getElementById("documentTypeFilter");
 const filtroFecha = document.getElementById("dateFilter");
 const btnReset = document.getElementById("btnReset");
 
+const filtroEstadoAsignacion = document.getElementById(
+    "assignmentStatusFilter"
+);
+
+// Selector de clientes
+const clienteEvidenciasSelect = document.getElementById(
+    "clienteEvidenciasSelect"
+);
+
+const clienteEvidenciasNombre = document.getElementById(
+    "clienteEvidenciasNombre"
+);
+
+const btnCambiarClienteEvidencias = document.getElementById(
+    "btnCambiarClienteEvidencias"
+);
+
+const selectorClientesEvidencias = document.getElementById(
+    "selectorClientesEvidencias"
+);
+
+const listaClientesEvidencias = document.getElementById(
+    "listaClientesEvidencias"
+);
+
+const mensajeClientesEvidenciasVacios = document.getElementById(
+    "mensajeClientesEvidenciasVacios"
+);
+
+const evidenceClientCard = document.getElementById(
+    "evidenceClientCard"
+);
+
 let asignacionesData = [];
+
+let proyectosIdsClienteEvidencias = new Set();
+let clientesEvidenciasCargando = true;
 
 const ESTADOS_ENVIADOS = new Set([
     "pendiente_documentacion",
@@ -229,11 +268,19 @@ async function consultarAsignacion(asignacion) {
    ========================================= */
 
 async function cargarEvidencias() {
+    const inicioCargaClientes = Date.now();
+
     try {
-        const asignaciones = await obtenerJSON(
-            `${API_URL}/asignaciones/`,
-            "No se pudieron consultar las asignaciones"
-        );
+        const [asignaciones, clientes] = await Promise.all([
+            obtenerJSON(
+                `${API_URL}/asignaciones/`,
+                "No se pudieron consultar las asignaciones"
+            ),
+            obtenerJSON(
+                `${API_URL}/clientes/activos`,
+                "No se pudieron consultar los clientes"
+            )
+        ]);
 
         const enviadas = asignaciones.filter(
             asignacion => ESTADOS_ENVIADOS.has(asignacion.estado)
@@ -256,6 +303,11 @@ async function cargarEvidencias() {
 
         asignacionesData = resultados.filter(Boolean);
 
+        await cargarClientesEvidencias(
+            clientes,
+            inicioCargaClientes
+        );
+
         actualizarResumen();
         finalizarSkeletonResumen();
 
@@ -276,9 +328,267 @@ async function cargarEvidencias() {
 
         actualizarResumen([]);
         finalizarSkeletonResumen();
+
+        if (listaClientesEvidencias) {
+            listaClientesEvidencias.innerHTML = "";
+        }
+
+        if (mensajeClientesEvidenciasVacios) {
+            mensajeClientesEvidenciasVacios.hidden = false;
+            mensajeClientesEvidenciasVacios.textContent =
+                "No se pudieron cargar los clientes.";
+        }
+
         contenedor.setAttribute("aria-busy", "false");
+
+    } finally {
+        if (evidenceClientCard) {
+            evidenceClientCard.classList.remove("is-loading");
+            evidenceClientCard.setAttribute("aria-busy", "false");
+        }
+
+        clientesEvidenciasCargando = false;
     }
 }
+
+/* =========================================
+   SELECTOR DE CLIENTES
+   ========================================= */
+
+function mostrarSelectorClientesEvidencias(mostrar) {
+    if (!selectorClientesEvidencias || !btnCambiarClienteEvidencias) {
+        return;
+    }
+
+    selectorClientesEvidencias.hidden = !mostrar;
+
+    btnCambiarClienteEvidencias.setAttribute(
+        "aria-expanded",
+        String(mostrar)
+    );
+}
+
+function actualizarClienteSeleccionadoEvidencias() {
+    if (!clienteEvidenciasSelect || !clienteEvidenciasNombre) {
+        return;
+    }
+
+    const opcion = clienteEvidenciasSelect.selectedOptions[0];
+
+    clienteEvidenciasNombre.textContent =
+        opcion && opcion.value
+            ? opcion.textContent.trim()
+            : "Seleccionar cliente";
+}
+
+function actualizarOpcionesClientesEvidencias() {
+    if (!clienteEvidenciasSelect || !listaClientesEvidencias) {
+        return;
+    }
+
+    listaClientesEvidencias
+        .querySelectorAll(".evidence-client-option")
+        .forEach(button => {
+            const seleccionado =
+                button.dataset.value === clienteEvidenciasSelect.value;
+
+            button.classList.toggle("selected", seleccionado);
+            button.setAttribute(
+                "aria-pressed",
+                String(seleccionado)
+            );
+        });
+}
+
+function renderizarClientesEvidencias(clientes) {
+    if (!listaClientesEvidencias) return;
+
+    listaClientesEvidencias.innerHTML = "";
+
+    if (mensajeClientesEvidenciasVacios) {
+        mensajeClientesEvidenciasVacios.hidden = clientes.length > 0;
+    }
+
+    clientes.forEach(cliente => {
+        const id = cliente.id ?? cliente.client_id;
+        const nombre = cliente.nombre ?? cliente.name;
+
+        if (id == null || !nombre) return;
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "evidence-client-option";
+        button.dataset.value = String(id);
+
+        button.innerHTML = `
+            <span class="evidence-client-option-icon">
+                <i class="bi bi-building"></i>
+            </span>
+
+            <span class="evidence-client-option-name">
+                ${escaparHTML(nombre)}
+            </span>
+        `;
+
+        button.addEventListener("click", function () {
+            seleccionarClienteEvidencias(id);
+        });
+
+        listaClientesEvidencias.appendChild(button);
+    });
+
+    actualizarOpcionesClientesEvidencias();
+}
+
+async function cargarClientesEvidencias(
+    clientesCargados = null,
+    inicioCarga = null
+) {
+    if (!clienteEvidenciasSelect || !listaClientesEvidencias) {
+        return;
+    }
+
+    const clientes = Array.isArray(clientesCargados)
+        ? clientesCargados
+        : await obtenerJSON(
+            `${API_URL}/clientes/activos`,
+            "No se pudieron consultar los clientes"
+        );
+
+    if (!Array.isArray(clientes)) {
+        throw new Error(
+            "El backend no devolvió una lista de clientes."
+        );
+    }
+
+    // Mantener visible el skeleton al menos 350 ms.
+    if (inicioCarga !== null) {
+        const tiempoTranscurrido = Date.now() - inicioCarga;
+        const tiempoRestante = 350 - tiempoTranscurrido;
+
+        if (tiempoRestante > 0) {
+            await new Promise(resolve =>
+                setTimeout(resolve, tiempoRestante)
+            );
+        }
+    }
+
+    clienteEvidenciasSelect.innerHTML = "";
+
+    clientes.forEach(cliente => {
+        const id = cliente.id ?? cliente.client_id;
+        const nombre = cliente.nombre ?? cliente.name;
+
+        if (id == null || !nombre) return;
+
+        const opcion = document.createElement("option");
+
+        opcion.value = String(id);
+        opcion.textContent = nombre;
+
+        clienteEvidenciasSelect.appendChild(opcion);
+    });
+
+    renderizarClientesEvidencias(clientes);
+    actualizarClienteSeleccionadoEvidencias();
+
+    if (clienteEvidenciasSelect.value) {
+        await aplicarFiltroClienteEvidencias(
+            clienteEvidenciasSelect.value,
+            false
+        );
+    } else {
+        proyectosIdsClienteEvidencias.clear();
+    }
+}
+
+async function aplicarFiltroClienteEvidencias(
+    clienteId,
+    renderizar = true
+) {
+    proyectosIdsClienteEvidencias.clear();
+
+    if (!clienteId) {
+        if (renderizar) {
+            aplicarFiltros();
+        }
+
+        return;
+    }
+
+    const proyectos = await obtenerJSON(
+        `${API_URL}/proyectos/cliente/${encodeURIComponent(clienteId)}`,
+        "No se pudieron cargar los proyectos del cliente"
+    );
+
+    if (!Array.isArray(proyectos)) {
+        throw new Error(
+            "El backend no devolvió una lista de proyectos."
+        );
+    }
+
+    proyectos.forEach(proyecto => {
+        if (proyecto.id != null) {
+            proyectosIdsClienteEvidencias.add(
+                String(proyecto.id)
+            );
+        }
+    });
+
+    if (renderizar) {
+        aplicarFiltros();
+    }
+}
+
+function seleccionarClienteEvidencias(clienteId) {
+    if (!clienteEvidenciasSelect) return;
+
+    clienteEvidenciasSelect.value = String(clienteId);
+
+    clienteEvidenciasSelect.dispatchEvent(
+        new Event("change", { bubbles: true })
+    );
+
+    actualizarClienteSeleccionadoEvidencias();
+    actualizarOpcionesClientesEvidencias();
+    mostrarSelectorClientesEvidencias(false);
+}
+
+btnCambiarClienteEvidencias?.addEventListener(
+    "click",
+    function () {
+        const abierto =
+            btnCambiarClienteEvidencias.getAttribute(
+                "aria-expanded"
+            ) === "true";
+
+        mostrarSelectorClientesEvidencias(!abierto);
+    }
+);
+
+clienteEvidenciasSelect?.addEventListener(
+    "change",
+    async function () {
+        actualizarClienteSeleccionadoEvidencias();
+        actualizarOpcionesClientesEvidencias();
+
+        try {
+            await aplicarFiltroClienteEvidencias(this.value);
+        } catch (error) {
+            console.error(
+                "Error al filtrar evidencias por cliente:",
+                error
+            );
+
+            mostrarNotificacion(
+                error.message ||
+                    "No se pudieron filtrar las evidencias por cliente.",
+                "error"
+            );
+        }
+    }
+);
 
 /* =========================================
    RESUMEN
@@ -372,27 +682,33 @@ function htmlTarjeta(dato) {
 
     const tipo = asignacion.tipo_documento_nombre || "Documento";
 
+    const detallesId = `evidence-details-${asignacion.id}`;
+
+    const detalleUrl =
+        `detalle-evidencias.html?id=${encodeURIComponent(asignacion.id)}`;
+
     return `
         <article
             class="content-card evidence-assignment"
-            data-status="${dato.estadoGeneral}"
+            data-status="${escaparHTML(asignacion.estado)}"
+            data-assignment-status="${escaparHTML(asignacion.estado)}"
             data-document-type="${escaparHTML(tipo)}"
             data-date="${dato.fechaFiltro}"
         >
+
             <div class="evidence-assignment-header">
+
                 <div class="evidence-assignment-main">
+
                     <div class="evidence-assignment-icon">
                         <i class="bi bi-folder2-open"></i>
                     </div>
 
                     <div class="evidence-assignment-title">
+
                         <div class="evidence-assignment-code">
                             <span class="assignment-code">
                                 ASG-${String(asignacion.id).padStart(4, "0")}
-                            </span>
-
-                            <span class="evidence-project-type">
-                                ${escaparHTML(tipo)}
                             </span>
                         </div>
 
@@ -407,6 +723,7 @@ function htmlTarjeta(dato) {
                                 ${escaparHTML(asignacion.site_nombre || "No especificado")}
                             </strong>
                         </p>
+
                     </div>
                 </div>
 
@@ -414,48 +731,86 @@ function htmlTarjeta(dato) {
                     <i class="bi ${estado.icono}"></i>
                     ${escaparHTML(estado.texto)}
                 </span>
+
             </div>
 
-            <div class="evidence-assignment-meta">
-                <div class="evidence-meta-item">
-                    <span class="evidence-meta-label">
-                        Técnicos responsables
+            <div class="evidence-assignment-dropdown">
+
+                <button
+                    type="button"
+                    class="evidence-details-toggle"
+                    aria-expanded="false"
+                    aria-controls="${detallesId}"
+                >
+                    <span>
+                        <i class="bi bi-info-circle"></i>
+                        Información de las evidencias
                     </span>
 
-                    ${htmlTecnicos(tecnicos)}
-                </div>
+                    <i class="bi bi-chevron-down evidence-details-chevron"></i>
+                </button>
 
-                <div class="evidence-meta-item">
-                    <span class="evidence-meta-label">
-                        Tipo de documento
-                    </span>
+                <div
+                    class="evidence-assignment-details"
+                    id="${detallesId}"
+                    hidden
+                >
 
-                    <strong>${escaparHTML(tipo)}</strong>
-                </div>
+                    <div class="evidence-assignment-meta">
 
-                <div class="evidence-meta-item evidence-progress">
-                    <span class="evidence-meta-label">
-                        Progreso fotográfico
-                    </span>
+                        <div class="evidence-meta-item">
 
-                    <strong>
-                        ${dato.completados} de ${total} requisitos completados
-                    </strong>
+                            <span class="evidence-meta-label">
+                                Técnicos responsables
+                            </span>
 
-                    <div class="evidence-progress-track">
-                        <div
-                            class="evidence-progress-fill"
-                            style="width:${avance}%"
-                        ></div>
+                            ${htmlTecnicos(tecnicos)}
+
+                        </div>
+
+                        <div class="evidence-meta-item">
+
+                            <span class="evidence-meta-label">
+                                Tipo de documento
+                            </span>
+
+                            <strong>
+                                ${escaparHTML(tipo)}
+                            </strong>
+
+                        </div>
+
+                        <div class="evidence-meta-item evidence-progress">
+
+                            <span class="evidence-meta-label">
+                                Progreso fotográfico
+                            </span>
+
+                            <strong>
+                                ${dato.completados} de ${total} requisitos completados
+                            </strong>
+
+                            <div class="evidence-progress-track">
+                                <div
+                                    class="evidence-progress-fill"
+                                    style="width:${avance}%"
+                                ></div>
+                            </div>
+
+                            <span class="evidence-progress-caption">
+                                ${avance}% completado
+                            </span>
+
+                        </div>
+
                     </div>
 
-                    <span class="evidence-progress-caption">
-                        ${avance}% completado
-                    </span>
                 </div>
+
             </div>
 
             <div class="evidence-assignment-footer">
+
                 <span>
                     <i class="bi bi-calendar3"></i>
                     Última actualización:
@@ -463,13 +818,15 @@ function htmlTarjeta(dato) {
                 </span>
 
                 <a
-                    href="detalle-evidencias.html?id=${encodeURIComponent(asignacion.id)}"
+                    href="${detalleUrl}"
                     class="btn-secondary-custom"
                 >
                     <i class="bi bi-eye"></i>
                     Ver evidencias
                 </a>
+
             </div>
+
         </article>
     `;
 }
@@ -508,7 +865,6 @@ function fechaCoincide(fecha, filtro) {
 
 function aplicarFiltros() {
     const texto = normalizar(buscar.value);
-    const estado = filtroEstado.value;
     const tipo = filtroDocumento.value;
     const fecha = filtroFecha.value;
 
@@ -523,18 +879,40 @@ function aplicarFiltros() {
             ...dato.items.map(i => i.titulo || i.requisito_nombre)
         ].join(" "));
 
-        return (!texto || contenido.includes(texto))
-            && (!estado || dato.estadoGeneral === estado)
+        const estado = asignacion.estado;
+
+        let coincideEstado = false;
+
+        if (vistaActual === "pendientes") {
+            coincideEstado = [
+                "pendiente_documentacion",
+                "en_documentacion",
+                "en_revision"
+            ].includes(estado);
+        } else if (vistaActual === "observadas") {
+            coincideEstado = estado === "observado";
+        } else if (vistaActual === "completadas") {
+            coincideEstado = estado === "completado";
+        }
+
+        return coincideEstado
+            && (!texto || contenido.includes(texto))
             && (!tipo || asignacion.tipo_documento_nombre === tipo)
             && fechaCoincide(dato.fechaFiltro, fecha);
     });
 
     if (!filtradas.length) {
+        const mensajes = {
+            pendientes: "No hay asignaciones pendientes.",
+            observadas: "No hay asignaciones observadas.",
+            completadas: "No hay asignaciones completadas."
+        };
+
         contenedor.innerHTML = `
             <div class="evidence-empty-state">
                 <i class="bi bi-search"></i>
-                <strong>No se encontraron asignaciones</strong>
-                <span>No hay asignaciones enviadas que coincidan con los filtros.</span>
+                <strong>${mensajes[vistaActual]}</strong>
+                <span>No se encontraron asignaciones que coincidan con los filtros seleccionados.</span>
             </div>
         `;
         return;
@@ -548,17 +926,54 @@ function aplicarFiltros() {
    ========================================= */
 
 buscar.addEventListener("input", aplicarFiltros);
-filtroEstado.addEventListener("change", aplicarFiltros);
 filtroDocumento.addEventListener("change", aplicarFiltros);
 filtroFecha.addEventListener("change", aplicarFiltros);
 
+vistasEstado.forEach(vista => {
+    vista.addEventListener("click", () => {
+        vistaActual = vista.dataset.evidenceView;
+
+        vistasEstado.forEach(elemento => {
+            const seleccionada = elemento === vista;
+
+            elemento.classList.toggle("active", seleccionada);
+            elemento.setAttribute(
+                "aria-pressed",
+                String(seleccionada)
+            );
+        });
+
+        aplicarFiltros();
+    });
+});
+
 btnReset.addEventListener("click", () => {
     buscar.value = "";
-    filtroEstado.value = "";
     filtroDocumento.value = "";
     filtroFecha.value = "";
 
     aplicarFiltros();
+});
+
+// Desplegar información de cada tarjeta.
+contenedor.addEventListener("click", event => {
+    const boton = event.target.closest(".evidence-details-toggle");
+
+    if (!boton) return;
+
+    const detallesId = boton.getAttribute("aria-controls");
+    const detalles = document.getElementById(detallesId);
+
+    if (!detalles) return;
+
+    const mostrar = detalles.hidden;
+
+    detalles.hidden = !mostrar;
+
+    boton.setAttribute(
+        "aria-expanded",
+        String(mostrar)
+    );
 });
 
 /* =========================================
