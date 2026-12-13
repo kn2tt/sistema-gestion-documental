@@ -48,6 +48,7 @@ let documentosData = [];
 let asignacionesData = [];
 let proyectosIdsClienteDocumentos = new Set();
 let vistaActualDocumentos = "pendientes";
+let clientesDocumentosCargando = false;
 
 function escaparHTML(valor) {
     return String(valor ?? "").replace(/[&<>"']/g, caracter => ({
@@ -169,6 +170,9 @@ function iconoDocumento(nombreArchivo) {
 async function cargarDocumentos() {
     if (!contenedor) return;
 
+    clientesDocumentosCargando = true;
+    mostrarSkeletonClientesDocumentos();
+
     contenedor.innerHTML = `
         <div class="content-card document-loading">
             <div class="spinner-border spinner-border-sm" role="status"></div>
@@ -177,7 +181,7 @@ async function cargarDocumentos() {
     `;
 
     try {
-        const [documentos, asignaciones] = await Promise.all([
+        const [documentos, asignaciones, clientes] = await Promise.all([
             obtenerJSON(
                 `${API_URL}/documentos/`,
                 "No se pudieron consultar los documentos"
@@ -185,6 +189,10 @@ async function cargarDocumentos() {
             obtenerJSON(
                 `${API_URL}/asignaciones/`,
                 "No se pudieron consultar las asignaciones"
+            ),
+            obtenerJSON(
+                `${API_URL}/clientes/activos`,
+                "No se pudieron consultar los clientes"
             )
         ]);
 
@@ -204,20 +212,34 @@ async function cargarDocumentos() {
             ])
         );
 
-        documentosData = documentosData.map(documento => ({
-            ...documento,
-            asignacion: asignacionesPorId.get(
+        documentosData = documentosData.map(documento => {
+            const asignacion = asignacionesPorId.get(
                 String(documento.asignacion_id)
-            ) || null
-        }));
+            ) || null;
 
-        await cargarClientesDocumentos();
+            return {
+                ...documento,
+                asignacion,
+                estado_asignacion: asignacion?.estado || documento.estado_asignacion || null
+            };
+        });
+
+        await cargarClientesDocumentos(clientes);
 
         cargarFiltros();
         aplicarFiltros();
 
     } catch (error) {
+        clientesDocumentosCargando = false;
         console.error("Error al cargar documentos:", error);
+
+        if (listaClientesDocumentos) {
+            listaClientesDocumentos.innerHTML = "";
+        }
+
+        if (mensajeClientesDocumentosVacios) {
+            mensajeClientesDocumentosVacios.hidden = true;
+        }
 
         contenedor.innerHTML = `
             <div class="document-empty-state">
@@ -232,6 +254,25 @@ async function cargarDocumentos() {
 /* =========================================
    SELECTOR DE CLIENTES
    ========================================= */
+
+function mostrarSkeletonClientesDocumentos(cantidad = 6) {
+    if (!listaClientesDocumentos) return;
+
+    if (mensajeClientesDocumentosVacios) {
+        mensajeClientesDocumentosVacios.hidden = true;
+    }
+
+    listaClientesDocumentos.innerHTML = Array.from(
+        { length: cantidad },
+        () => `
+            <div class="document-client-option document-client-skeleton"
+                aria-hidden="true">
+                <span class="document-client-skeleton-icon skeleton-placeholder"></span>
+                <span class="document-client-skeleton-line skeleton-placeholder"></span>
+            </div>
+        `
+    ).join("");
+}
 
 function mostrarSelectorClientesDocumentos(mostrar) {
     if (!selectorClientesDocumentos || !btnCambiarClienteDocumentos) {
@@ -317,16 +358,18 @@ function renderizarClientesDocumentos(clientes) {
     actualizarOpcionesClientesDocumentos();
 }
 
-async function cargarClientesDocumentos() {
+async function cargarClientesDocumentos(clientesCargados = null) {
     if (!clienteDocumentosSelect || !listaClientesDocumentos) {
         return;
     }
 
     try {
-        const clientes = await obtenerJSON(
-            `${API_URL}/clientes/activos`,
-            "No se pudieron consultar los clientes"
-        );
+        const clientes = Array.isArray(clientesCargados)
+            ? clientesCargados
+            : await obtenerJSON(
+                `${API_URL}/clientes/activos`,
+                "No se pudieron consultar los clientes"
+            );
 
         if (!Array.isArray(clientes)) {
             throw new Error(
@@ -352,6 +395,8 @@ async function cargarClientesDocumentos() {
         renderizarClientesDocumentos(clientes);
         actualizarClienteSeleccionadoDocumentos();
 
+        clientesDocumentosCargando = false;
+
         if (clienteDocumentosSelect.value) {
             await aplicarFiltroClienteDocumentos(
                 clienteDocumentosSelect.value,
@@ -362,12 +407,15 @@ async function cargarClientesDocumentos() {
         }
 
     } catch (error) {
+        clientesDocumentosCargando = false;
         console.error(
             "No se pudieron cargar los clientes:",
             error
         );
 
         proyectosIdsClienteDocumentos.clear();
+
+        listaClientesDocumentos.innerHTML = "";
 
         if (mensajeClientesDocumentosVacios) {
             mensajeClientesDocumentosVacios.hidden = false;
@@ -439,7 +487,13 @@ btnCambiarClienteDocumentos?.addEventListener(
                 "aria-expanded"
             ) === "true";
 
-        mostrarSelectorClientesDocumentos(!abierto);
+        const mostrar = !abierto;
+
+        if (mostrar && clientesDocumentosCargando) {
+            mostrarSkeletonClientesDocumentos();
+        }
+
+        mostrarSelectorClientesDocumentos(mostrar);
     }
 );
 
@@ -607,7 +661,11 @@ function htmlTarjeta(documento) {
 
                 <div class="document-meta-item">
                     <span class="document-meta-label">Estado de asignación</span>
-                    <strong>${escaparHTML(documento.estado_asignacion || "No disponible")}</strong>
+                    <strong>${escaparHTML(
+                    documento.asignacion?.estado ||
+                    documento.estado_asignacion ||
+                    "No disponible"
+                )}</strong>
                 </div>
 
             </div>
@@ -662,11 +720,12 @@ function nombreVistaDocumento(vista) {
     return nombres[vista] || "Pendiente";
 }
 
-function actualizarContadoresDocumentos(documentos) {
-    const contadores = {
+function actualizarResumenDocumentos(documentos) {
+    const resumen = {
+        total: documentos.length,
         pendientes: 0,
-        observadas: 0,
-        completadas: 0
+        observados: 0,
+        completados: 0
     };
 
     documentos.forEach(documento => {
@@ -674,25 +733,34 @@ function actualizarContadoresDocumentos(documentos) {
             documento.estado_asignacion
         );
 
-        contadores[vista]++;
+        if (vista === "pendientes") {
+            resumen.pendientes++;
+        } else if (vista === "observadas") {
+            resumen.observados++;
+        } else if (vista === "completadas") {
+            resumen.completados++;
+        }
     });
 
-    const elementos = {
-        pendientes: document.getElementById(
-            "countDocumentosPendientes"
-        ),
-        observadas: document.getElementById(
-            "countDocumentosObservados"
-        ),
-        completadas: document.getElementById(
-            "countDocumentosCompletados"
-        )
+    const valores = {
+        summaryTotalDocumentos: resumen.total,
+        summaryPendientesDocumentos: resumen.pendientes,
+        summaryObservadosDocumentos: resumen.observados,
+        summaryCompletadosDocumentos: resumen.completados
     };
 
-    Object.entries(elementos).forEach(([vista, elemento]) => {
+    Object.entries(valores).forEach(([id, valor]) => {
+        const elemento = document.getElementById(id);
+
         if (elemento) {
-            elemento.textContent = contadores[vista];
+            elemento.textContent = valor;
         }
+    });
+
+    document.querySelectorAll(
+        ".document-summary .summary-card"
+    ).forEach(card => {
+        card.classList.remove("is-loading");
     });
 }
 
@@ -725,7 +793,7 @@ function aplicarFiltros() {
 
     // Los contadores representan todos los documentos del cliente,
     // independientemente de los filtros secundarios.
-    actualizarContadoresDocumentos(documentosCliente);
+    actualizarResumenDocumentos(documentosCliente);
 
     actualizarVistaActivaDocumentos();
 
@@ -733,7 +801,7 @@ function aplicarFiltros() {
         const asignacion = documento.asignacion;
 
         const vistaDocumento = estadoVistaDocumento(
-            documento.estado_asignacion
+            asignacion?.estado || documento.estado_asignacion
         );
 
         const tecnicos = asignacion?.tecnicos || [];

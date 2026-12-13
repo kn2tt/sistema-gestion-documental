@@ -9,6 +9,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/asignaciones.css">
     <link rel="stylesheet" href="css/documentos.css">
     <link rel="stylesheet" href="../shared/css/notificaciones.css">
     <link rel="stylesheet" href="../shared/css/logout.css">
@@ -126,7 +127,7 @@
             </div>
         </header>
 
-        <section class="page-content">
+        <section class="documents-page">
 
             <div class="page-header">
                 <div>
@@ -135,47 +136,101 @@
                 </div>
             </div>
 
-            <!-- =========================================
-                SELECTOR DE CLIENTES
-                ========================================= -->
+            <!-- RESUMEN -->
+            <div class="assignment-summary document-summary">
 
-            <div class="document-client-card">
-                <div class="document-client-icon">
+                <div class="summary-card is-loading">
+                    <div class="summary-icon total">
+                        <i class="bi bi-file-earmark-text"></i>
+                    </div>
+                    <div>
+                        <span>Total documentos</span>
+                        <strong id="summaryTotalDocumentos">0</strong>
+                    </div>
+                </div>
+
+                <div class="summary-card is-loading">
+                    <div class="summary-icon process">
+                        <i class="bi bi-arrow-repeat"></i>
+                    </div>
+                    <div>
+                        <span>Pendientes</span>
+                        <strong id="summaryPendientesDocumentos">0</strong>
+                    </div>
+                </div>
+
+                <div class="summary-card is-loading">
+                    <div class="summary-icon observed">
+                        <i class="bi bi-exclamation-circle"></i>
+                    </div>
+                    <div>
+                        <span>Observados</span>
+                        <strong id="summaryObservadosDocumentos">0</strong>
+                    </div>
+                </div>
+
+                <div class="summary-card is-loading">
+                    <div class="summary-icon complete">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+                    <div>
+                        <span>Completados</span>
+                        <strong id="summaryCompletadosDocumentos">0</strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- CLIENTE SELECCIONADO -->
+            <div class="assignment-client-card document-client-card">
+
+                <div class="assignment-client-icon document-client-icon">
                     <i class="bi bi-building"></i>
                 </div>
 
-                <div class="document-client-info">
-                    <span>CLIENTE SELECCIONADO</span>
-                    <strong id="clienteDocumentosNombre">Seleccionar cliente</strong>
+                <div class="assignment-client-info document-client-info">
+                    <h2 id="clienteDocumentosNombre">Seleccionar cliente</h2>
+                    <p>Cliente actual</p>
                 </div>
 
                 <button
                     type="button"
                     id="btnCambiarClienteDocumentos"
-                    class="document-client-toggle"
+                    class="assignment-client-toggle document-client-toggle"
+                    aria-label="Mostrar clientes"
                     aria-expanded="false"
                     aria-controls="selectorClientesDocumentos"
                 >
-                    Cambiar cliente
                     <i class="bi bi-chevron-down"></i>
                 </button>
+
             </div>
 
+            <!-- SELECTOR DESPLEGABLE DE CLIENTES -->
             <div
                 id="selectorClientesDocumentos"
-                class="document-client-selector"
-                hidden
+                class="assignment-client-dropdown document-client-dropdown"
             >
-                <div class="document-client-selector-header">
-                    <strong>Seleccionar cliente</strong>
-                    <span>Elige el cliente cuyos documentos deseas consultar.</span>
+                <div class="assignment-client-dropdown-header">
+                    <div>
+                        <h3>Selecciona un cliente</h3>
+                        <p>Elige el cliente cuyos documentos deseas consultar.</p>
+                    </div>
                 </div>
 
-                <div id="listaClientesDocumentos" class="document-client-list"></div>
+                <div
+                    id="listaClientesDocumentos"
+                    class="assignment-client-options document-client-list"
+                ></div>
 
-                <p id="mensajeClientesDocumentosVacios" hidden>
+                <p
+                    id="mensajeClientesDocumentosVacios"
+                    class="assignment-client-empty"
+                    hidden
+                >
                     No hay clientes disponibles.
                 </p>
+
             </div>
 
             <select
@@ -183,73 +238,65 @@
                 class="visually-hidden"
                 tabindex="-1"
                 aria-hidden="true"
-            ></select>
+            >
+                <option value="">Cargando clientes...</option>
+            </select>
 
-
-            <!-- =========================================
-                VISTAS POR ESTADO DE ASIGNACIÓN
-                ========================================= -->
-
-            <div class="document-status-views">
+            <!-- VISTAS POR ESTADO DE ASIGNACIÓN -->
+            <div class="assignment-status-views document-status-views">
 
                 <button
                     type="button"
-                    class="document-status-card active"
+                    class="assignment-view-card document-status-card active"
                     data-document-view="pendientes"
                     aria-pressed="true"
                 >
-                    <span class="document-status-icon pending">
+                    <span class="assignment-view-icon active-icon document-status-icon">
                         <i class="bi bi-clock-history"></i>
                     </span>
 
-                    <span class="document-status-info">
+                    <span class="assignment-view-content document-status-info">
                         <strong>Pendientes</strong>
-                        <small>Asignaciones en proceso</small>
+                        <small>Pendientes y en proceso</small>
                     </span>
 
-                    <span class="document-status-count" id="countDocumentosPendientes">
-                        0
-                    </span>
+                    <i class="bi bi-chevron-right assignment-view-arrow"></i>
                 </button>
 
                 <button
                     type="button"
-                    class="document-status-card"
+                    class="assignment-view-card document-status-card"
                     data-document-view="observadas"
                     aria-pressed="false"
                 >
-                    <span class="document-status-icon observed">
+                    <span class="assignment-view-icon observed-icon document-status-icon">
                         <i class="bi bi-exclamation-circle"></i>
                     </span>
 
-                    <span class="document-status-info">
+                    <span class="assignment-view-content document-status-info">
                         <strong>Observadas</strong>
-                        <small>Asignaciones observadas</small>
+                        <small>Requieren atención</small>
                     </span>
 
-                    <span class="document-status-count" id="countDocumentosObservados">
-                        0
-                    </span>
+                    <i class="bi bi-chevron-right assignment-view-arrow"></i>
                 </button>
 
                 <button
                     type="button"
-                    class="document-status-card"
+                    class="assignment-view-card document-status-card"
                     data-document-view="completadas"
                     aria-pressed="false"
                 >
-                    <span class="document-status-icon completed">
+                    <span class="assignment-view-icon completed-icon document-status-icon">
                         <i class="bi bi-check-circle"></i>
                     </span>
 
-                    <span class="document-status-info">
+                    <span class="assignment-view-content document-status-info">
                         <strong>Completadas</strong>
-                        <small>Asignaciones finalizadas</small>
+                        <small>Trabajo finalizado</small>
                     </span>
 
-                    <span class="document-status-count" id="countDocumentosCompletados">
-                        0
-                    </span>
+                    <i class="bi bi-chevron-right assignment-view-arrow"></i>
                 </button>
 
             </div>
@@ -258,9 +305,9 @@
                 BUSCADOR Y FILTROS
                 ========================================= -->
 
-            <div class="document-toolbar">
+            <div class="assignment-list-toolbar document-toolbar">
 
-                <div class="document-search">
+                <div class="assignment-search document-search">
                     <i class="bi bi-search"></i>
 
                     <input
@@ -273,7 +320,7 @@
 
                 <button
                     type="button"
-                    class="document-filter-toggle"
+                    class="btn btn-light assignment-filter-button document-filter-toggle"
                     data-bs-toggle="collapse"
                     data-bs-target="#filtrosDocumentos"
                     aria-expanded="false"
@@ -281,14 +328,14 @@
                 >
                     <i class="bi bi-sliders"></i>
                     Filtros
-                    <i class="bi bi-chevron-down"></i>
+                    <i class="bi bi-chevron-down assignment-filter-chevron"></i>
                 </button>
 
             </div>
 
             <div class="collapse" id="filtrosDocumentos">
 
-                <div class="content-card document-filters-card">
+                <div class="assignment-filters document-filters-card">
 
                     <div class="document-filters-grid">
 
