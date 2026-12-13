@@ -7,7 +7,7 @@
 
     const API_URL = (
         logoutButton.dataset.apiUrl ||
-        "http://127.0.0.1:8000"
+        "https://sistema-gestion-documental-dtnr.onrender.com"
     ).replace(/\/$/, "");
 
     const rutaActual = window.location.pathname;

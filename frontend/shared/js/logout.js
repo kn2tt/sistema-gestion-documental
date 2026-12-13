@@ -9,7 +9,7 @@
     }
 
     const API_URL = (
-        logoutButton.dataset.apiUrl || "http://127.0.0.1:8000"
+        logoutButton.dataset.apiUrl || "https://sistema-gestion-documental-dtnr.onrender.com"
     ).replace(/\/$/, "");
 
     const LOGIN_URL = logoutButton.dataset.loginUrl || "../index.html";
