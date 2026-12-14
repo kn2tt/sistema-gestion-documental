@@ -25,19 +25,19 @@ def get_mobile_session(
             headers={"WWW-Authenticate": "Bearer"},
         )
 
-    mobile_session = MobileAuthService(db).obtener_sesion(
+    resultado = MobileAuthService(db).obtener_sesion(
         credentials.credentials,
         actualizar_actividad=True,
     )
 
-    if not mobile_session:
+    if not resultado:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="La sesión móvil no es válida o ha expirado.",
             headers={"WWW-Authenticate": "Bearer"},
         )
 
-    return mobile_session
+    return resultado["sesion"]
 
 
 def get_mobile_current_user(

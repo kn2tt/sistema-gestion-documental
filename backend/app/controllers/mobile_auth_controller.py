@@ -32,7 +32,7 @@ def generar_codigo_lanzamiento(
     db: Session = Depends(get_db),
 ):
     try:
-        code = MobileAuthService(db).crear_codigo_lanzamiento(
+        resultado = MobileAuthService(db).crear_codigo_lanzamiento(
             user_id=auth_session.user.id,
             assignment_id=data.assignment_id,
             item_id=data.item_id,
@@ -40,9 +40,15 @@ def generar_codigo_lanzamiento(
         )
 
         return {
-            "code": code,
+            "code": resultado["codigo"],
             "expires_in": 120,
         }
+
+    except PermissionError as error:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail=str(error),
+        )
 
     except ValueError as error:
         raise HTTPException(
@@ -77,6 +83,12 @@ def consumir_codigo_lanzamiento(
         return MobileAuthService(db).consumir_codigo_lanzamiento(
             code=data.code,
             session_token=session_token,
+        )
+
+    except PermissionError as error:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail=str(error),
         )
 
     except ValueError as error:
