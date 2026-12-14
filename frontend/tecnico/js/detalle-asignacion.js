@@ -583,6 +583,109 @@ async function cargarChecklistPublicado() {
    EVIDENCIAS DEL CHECKLIST
    ========================================= */
 
+// Abrir cámara móvil
+async function abrirCamaraMovil(itemId, boton) {
+    if (!edicionEvidenciasHabilitada || boton.disabled) {
+        return;
+    }
+
+    const contenidoOriginal = boton.innerHTML;
+
+    boton.disabled = true;
+    boton.innerHTML = `
+        <span
+            class="spinner-border spinner-border-sm"
+            role="status"
+            aria-hidden="true"
+        ></span>
+    `;
+
+    try {
+        // Obtener el token CSRF.
+        const csrfResponse = await apiFetch(
+            `${API_URL}/auth/csrf`
+        );
+
+        if (csrfResponse.status === 401 ||
+            csrfResponse.status === 403) {
+            window.location.href = "../index.html";
+            return;
+        }
+
+        if (!csrfResponse.ok) {
+            throw new Error(
+                "No se pudo obtener el token de seguridad."
+            );
+        }
+
+        const csrfData = await csrfResponse.json();
+
+        if (!csrfData.csrf_token) {
+            throw new Error(
+                "El servidor no proporcionó un token de seguridad."
+            );
+        }
+
+        // Solicitar un código temporal de lanzamiento.
+        const respuesta = await apiFetch(
+            `${API_URL}/auth/mobile/launch-code`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRF-Token": csrfData.csrf_token
+                },
+                body: JSON.stringify({
+                    assignment_id: Number(assignmentId),
+                    item_id: Number(itemId),
+                    return_url: window.location.href
+                })
+            }
+        );
+
+        const datos = await respuesta.json().catch(() => ({}));
+
+        if (!respuesta.ok) {
+            throw new Error(
+                datos.detail ||
+                "No se pudo generar el acceso a la cámara móvil."
+            );
+        }
+
+        if (!datos.code) {
+            throw new Error(
+                "El servidor no devolvió un código de lanzamiento."
+            );
+        }
+
+        // Abrir la aplicación mediante Android App Links.
+        const urlAplicacion = new URL(
+            "/mobile/launch",
+            window.location.origin
+        );
+
+        urlAplicacion.searchParams.set("code", datos.code);
+
+        window.location.assign(urlAplicacion.toString());
+
+    } catch (error) {
+        console.error(
+            "Error al abrir la cámara móvil:",
+            error
+        );
+
+        mostrarNotificacion(
+            error.message ||
+            "No se pudo abrir la cámara móvil.",
+            "error"
+        );
+
+    } finally {
+        boton.disabled = false;
+        boton.innerHTML = contenidoOriginal;
+    }
+}
+
 const evidenciasPorItem = new Map();
 let totalItemsChecklist = 0;
 
@@ -1218,23 +1321,28 @@ function renderizarChecklist(items) {
                     }
                 });
 
-                // Cámara: se conserva como función futura
+                // Cámara móvil: abrir aplicación Flutter.
                 const botonCamara = document.createElement("button");
                 botonCamara.type = "button";
                 botonCamara.className =
                     "checklist-item-action technician-evidence-action camera";
-                botonCamara.disabled = true;
-                botonCamara.title =
-                    "Disponible próximamente: integración con la APK Android";
+
+                botonCamara.disabled = !edicionEvidenciasHabilitada;
+                botonCamara.title = "Abrir cámara móvil";
                 botonCamara.setAttribute(
                     "aria-label",
-                    "Disponible próximamente: integración con la APK Android"
+                    "Abrir cámara móvil"
                 );
 
                 const iconoCamara = document.createElement("i");
                 iconoCamara.className = "bi bi-camera";
 
                 botonCamara.appendChild(iconoCamara);
+
+                botonCamara.addEventListener("click", () => {
+                    abrirCamaraMovil(itemId, botonCamara);
+                });
+
 
                 acciones.append(
                     botonSubir,
