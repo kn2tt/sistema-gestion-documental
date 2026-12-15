@@ -1,4 +1,3 @@
-
 (function () {
     "use strict";
 
@@ -16,65 +15,6 @@
     const LOGIN_URL = logoutButton.dataset.loginUrl || "../index.html";
 
     // =========================================
-    // DIAGNÓSTICO TEMPORAL DE SESIÓN
-    // =========================================
-
-    const DIAGNOSTICO_KEY = "sgd_session_diagnostic";
-    const MAX_REGISTROS_DIAGNOSTICO = 200;
-
-    function registrarDiagnostico(evento, detalles = {}) {
-        try {
-            const registros = JSON.parse(
-                localStorage.getItem(DIAGNOSTICO_KEY) || "[]"
-            );
-
-            registros.push({
-                fecha: new Date().toISOString(),
-                evento,
-                pagina: window.location.pathname,
-                estadoPagina: document.visibilityState,
-                ...detalles
-            });
-
-            localStorage.setItem(
-                DIAGNOSTICO_KEY,
-                JSON.stringify(
-                    registros.slice(-MAX_REGISTROS_DIAGNOSTICO)
-                )
-            );
-        } catch (error) {
-            console.warn(
-                "No se pudo guardar el diagnóstico de sesión:",
-                error
-            );
-        }
-    }
-
-    registrarDiagnostico("logout_js_inicializado");
-
-    document.addEventListener("visibilitychange", function () {
-        registrarDiagnostico("visibilitychange", {
-            paginaOculta: document.hidden
-        });
-    });
-
-    window.addEventListener("pageshow", function (event) {
-        registrarDiagnostico("pageshow", {
-            restauradaDesdeCache: event.persisted
-        });
-    });
-
-    window.addEventListener("pagehide", function (event) {
-        registrarDiagnostico("pagehide", {
-            persistidaEnCache: event.persisted
-        });
-    });
-
-    window.addEventListener("focus", function () {
-        registrarDiagnostico("window_focus");
-    });
-
-    // =========================================
     // CONTROL DE SESIÓN
     // =========================================
 
@@ -89,11 +29,6 @@
         if (cerrandoSesion || redirigiendoPorExpiracion) {
             return;
         }
-
-        registrarDiagnostico(
-            "redireccion_por_sesion_expirada",
-            { motivo }
-        );
 
         redirigiendoPorExpiracion = true;
 
@@ -170,47 +105,14 @@
                     }
                 );
 
-                registrarDiagnostico(
-                    "verificacion_sesion_tras_401",
-                    {
-                        motivo,
-                        estadoHTTP: respuesta.status,
-                        ok: respuesta.ok
-                    }
-                );
-
                 if (respuesta.status === 401) {
                     redirigirPorSesionExpirada(
                         `${motivo}. Verificación de /auth/me: HTTP 401`
                     );
-                    return;
                 }
-
-                if (respuesta.ok) {
-                    registrarDiagnostico(
-                        "sesion_vigente_tras_401",
-                        { motivo }
-                    );
-                    return;
-                }
-
-                // Otros errores no demuestran que la sesión haya expirado.
-                registrarDiagnostico(
-                    "verificacion_sesion_resultado_no_concluyente",
-                    {
-                        motivo,
-                        estadoHTTP: respuesta.status
-                    }
-                );
 
             } catch (error) {
-                registrarDiagnostico(
-                    "error_verificando_sesion_tras_401",
-                    {
-                        motivo,
-                        mensaje: error?.message || "Error de conexión"
-                    }
-                );
+                // Un error de conexión no demuestra que la sesión haya expirado.
             }
         })();
 
@@ -222,7 +124,7 @@
     }
 
     // =========================================
-    // INTERCEPTAR Y REGISTRAR RESPUESTAS API
+    // INTERCEPTAR RESPUESTAS API
     // =========================================
 
     const fetchOriginal = window.fetch.bind(window);
@@ -260,52 +162,29 @@
         try {
             const respuesta = await fetchOriginal(...args);
 
-            if (esPeticionAPI) {
+            if (
+                esPeticionAPI &&
+                respuesta.status === 401 &&
+                !cerrandoSesion
+            ) {
                 const ruta = urlPeticion.pathname;
 
-                if (
-                    respuesta.status === 401 ||
-                    respuesta.status === 403 ||
-                    ruta.endsWith("/auth/me")
-                ) {
-                    registrarDiagnostico("respuesta_api", {
-                        metodo: metodo.toUpperCase(),
-                        endpoint: ruta,
-                        estadoHTTP: respuesta.status,
-                        ok: respuesta.ok
-                    });
-                }
+                const motivo = (
+                    `HTTP 401 en ${metodo.toUpperCase()} ${ruta}`
+                );
 
-                if (
-                    respuesta.status === 401 &&
-                    !cerrandoSesion
-                ) {
-                    const motivo = (
-                        `HTTP 401 en ${metodo.toUpperCase()} ${ruta}`
-                    );
-
-                    // Si el propio endpoint de autenticación devuelve 401,
-                    // la sesión realmente no está siendo reconocida.
-                    if (ruta.endsWith("/auth/me")) {
-                        redirigirPorSesionExpirada(motivo);
-                    } else {
-                        // Comprobar primero si la sesión continúa vigente.
-                        await verificarSesionAntesDeRedirigir(motivo);
-                    }
+                // Si /auth/me devuelve 401, la sesión no está vigente.
+                if (ruta.endsWith("/auth/me")) {
+                    redirigirPorSesionExpirada(motivo);
+                } else {
+                    // Comprobar primero si la sesión continúa vigente.
+                    await verificarSesionAntesDeRedirigir(motivo);
                 }
             }
 
             return respuesta;
 
         } catch (error) {
-            if (esPeticionAPI) {
-                registrarDiagnostico("error_red_api", {
-                    metodo: metodo.toUpperCase(),
-                    endpoint: urlPeticion.pathname,
-                    mensaje: error?.message || "Error de conexión"
-                });
-            }
-
             throw error;
         }
     };
