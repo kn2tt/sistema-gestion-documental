@@ -9,26 +9,93 @@
     }
 
     const API_URL = (
-        logoutButton.dataset.apiUrl || "https://sistema-gestion-documental-dtnr.onrender.com"
+        logoutButton.dataset.apiUrl ||
+        "https://sistema-gestion-documental-dtnr.onrender.com"
     ).replace(/\/$/, "");
 
     const LOGIN_URL = logoutButton.dataset.loginUrl || "../index.html";
 
-    
     // =========================================
-    // REGISTRO AUTOMÁTICO DE ACTIVIDAD
+    // DIAGNÓSTICO TEMPORAL DE SESIÓN
+    // =========================================
+
+    const DIAGNOSTICO_KEY = "sgd_session_diagnostic";
+    const MAX_REGISTROS_DIAGNOSTICO = 200;
+
+    function registrarDiagnostico(evento, detalles = {}) {
+        try {
+            const registros = JSON.parse(
+                localStorage.getItem(DIAGNOSTICO_KEY) || "[]"
+            );
+
+            registros.push({
+                fecha: new Date().toISOString(),
+                evento,
+                pagina: window.location.pathname,
+                estadoPagina: document.visibilityState,
+                ...detalles
+            });
+
+            localStorage.setItem(
+                DIAGNOSTICO_KEY,
+                JSON.stringify(
+                    registros.slice(-MAX_REGISTROS_DIAGNOSTICO)
+                )
+            );
+        } catch (error) {
+            console.warn(
+                "No se pudo guardar el diagnóstico de sesión:",
+                error
+            );
+        }
+    }
+
+    registrarDiagnostico("logout_js_inicializado");
+
+    document.addEventListener("visibilitychange", function () {
+        registrarDiagnostico("visibilitychange", {
+            paginaOculta: document.hidden
+        });
+    });
+
+    window.addEventListener("pageshow", function (event) {
+        registrarDiagnostico("pageshow", {
+            restauradaDesdeCache: event.persisted
+        });
+    });
+
+    window.addEventListener("pagehide", function (event) {
+        registrarDiagnostico("pagehide", {
+            persistidaEnCache: event.persisted
+        });
+    });
+
+    window.addEventListener("focus", function () {
+        registrarDiagnostico("window_focus");
+    });
+
+    // =========================================
+    // CONTROL DE SESIÓN
     // =========================================
 
     let cerrandoSesion = false;
     let intervaloActividad = null;
-
     let redirigiendoPorExpiracion = false;
 
-    // Guardar la pantalla actual y regresar al login.
-    function redirigirPorSesionExpirada() {
-        if (cerrandoSesion || redirigiendoPorExpiracion) return;
+    function redirigirPorSesionExpirada(
+        motivo = "motivo_no_especificado"
+    ) {
+        if (cerrandoSesion || redirigiendoPorExpiracion) {
+            return;
+        }
+
+        registrarDiagnostico(
+            "redireccion_por_sesion_expirada",
+            { motivo }
+        );
 
         redirigiendoPorExpiracion = true;
+
         clearInterval(intervaloActividad);
 
         const rutaActual =
@@ -42,7 +109,11 @@
 
         if (coincidencia) {
             const posicion = coincidencia.index;
-            const basePath = window.location.pathname.substring(0, posicion);
+            const basePath = window.location.pathname.substring(
+                0,
+                posicion
+            );
+
             const rutaPermitida = [
                 `${basePath}/administrador/`,
                 `${basePath}/tecnico/`,
@@ -54,79 +125,120 @@
             );
 
             if (rutaValida) {
-                sessionStorage.setItem("return_after_login", rutaActual);
+                sessionStorage.setItem(
+                    "return_after_login",
+                    rutaActual
+                );
             }
         }
 
         sessionStorage.setItem("session_expired", "1");
 
-        const urlLogin = new URL(LOGIN_URL, window.location.href);
+        const urlLogin = new URL(
+            LOGIN_URL,
+            window.location.href
+        );
+
         urlLogin.searchParams.set("expired", "1");
 
         window.location.replace(urlLogin.href);
     }
 
+    // =========================================
+    // INTERCEPTAR Y REGISTRAR RESPUESTAS API
+    // =========================================
 
-    // Interceptar respuestas 401 de las peticiones a la API.
     const fetchOriginal = window.fetch.bind(window);
 
     window.fetch = async function (...args) {
+        const entrada = args[0];
 
-        const respuesta = await fetchOriginal(...args);
+        const urlOriginal = entrada instanceof Request
+            ? entrada.url
+            : entrada instanceof URL
+                ? entrada.href
+                : entrada;
 
-        if (
-            respuesta.status === 401 &&
-            !cerrandoSesion
-        ) {
-            try {
-                const entrada = args[0];
+        const metodo = args[1]?.method ||
+            (entrada instanceof Request ? entrada.method : "GET");
 
-                const urlOriginal = entrada instanceof Request
-                    ? entrada.url
-                    : entrada instanceof URL
-                        ? entrada.href
-                        : entrada;
+        let urlPeticion;
 
-                const urlPeticion = new URL(
-                    urlOriginal,
-                    window.location.href
-                );
-
-                const origenAPI = new URL(
-                    API_URL,
-                    window.location.href
-                ).origin;
-
-                if (urlPeticion.origin === origenAPI) {
-                    redirigirPorSesionExpirada();
-                }
-
-            } catch (error) {
-                console.error(
-                    "No se pudo comprobar la sesión:",
-                    error
-                );
-            }
+        try {
+            urlPeticion = new URL(
+                urlOriginal,
+                window.location.href
+            );
+        } catch (error) {
+            return fetchOriginal(...args);
         }
 
-        return respuesta;
+        const origenAPI = new URL(
+            API_URL,
+            window.location.href
+        ).origin;
+
+        const esPeticionAPI = urlPeticion.origin === origenAPI;
+
+        try {
+            const respuesta = await fetchOriginal(...args);
+
+            if (esPeticionAPI) {
+                const ruta = urlPeticion.pathname;
+
+                if (
+                    respuesta.status === 401 ||
+                    respuesta.status === 403 ||
+                    ruta.endsWith("/auth/me")
+                ) {
+                    registrarDiagnostico("respuesta_api", {
+                        metodo: metodo.toUpperCase(),
+                        endpoint: ruta,
+                        estadoHTTP: respuesta.status,
+                        ok: respuesta.ok
+                    });
+                }
+
+                if (
+                    respuesta.status === 401 &&
+                    !cerrandoSesion
+                ) {
+                    redirigirPorSesionExpirada(
+                        `HTTP 401 en ${metodo.toUpperCase()} ${ruta}`
+                    );
+                }
+            }
+
+            return respuesta;
+
+        } catch (error) {
+            if (esPeticionAPI) {
+                registrarDiagnostico("error_red_api", {
+                    metodo: metodo.toUpperCase(),
+                    endpoint: urlPeticion.pathname,
+                    mensaje: error?.message || "Error de conexión"
+                });
+            }
+
+            throw error;
+        }
     };
 
+    // =========================================
+    // REGISTRO AUTOMÁTICO DE ACTIVIDAD
+    // =========================================
 
     async function registrarActividad() {
-
         if (cerrandoSesion) {
             return;
         }
 
         try {
-
             await fetch(`${API_URL}/auth/me`, {
                 method: "GET",
                 credentials: "include",
                 cache: "no-store"
             });
-
         } catch (error) {
             // No mostrar notificaciones por fallos temporales.
         }
@@ -135,7 +247,7 @@
     // Registrar actividad al ingresar a una página.
     registrarActividad();
 
-    // Mantener actualizada la última actividad cada 30 segundos.
+    // Mantener actualizada la actividad cada 30 segundos.
     intervaloActividad = setInterval(
         registrarActividad,
         30000
@@ -143,13 +255,10 @@
 
     // Registrar actividad cuando se vuelve a la pestaña.
     document.addEventListener("visibilitychange", function () {
-
         if (!document.hidden) {
             registrarActividad();
         }
-
     });
-
 
     // =========================================
     // CREAR MODAL AUTOMÁTICAMENTE
@@ -243,20 +352,34 @@
     // ELEMENTOS DEL MODAL
     // =========================================
 
-    const modalElement = document.getElementById("logoutConfirmModal");
+    const modalElement = document.getElementById(
+        "logoutConfirmModal"
+    );
 
-    const confirmButton = document.getElementById("confirmLogoutButton");
-    const closeButton = document.getElementById("logoutCloseButton");
-    const cancelButton = document.getElementById("logoutCancelButton");
+    const confirmButton = document.getElementById(
+        "confirmLogoutButton"
+    );
 
-    const logoutModal = bootstrap.Modal.getOrCreateInstance(modalElement);
+    const closeButton = document.getElementById(
+        "logoutCloseButton"
+    );
+
+    const cancelButton = document.getElementById(
+        "logoutCancelButton"
+    );
+
+    const logoutModal = bootstrap.Modal.getOrCreateInstance(
+        modalElement
+    );
 
     // =========================================
     // ABRIR MODAL
     // =========================================
 
     logoutButton.addEventListener("click", function () {
-        if (cerrandoSesion) return;
+        if (cerrandoSesion) {
+            return;
+        }
 
         logoutModal.show();
     });
@@ -266,7 +389,9 @@
     // =========================================
 
     confirmButton.addEventListener("click", async function () {
-        if (cerrandoSesion) return;
+        if (cerrandoSesion) {
+            return;
+        }
 
         const textoOriginal = confirmButton.innerHTML;
 
@@ -274,6 +399,7 @@
             cerrandoSesion = true;
 
             confirmButton.disabled = true;
+
             confirmButton.innerHTML = `
                 <span
                     class="spinner-border spinner-border-sm me-2"
@@ -285,11 +411,14 @@
             closeButton.disabled = true;
             cancelButton.disabled = true;
 
-            // Obtener token CSRF
-            const csrfResponse = await fetch(`${API_URL}/auth/csrf`, {
-                method: "GET",
-                credentials: "include"
-            });
+            // Obtener token CSRF.
+            const csrfResponse = await fetch(
+                `${API_URL}/auth/csrf`,
+                {
+                    method: "GET",
+                    credentials: "include"
+                }
+            );
 
             if (!csrfResponse.ok) {
                 throw new Error(
@@ -305,17 +434,22 @@
                 );
             }
 
-            // Ejecutar cierre de sesión
-            const logoutResponse = await fetch(`${API_URL}/auth/logout`, {
-                method: "POST",
-                credentials: "include",
-                headers: {
-                    "X-CSRF-Token": csrfData.csrf_token
+            // Ejecutar cierre de sesión.
+            const logoutResponse = await fetch(
+                `${API_URL}/auth/logout`,
+                {
+                    method: "POST",
+                    credentials: "include",
+                    headers: {
+                        "X-CSRF-Token": csrfData.csrf_token
+                    }
                 }
-            });
+            );
 
             if (!logoutResponse.ok) {
-                throw new Error("No se pudo cerrar la sesión.");
+                throw new Error(
+                    "No se pudo cerrar la sesión."
+                );
             }
 
             // Limpiar cualquier ruta guardada por una sesión expirada.
@@ -326,7 +460,10 @@
             window.location.replace(LOGIN_URL);
 
         } catch (error) {
-            console.error("Error al cerrar sesión:", error);
+            console.error(
+                "Error al cerrar sesión:",
+                error
+            );
 
             cerrandoSesion = false;
 
@@ -344,16 +481,22 @@
         }
     });
 
-    // Limpiar errores al cerrar el modal
-    modalElement.addEventListener("hidden.bs.modal", function () {
-        const mensajeError = modalElement.querySelector(
-            ".logout-error-message"
-        );
+    // =========================================
+    // LIMPIAR ERRORES AL CERRAR EL MODAL
+    // =========================================
 
-        if (mensajeError) {
-            mensajeError.remove();
+    modalElement.addEventListener(
+        "hidden.bs.modal",
+        function () {
+            const mensajeError = modalElement.querySelector(
+                ".logout-error-message"
+            );
+
+            if (mensajeError) {
+                mensajeError.remove();
+            }
         }
-    });
+    );
 
     // =========================================
     // CENTRO DE NOTIFICACIONES
