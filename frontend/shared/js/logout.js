@@ -81,6 +81,7 @@
     let cerrandoSesion = false;
     let intervaloActividad = null;
     let redirigiendoPorExpiracion = false;
+    let verificacionSesionEnCurso = null;
 
     function redirigirPorSesionExpirada(
         motivo = "motivo_no_especificado"
@@ -145,6 +146,82 @@
     }
 
     // =========================================
+    // VERIFICAR SESIÓN ANTES DE REDIRIGIR
+    // =========================================
+
+    async function verificarSesionAntesDeRedirigir(motivo) {
+        if (cerrandoSesion || redirigiendoPorExpiracion) {
+            return;
+        }
+
+        // Evitar varias verificaciones simultáneas.
+        if (verificacionSesionEnCurso) {
+            return verificacionSesionEnCurso;
+        }
+
+        verificacionSesionEnCurso = (async function () {
+            try {
+                const respuesta = await fetchOriginal(
+                    `${API_URL}/auth/me`,
+                    {
+                        method: "GET",
+                        credentials: "include",
+                        cache: "no-store"
+                    }
+                );
+
+                registrarDiagnostico(
+                    "verificacion_sesion_tras_401",
+                    {
+                        motivo,
+                        estadoHTTP: respuesta.status,
+                        ok: respuesta.ok
+                    }
+                );
+
+                if (respuesta.status === 401) {
+                    redirigirPorSesionExpirada(
+                        `${motivo}. Verificación de /auth/me: HTTP 401`
+                    );
+                    return;
+                }
+
+                if (respuesta.ok) {
+                    registrarDiagnostico(
+                        "sesion_vigente_tras_401",
+                        { motivo }
+                    );
+                    return;
+                }
+
+                // Otros errores no demuestran que la sesión haya expirado.
+                registrarDiagnostico(
+                    "verificacion_sesion_resultado_no_concluyente",
+                    {
+                        motivo,
+                        estadoHTTP: respuesta.status
+                    }
+                );
+
+            } catch (error) {
+                registrarDiagnostico(
+                    "error_verificando_sesion_tras_401",
+                    {
+                        motivo,
+                        mensaje: error?.message || "Error de conexión"
+                    }
+                );
+            }
+        })();
+
+        try {
+            await verificacionSesionEnCurso;
+        } finally {
+            verificacionSesionEnCurso = null;
+        }
+    }
+
+    // =========================================
     // INTERCEPTAR Y REGISTRAR RESPUESTAS API
     // =========================================
 
@@ -203,9 +280,18 @@
                     respuesta.status === 401 &&
                     !cerrandoSesion
                 ) {
-                    redirigirPorSesionExpirada(
+                    const motivo = (
                         `HTTP 401 en ${metodo.toUpperCase()} ${ruta}`
                     );
+
+                    // Si el propio endpoint de autenticación devuelve 401,
+                    // la sesión realmente no está siendo reconocida.
+                    if (ruta.endsWith("/auth/me")) {
+                        redirigirPorSesionExpirada(motivo);
+                    } else {
+                        // Comprobar primero si la sesión continúa vigente.
+                        await verificarSesionAntesDeRedirigir(motivo);
+                    }
                 }
             }
 
