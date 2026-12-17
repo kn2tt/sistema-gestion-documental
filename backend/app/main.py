@@ -80,6 +80,9 @@ from app.controllers.mobile_evidence_controller import (
 from app.controllers.activities.personal_controller import (
     router as activities_personal_router,
 )
+from app.controllers.activities.cliente_controller import (
+    router as activities_cliente_router,
+)
 
 
 scheduler = BackgroundScheduler(
@@ -276,12 +279,17 @@ app.include_router(
 
 app.include_router(indicator_router)
 
-#
+# =========================================================
 # MÓDULOS OPERATIVOS DEL SISTEMA DE REGISTRO DE ACTIVIDADES
-#
+# =========================================================
 
 app.include_router(
     activities_personal_router,
+    dependencies=[Depends(get_current_user)],
+)
+
+app.include_router(
+    activities_cliente_router,
     dependencies=[Depends(get_current_user)],
 )
 

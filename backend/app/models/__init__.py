@@ -31,3 +31,4 @@ from app.models.mobile_launch_code import MobileLaunchCode
 
 # SISTEMA DE REGISTRO DE ACTIVIDADES
 from app.models.activities import Personal
+from app.models.activities import ActivitiesClient

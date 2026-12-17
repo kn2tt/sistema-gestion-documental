@@ -1,0 +1,78 @@
+/* =========================================================
+   REGISTRO DE ACTIVIDADES
+   CONFIGURACIÓN - CLIENTES
+   ========================================================= */
+
+
+/* =========================================================
+   TABLA DE CLIENTES
+   Reutiliza los estilos de personal.css y administracion.css.
+   ========================================================= */
+
+.clientes-table {
+    min-width: 650px;
+}
+
+.clientes-table th:last-child,
+.clientes-table td:last-child {
+    width: 120px;
+}
+
+
+/* =========================================================
+   ACCIONES
+   ========================================================= */
+
+.clientes-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+}
+
+
+/* =========================================================
+   MODAL CLIENTES
+   ========================================================= */
+
+#clienteModal .modal-header p,
+#cambiarEstadoClienteModal .modal-header p {
+    margin: 5px 0 0;
+    color: #7a8291;
+    font-size: 12px;
+}
+
+#clienteModal .form-label {
+    color: #374151;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#clienteModal .form-control {
+    font-size: 13px;
+}
+
+#clienteModal small {
+    display: block;
+    margin-top: 6px;
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    #panel-clientes .personal-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    #panel-clientes .personal-filter {
+        width: 100%;
+        min-width: 0;
+    }
+
+}
