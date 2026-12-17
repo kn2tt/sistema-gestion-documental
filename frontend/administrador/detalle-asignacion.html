@@ -33,89 +33,14 @@
 
     <!-- SIDEBAR -->
 
-    <aside class="sidebar" id="sidebar">
-
-        <div class="sidebar-brand">
-            <div class="sidebar-brand-icon">
-                <i class="bi bi-folder2-open"></i>
-            </div>
-
-            <div>
-                <strong>Gestión Documental</strong>
-                <span>Plataforma empresarial</span>
-            </div>
-        </div>
-
-        <nav class="sidebar-nav">
-
-            <div class="nav-section-title">PRINCIPAL</div>
-
-            <a href="dashboard.html" class="nav-item">
-                <i class="bi bi-grid-1x2"></i>
-                <span>Dashboard</span>
-            </a>
-
-            <a href="asignaciones.html" class="nav-item active">
-                <i class="bi bi-clipboard-check"></i>
-                <span>Asignaciones</span>
-            </a>
-
-            <a href="documentos.html" class="nav-item">
-                <i class="bi bi-file-earmark-text"></i>
-                <span>Documentos</span>
-            </a>
-
-            <a href="evidencias.html" class="nav-item">
-                <i class="bi bi-images"></i>
-                <span>Evidencias</span>
-            </a>
-
-            <a href="indicadores.html" class="nav-item">
-                <i class="bi bi-graph-up-arrow"></i>
-                <span>Indicadores de gestión</span>
-            </a>
-
-            <div class="nav-section-title nav-section-space">
-                ADMINISTRACIÓN
-            </div>
-
-            <a href="administracion.html" class="nav-item">
-                <i class="bi bi-gear"></i>
-                <span>Configuración</span>
-            </a>
-
-        </nav>
-
-        <div class="sidebar-footer">
-            <div class="sidebar-user">
-
-                <div class="user-avatar">AS</div>
-
-                <div class="user-info">
-                    <strong>Administrador</strong>
-                    <span>admin@empresa.com</span>
-                </div>
-
-                <button
-                    type="button"
-                    class="sidebar-logout-button"
-                    id="logoutButton"
-                    title="Cerrar sesión"
-                    aria-label="Cerrar sesión"
-                    data-api-url="http://127.0.0.1:8000"
-                    data-login-url="../index.html"
-                >
-                    <i class="bi bi-box-arrow-right"></i>
-                </button>
-
-            </div>
-        </div>
-
-    </aside>
-
-    <!-- OVERLAY MOBILE -->
-
-    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div
+        id="sidebarMount"
+        data-sidebar-url="../shared/sidebar-admin.html"
+        data-base="./"
+        data-active="gd-asignaciones"
+        data-login-url="../index.html"
+        data-logout-script="../shared/js/logout.js"
+    ></div>
 
     <!-- CONTENIDO PRINCIPAL -->
 
@@ -1552,8 +1477,7 @@
 <script src="../shared/js/notificaciones.js"></script>
 <script src="../shared/js/campos-obligatorios.js"></script>
 <script src="js/detalle-asignacion.js"></script>
-
-<script src="../shared/js/logout.js"></script>
+<script src="../shared/js/sidebar.js"></script>
 
 </body>
 </html>

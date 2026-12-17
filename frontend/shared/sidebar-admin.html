@@ -1,0 +1,106 @@
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-brand">
+        <div class="sidebar-brand-icon">
+            <i class="bi bi-folder2-open"></i>
+        </div>
+
+        <div>
+            <strong>Gestión Documental</strong>
+            <span>Plataforma empresarial</span>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <!-- GESTIÓN DOCUMENTAL -->
+        <div class="nav-section-title">
+            GESTIÓN DOCUMENTAL
+        </div>
+
+        <a href="{{BASE}}dashboard.html"
+           class="nav-item"
+           data-menu-key="gd-dashboard">
+            <i class="bi bi-grid-1x2"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="{{BASE}}asignaciones.html"
+           class="nav-item"
+           data-menu-key="gd-asignaciones">
+            <i class="bi bi-clipboard-check"></i>
+            <span>Asignaciones</span>
+        </a>
+
+        <a href="{{BASE}}documentos.html"
+           class="nav-item"
+           data-menu-key="gd-documentos">
+            <i class="bi bi-file-earmark-text"></i>
+            <span>Documentos</span>
+        </a>
+
+        <a href="{{BASE}}evidencias.html"
+           class="nav-item"
+           data-menu-key="gd-evidencias">
+            <i class="bi bi-images"></i>
+            <span>Evidencias</span>
+        </a>
+
+        <a href="{{BASE}}indicadores.html"
+           class="nav-item"
+           data-menu-key="gd-indicadores">
+            <i class="bi bi-graph-up-arrow"></i>
+            <span>Indicadores de gestión</span>
+        </a>
+
+        <a href="{{BASE}}administracion.html"
+           class="nav-item"
+           data-menu-key="gd-configuracion">
+            <i class="bi bi-gear"></i>
+            <span>Configuración</span>
+        </a>
+
+        <!-- REGISTRO DE ACTIVIDADES -->
+        <div class="nav-section-title nav-section-space">
+            REGISTRO DE ACTIVIDADES
+        </div>
+
+        <a href="{{BASE}}actividades/configuracion.html"
+           class="nav-item"
+           data-menu-key="activities-config">
+            <i class="bi bi-gear"></i>
+            <span>Configuración</span>
+        </a>
+
+    </nav>
+
+    <div class="sidebar-footer">
+
+        <div class="sidebar-user">
+
+            <div class="user-avatar">AD</div>
+
+            <div class="user-info">
+                <strong>Administrador</strong>
+                <span>Administrador del sistema</span>
+            </div>
+
+            <button
+                type="button"
+                class="sidebar-logout-button"
+                id="logoutButton"
+                title="Cerrar sesión"
+                aria-label="Cerrar sesión"
+                data-api-url="http://127.0.0.1:8000"
+                data-login-url="{{LOGIN_URL}}"
+            >
+                <i class="bi bi-box-arrow-right"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+</aside>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
