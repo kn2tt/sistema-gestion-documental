@@ -1,0 +1,1 @@
+from app.models.activities.personal import Personal

@@ -28,3 +28,6 @@ from app.models.auth_protection import AuthProtectionState
 from app.models.notification import Notification
 from app.models.mobile_session import MobileSession
 from app.models.mobile_launch_code import MobileLaunchCode
+
+# SISTEMA DE REGISTRO DE ACTIVIDADES
+from app.models.activities import Personal

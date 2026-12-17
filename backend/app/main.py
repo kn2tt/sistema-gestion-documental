@@ -73,6 +73,15 @@ from app.controllers.mobile_evidence_controller import (
     router as mobile_evidence_router,
 )
 
+#
+# SISTEMA DE REGISTRO DE ACTIVIDADES
+#
+
+from app.controllers.activities.personal_controller import (
+    router as activities_personal_router,
+)
+
+
 scheduler = BackgroundScheduler(
     timezone=ZoneInfo("America/Lima")
 )
@@ -266,6 +275,18 @@ app.include_router(
 )
 
 app.include_router(indicator_router)
+
+#
+# MÓDULOS OPERATIVOS DEL SISTEMA DE REGISTRO DE ACTIVIDADES
+#
+
+app.include_router(
+    activities_personal_router,
+    dependencies=[Depends(get_current_user)],
+)
+
+
+# TEST
 
 @app.get("/")
 def inicio():

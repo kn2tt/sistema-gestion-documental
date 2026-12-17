@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal | Registro de Actividades</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <!-- Estilos generales del administrador -->
+    <link rel="stylesheet" href="../css/dashboard.css">
+
+    <!-- Estilos propios del módulo -->
+    <link rel="stylesheet" href="css/personal.css">
+
+    <!-- Estilos compartidos -->
+    <link rel="stylesheet" href="../../shared/css/notificaciones.css">
+    <link rel="stylesheet" href="../../shared/css/logout.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <div
+        id="notificationContainer"
+        class="notification-container"
+        aria-live="polite"
+        aria-relevant="additions">
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="sidebar-brand-icon">
+                <i class="bi bi-folder2-open"></i>
+            </div>
+
+            <div>
+                <strong>Gestión Documental</strong>
+                <span>Plataforma empresarial</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <!-- GESTIÓN DOCUMENTAL -->
+            <div class="nav-section-title">GESTIÓN DOCUMENTAL</div>
+
+            <a href="../dashboard.html" class="nav-item">
+                <i class="bi bi-grid-1x2"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="../asignaciones.html" class="nav-item">
+                <i class="bi bi-clipboard-check"></i>
+                <span>Asignaciones</span>
+            </a>
+
+            <a href="../documentos.html" class="nav-item">
+                <i class="bi bi-file-earmark-text"></i>
+                <span>Documentos</span>
+            </a>
+
+            <a href="../evidencias.html" class="nav-item">
+                <i class="bi bi-images"></i>
+                <span>Evidencias</span>
+            </a>
+
+            <a href="../indicadores.html" class="nav-item">
+                <i class="bi bi-graph-up-arrow"></i>
+                <span>Indicadores de gestión</span>
+            </a>
+
+            <a href="../administracion.html" class="nav-item">
+                <i class="bi bi-gear"></i>
+                <span>Configuración</span>
+            </a>
+
+            <!-- REGISTRO DE ACTIVIDADES -->
+            <div class="nav-section-title nav-section-space">
+                REGISTRO DE ACTIVIDADES
+            </div>
+
+            <a href="configuracion.html" class="nav-item active">
+                <i class="bi bi-sliders"></i>
+                <span>Configuración</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="sidebar-user">
+
+                <div class="user-avatar">AD</div>
+
+                <div class="user-info">
+                    <strong>Administrador</strong>
+                    <span>Administrador del sistema</span>
+                </div>
+
+                <button
+                    type="button"
+                    class="sidebar-logout-button"
+                    id="logoutButton"
+                    title="Cerrar sesión"
+                    aria-label="Cerrar sesión"
+                    data-api-url="http://127.0.0.1:8000"
+                    data-login-url="../../index.html"
+                >
+                    <i class="bi bi-box-arrow-right"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    class="mobile-menu-button"
+                    id="mobileMenuButton"
+                    aria-label="Abrir menú"
+                >
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div class="breadcrumb-area">
+                    <span class="breadcrumb-section">
+                        Registro de Actividades
+                    </span>
+
+                    <i class="bi bi-chevron-right"></i>
+
+                    <strong>Configuración</strong>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="topbar-divider"></div>
+
+                <div class="topbar-user">
+                    <div class="topbar-avatar">AD</div>
+
+                    <div class="topbar-user-info">
+                        <strong>Administrador</strong>
+                        <span>Administrador del sistema</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- OVERLAY MÓVIL -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+        <!-- PÁGINA -->
+        <section class="activities-page">
+
+            <div class="activities-page-header">
+
+                <div>
+                    <span class="activities-eyebrow">
+                        REGISTRO DE ACTIVIDADES
+                    </span>
+
+                    <h1>Configuración</h1>
+
+                    <p>
+                        Administra los catálogos utilizados en el registro de actividades.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- RESUMEN -->
+            <div class="personal-summary">
+
+                <div class="personal-summary-card">
+                    <div class="personal-summary-icon blue">
+                        <i class="bi bi-people"></i>
+                    </div>
+
+                    <div>
+                        <span>Total de personal</span>
+                        <strong id="totalPersonal">0</strong>
+                    </div>
+                </div>
+
+                <div class="personal-summary-card">
+                    <div class="personal-summary-icon green">
+                        <i class="bi bi-person-check"></i>
+                    </div>
+
+                    <div>
+                        <span>Personal habilitado</span>
+                        <strong id="personalActivo">0</strong>
+                    </div>
+                </div>
+
+                <div class="personal-summary-card">
+                    <div class="personal-summary-icon orange">
+                        <i class="bi bi-person-dash"></i>
+                    </div>
+
+                    <div>
+                        <span>Personal deshabilitado</span>
+                        <strong id="personalInactivo">0</strong>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- CATÁLOGO PERSONAL -->
+            <div class="personal-card">
+
+                <div class="personal-card-header">
+
+                    <div>
+                        <h2>Personal</h2>
+                        <p>
+                            Registra y administra a los trabajadores que participan
+                            en las actividades.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        id="btnNuevoPersonal"
+                    >
+                        <i class="bi bi-plus-lg"></i>
+                        Nuevo personal
+                    </button>
+
+                </div>
+
+
+                <!-- BUSCADOR Y FILTROS -->
+                <div class="personal-toolbar">
+
+                    <div class="personal-search">
+                        <i class="bi bi-search"></i>
+
+                        <input
+                            type="search"
+                            id="buscarPersonal"
+                            class="form-control"
+                            placeholder="Buscar por nombres, apellidos o documento..."
+                            aria-label="Buscar personal"
+                        >
+                    </div>
+
+                    <select
+                        id="filtroEstado"
+                        class="form-select personal-filter"
+                        aria-label="Filtrar por estado"
+                    >
+                        <option value="todos">Todos los estados</option>
+                        <option value="activo">Habilitados</option>
+                        <option value="inactivo">Deshabilitados</option>
+                    </select>
+
+                </div>
+
+
+                <!-- TABLA -->
+                <div class="table-responsive">
+
+                    <table class="table personal-table">
+
+                        <thead>
+                            <tr>
+                                <th>Personal</th>
+                                <th>Documento de identidad</th>
+                                <th>Estado</th>
+                                <th class="text-end">Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="personalTablaBody">
+                            <tr>
+                                <td colspan="4" class="personal-loading">
+                                    <span class="spinner-border spinner-border-sm"></span>
+                                    Cargando personal...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="personal-card-footer">
+                    <span id="contadorPersonal">0 registros</span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- MODAL CREAR / EDITAR PERSONAL -->
+
+<!-- MODAL CREAR / EDITAR PERSONAL -->
+<div
+    class="modal fade"
+    id="personalModal"
+    tabindex="-1"
+    aria-labelledby="personalModalLabel"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <form id="personalForm">
+
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title" id="personalModalLabel">
+                            Nuevo personal
+                        </h5>
+
+                        <p>
+                            Completa los datos del trabajador.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar"
+                    ></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="mb-3">
+                        <label for="nombres" class="form-label">
+                            Nombres <span class="text-danger">*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="nombres"
+                            maxlength="120"
+                            placeholder="Ingresa los nombres"
+                            autocomplete="given-name"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="apellidos" class="form-label">
+                            Apellidos <span class="text-danger">*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="apellidos"
+                            maxlength="120"
+                            placeholder="Ingresa los apellidos"
+                            autocomplete="family-name"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="documentoIdentidad" class="form-label">
+                            Documento de identidad
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="documentoIdentidad"
+                            maxlength="20"
+                            placeholder="Ingresa el documento (opcional)"
+                        >
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button
+                        type="button"
+                        class="btn btn-light"
+                        data-bs-dismiss="modal"
+                    >
+                        Cancelar
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                        id="btnGuardarPersonal"
+                    >
+                        <i class="bi bi-check-lg"></i>
+                        Guardar personal
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- MODAL CONFIRMAR CAMBIO DE ESTADO -->
+<div
+    class="modal fade"
+    id="cambiarEstadoPersonalModal"
+    tabindex="-1"
+    aria-labelledby="cambiarEstadoPersonalModalLabel"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <div>
+                    <h5
+                        class="modal-title"
+                        id="cambiarEstadoPersonalModalLabel"
+                    >
+                        Cambiar estado del personal
+                    </h5>
+
+                    <p>
+                        Confirma el cambio de estado del registro seleccionado.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Cerrar"
+                ></button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div class="delete-confirmation">
+
+                    <div class="delete-confirmation-icon">
+                        <i
+                            class="bi bi-exclamation-triangle"
+                            aria-hidden="true"
+                            id="cambiarEstadoPersonalIcono"
+                        ></i>
+                    </div>
+
+                    <div>
+                        <strong id="cambiarEstadoPersonalNombre">
+                            ¿Cambiar estado del personal?
+                        </strong>
+
+                        <p id="cambiarEstadoPersonalMensaje">
+                            Verifica el registro antes de continuar.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="btn btn-light"
+                    data-bs-dismiss="modal"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    type="button"
+                    class="btn btn-warning"
+                    id="btnConfirmarCambioEstado"
+                >
+                    <i class="bi bi-person-dash"></i>
+                    Deshabilitar personal
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="../../shared/js/notificaciones.js"></script>
+<script src="js/personal.js"></script>
+<script src="../../shared/js/logout.js"></script>
+
+</body>
+</html>

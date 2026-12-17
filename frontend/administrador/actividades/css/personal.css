@@ -1,0 +1,571 @@
+/* =========================================================
+   REGISTRO DE ACTIVIDADES
+   CONFIGURACIÓN - PERSONAL
+   ========================================================= */
+
+.activities-page {
+    padding: 30px;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   ENCABEZADO
+   ========================================================= */
+
+.activities-page-header {
+    margin-bottom: 25px;
+}
+
+.activities-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: #2563eb;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.activities-page-header h1 {
+    margin: 0 0 6px;
+    color: #172033;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.activities-page-header p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   RESUMEN
+   ========================================================= */
+
+.personal-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.personal-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #e7eaf0;
+    border-radius: 12px;
+}
+
+.personal-summary-icon {
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+.personal-summary-icon.blue {
+    background: #eaf2ff;
+    color: #2563eb;
+}
+
+.personal-summary-icon.green {
+    background: #ecfdf5;
+    color: #059669;
+}
+
+.personal-summary-icon.orange {
+    background: #fff7ed;
+    color: #ea580c;
+}
+
+.personal-summary-card span {
+    display: block;
+    margin-bottom: 2px;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+.personal-summary-card strong {
+    display: block;
+    color: #172033;
+    font-size: 23px;
+    line-height: 1.2;
+}
+
+
+/* =========================================================
+   TARJETA PRINCIPAL
+   ========================================================= */
+
+.personal-card {
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e7eaf0;
+    border-radius: 12px;
+}
+
+.personal-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 22px;
+    border-bottom: 1px solid #eef0f3;
+}
+
+.personal-card-header h2 {
+    margin: 0 0 4px;
+    color: #172033;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.personal-card-header p {
+    margin: 0;
+    color: #7a8291;
+    font-size: 13px;
+}
+
+.personal-card-header .btn {
+    min-height: 40px;
+    padding: 9px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.personal-card-header .btn i {
+    margin-right: 5px;
+}
+
+
+/* =========================================================
+   BUSCADOR Y FILTROS
+   ========================================================= */
+
+.personal-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 22px;
+}
+
+.personal-search {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.personal-search > i {
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    transform: translateY(-50%);
+    color: #9ca3af;
+    font-size: 15px;
+    pointer-events: none;
+}
+
+.personal-search .form-control {
+    width: 100%;
+    height: 43px;
+    padding: 0 13px 0 38px;
+    border: 1px solid #dfe3e8;
+    border-radius: 8px;
+    color: #374151;
+    font-size: 13px;
+    outline: none;
+}
+
+.personal-search .form-control:focus,
+.personal-filter:focus {
+    border-color: #93b4f8;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.07);
+}
+
+.personal-filter {
+    width: 190px;
+    height: 43px;
+    padding: 0 12px;
+    border: 1px solid #dfe3e8;
+    border-radius: 8px;
+    color: #374151;
+    background-color: #ffffff;
+    font-size: 13px;
+    outline: none;
+}
+
+
+/* =========================================================
+   TABLA
+   ========================================================= */
+
+.personal-table {
+    width: 100%;
+    min-width: 650px;
+    margin: 0;
+    border-collapse: collapse;
+}
+
+.personal-table thead th {
+    padding: 13px 14px;
+    background: #f8f9fb;
+    border-top: 1px solid #e7eaf0;
+    border-bottom: 1px solid #e7eaf0;
+    color: #667085;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    white-space: nowrap;
+}
+
+.personal-table tbody td {
+    padding: 15px 14px;
+    border-bottom: 1px solid #eef0f3;
+    color: #4b5563;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.personal-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.personal-table tbody tr:hover {
+    background: #fafbfc;
+}
+
+
+/* =========================================================
+   IDENTIFICACIÓN DEL PERSONAL
+   ========================================================= */
+
+.personal-user-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 190px;
+}
+
+.personal-avatar {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #eaf2ff;
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.personal-user-info {
+    min-width: 0;
+}
+
+.personal-user-info strong {
+    display: block;
+    color: #172033;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.personal-user-info span {
+    display: block;
+    margin-top: 3px;
+    color: #8a92a0;
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   ESTADO DEL REGISTRO
+   ========================================================= */
+
+.personal-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.personal-status.enabled {
+    background: #ecfdf5;
+    color: #059669;
+}
+
+.personal-status.disabled {
+    background: #f3f4f6;
+    color: #6b7280;
+}
+
+
+/* =========================================================
+   ACCIONES DE TABLA
+   ========================================================= */
+
+.personal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+}
+
+.personal-action {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #7a8291;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.personal-action:hover {
+    background: #f1f5f9;
+    color: #2563eb;
+}
+
+.personal-action:focus-visible {
+    outline: 2px solid #93b4f8;
+    outline-offset: 2px;
+}
+
+.personal-action:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   CARGA Y ESTADOS VACÍOS
+   ========================================================= */
+
+.personal-loading,
+.personal-empty {
+    padding: 35px 15px !important;
+    text-align: center;
+    color: #8a92a0 !important;
+}
+
+.personal-loading .spinner-border {
+    margin-right: 7px;
+    color: #2563eb;
+    vertical-align: middle;
+}
+
+.personal-empty i {
+    display: block;
+    margin-bottom: 8px;
+    color: #cbd5e1;
+    font-size: 25px;
+}
+
+.personal-card-footer {
+    padding: 15px 20px;
+    border-top: 1px solid #eef0f3;
+    color: #7a8291;
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   MODALES
+   Se mantienen las medidas de administración.css
+   ========================================================= */
+
+#personalModal .modal-content,
+#cambiarEstadoPersonalModal .modal-content {
+    border: 0;
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+#personalModal .modal-header,
+#cambiarEstadoPersonalModal .modal-header {
+    padding: 20px 22px 10px;
+    border-bottom: 0;
+}
+
+#personalModal .modal-title,
+#cambiarEstadoPersonalModal .modal-title {
+    margin: 0 0 4px;
+    color: #172033;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+#personalModal .modal-header p,
+#cambiarEstadoPersonalModal .modal-header p {
+    margin: 0;
+    color: #7a8291;
+    font-size: 12px;
+}
+
+#personalModal .modal-body,
+#cambiarEstadoPersonalModal .modal-body {
+    padding: 15px 22px 20px;
+}
+
+#personalModal .modal-footer,
+#cambiarEstadoPersonalModal .modal-footer {
+    padding: 13px 22px 18px;
+    border-top: 1px solid #eef0f3;
+}
+
+#personalModal .form-label {
+    margin-bottom: 6px;
+    color: #374151;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#personalModal .form-control {
+    min-height: 42px;
+    border-color: #dfe3e8;
+    font-size: 13px;
+    box-shadow: none;
+}
+
+#personalModal .form-control:focus {
+    border-color: #93b4f8;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+#personalModal .modal-footer .btn,
+#cambiarEstadoPersonalModal .modal-footer .btn {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   CONFIRMACIÓN DE CAMBIO DE ESTADO
+   Mismo patrón de Administración
+   ========================================================= */
+
+#cambiarEstadoPersonalModal .delete-confirmation {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 15px;
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    border-radius: 10px;
+}
+
+#cambiarEstadoPersonalModal .delete-confirmation-icon {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: #ffedd5;
+    color: #ea580c;
+    font-size: 18px;
+}
+
+#cambiarEstadoPersonalModal .delete-confirmation strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #172033;
+    font-size: 14px;
+}
+
+#cambiarEstadoPersonalModal .delete-confirmation p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .personal-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .activities-page {
+        padding: 22px 16px 35px;
+    }
+
+    .activities-page-header h1 {
+        font-size: 23px;
+    }
+
+    .activities-page-header p {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .personal-summary {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .personal-summary-card {
+        padding: 15px;
+    }
+
+    .personal-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 19px 17px;
+    }
+
+    .personal-card-header .btn {
+        width: 100%;
+    }
+
+    .personal-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 15px 17px;
+    }
+
+    .personal-filter {
+        width: 100%;
+    }
+
+    .personal-table thead th,
+    .personal-table tbody td {
+        padding-left: 13px;
+        padding-right: 13px;
+    }
+
+}
