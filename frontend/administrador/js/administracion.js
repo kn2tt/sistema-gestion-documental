@@ -8,7 +8,7 @@
    1. CONFIGURACIÓN GENERAL
    ========================================================= */
 
-const API_URL = "https://sistema-gestion-documental-dtnr.onrender.com";
+const API_URL = "http://127.0.0.1:8000";
 
 // Realizar peticiones al backend enviando la cookie de sesión.
 async function apiFetch(url, opciones = {}) {

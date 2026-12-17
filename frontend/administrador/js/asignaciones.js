@@ -2,7 +2,7 @@
    CONFIGURACIÓN DE LA API
    ========================================= */
 
-const API_URL = "https://sistema-gestion-documental-dtnr.onrender.com";
+const API_URL = "http://127.0.0.1:8000";
 
 function apiFetch(url, opciones = {}) {
     return fetch(url, {
