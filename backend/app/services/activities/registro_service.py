@@ -67,13 +67,7 @@ class ActivitiesRecordService:
             f"{usuario.nombre} {usuario.apellido}"
         ).strip()
 
-    @staticmethod
-    def _datos_registro(record):
-        evidencias = (
-            ActivitiesRecordRepository
-            .get_evidences
-        )
-
+    def _datos_registro(self, record):
         return {
             "id": record.id,
             "usuario_id": record.usuario_id,
