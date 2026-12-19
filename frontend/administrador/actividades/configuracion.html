@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="css/sites.css">
     <link rel="stylesheet" href="css/tipos-actividades.css">
     <link rel="stylesheet" href="css/equipos.css">
+    <link rel="stylesheet" href="css/materiales.css">
 
     <link rel="stylesheet" href="../../shared/css/notificaciones.css">
     <link rel="stylesheet" href="../../shared/css/logout.css">
@@ -278,6 +279,41 @@
 
             </div>
 
+            <!-- RESUMEN MATERIALES -->
+            <div id="resumenMateriales" class="admin-summary personal-summary d-none">
+
+                <div class="admin-summary-card">
+                    <div class="admin-summary-icon users">
+                        <i class="bi bi-box-seam"></i>
+                    </div>
+                    <div>
+                        <span>Total de materiales</span>
+                        <strong id="totalMateriales">0</strong>
+                    </div>
+                </div>
+
+                <div class="admin-summary-card">
+                    <div class="admin-summary-icon documents">
+                        <i class="bi bi-tags"></i>
+                    </div>
+                    <div>
+                        <span>Tipos registrados</span>
+                        <strong id="tiposMateriales">0</strong>
+                    </div>
+                </div>
+
+                <div class="admin-summary-card">
+                    <div class="admin-summary-icon requirements">
+                        <i class="bi bi-rulers"></i>
+                    </div>
+                    <div>
+                        <span>Unidades de medida</span>
+                        <strong id="unidadesMateriales">0</strong>
+                    </div>
+                </div>
+
+            </div>
+
             <!-- CONFIGURACIÓN DE CATÁLOGOS -->
             <div class="configuration-card configuration-card-overflow">
 
@@ -341,6 +377,15 @@
                             aria-selected="false">
                         <i class="bi bi-tools"></i>
                         Equipos
+                    </button>
+
+                    <button type="button"
+                            class="configuration-tab"
+                            data-tab="materiales"
+                            role="tab"
+                            aria-selected="false">
+                        <i class="bi bi-box-seam"></i>
+                        Materiales
                     </button>
 
                 </div>
@@ -626,6 +671,64 @@
 
                     <div class="personal-card-footer">
                         <span id="contadorEquipos">0 registros</span>
+                    </div>
+
+                </div>
+
+                <!-- PANEL MATERIALES -->
+                <div class="configuration-panel"
+                    id="panel-materiales"
+                    role="tabpanel">
+
+                    <div class="panel-toolbar">
+                        <div>
+                            <h3>Materiales registrados</h3>
+                            <p>Administra los materiales y sus especificaciones técnicas.</p>
+                        </div>
+
+                        <button type="button"
+                                class="btn btn-primary"
+                                id="btnNuevoMaterial">
+                            <i class="bi bi-plus-lg"></i>
+                            Nuevo material
+                        </button>
+                    </div>
+
+                    <div class="personal-toolbar">
+                        <div class="personal-search">
+                            <i class="bi bi-search"></i>
+                            <input type="search"
+                                id="buscarMaterial"
+                                class="form-control"
+                                placeholder="Buscar por material, tipo o unidad de medida..."
+                                autocomplete="off"
+                                aria-label="Buscar material">
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="admin-table materiales-table">
+                            <thead>
+                                <tr>
+                                    <th>Material</th>
+                                    <th>Tipo / especificación</th>
+                                    <th>Unidad de medida</th>
+                                    <th class="text-end">Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="materialesTablaBody">
+                                <tr>
+                                    <td colspan="4" class="text-center py-4">
+                                        Cargando materiales...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="personal-card-footer">
+                        <span id="contadorMateriales">0 registros</span>
                     </div>
 
                 </div>
@@ -1896,6 +1999,185 @@
     </div>
 </div>
 
+<!-- MODAL NUEVO / EDITAR MATERIAL -->
+<div class="modal fade"
+     id="materialModal"
+     tabindex="-1"
+     aria-labelledby="materialModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <form id="materialForm" novalidate>
+
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title" id="materialModalLabel">
+                            Nuevo material
+                        </h5>
+                        <p>Completa los datos del material.</p>
+                    </div>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Cerrar"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="mb-3">
+                        <label for="nombreMaterial" class="form-label">
+                            Nombre del material
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="nombreMaterial"
+                               maxlength="150"
+                               placeholder="Ej. Patch cord de fibra óptica"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="tipoEspecificacionMaterial"
+                               class="form-label">
+                            Tipo / especificación
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="tipoEspecificacionMaterial"
+                               maxlength="200"
+                               placeholder="Ej. LC/UPC - SC/APC, Simplex"
+                               required>
+
+                        <small class="text-muted">
+                            Indica la variante o característica técnica
+                            del material.
+                        </small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="unidadMedidaMaterial"
+                               class="form-label">
+                            Unidad de medida
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="unidadMedidaMaterial"
+                               maxlength="50"
+                               list="unidadesMedidaSugeridas"
+                               placeholder="Ej. Metros, Unidades, Rollos"
+                               required>
+
+                        <datalist id="unidadesMedidaSugeridas">
+                            <option value="Metros">
+                            <option value="Unidades">
+                            <option value="Rollos">
+                            <option value="Cajas">
+                            <option value="Kits">
+                            <option value="Paquetes">
+                        </datalist>
+
+                        <small class="text-muted">
+                            Puedes seleccionar una unidad sugerida
+                            o ingresar otra.
+                        </small>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button"
+                            class="btn btn-light"
+                            data-bs-dismiss="modal">
+                        Cancelar
+                    </button>
+
+                    <button type="submit"
+                            class="btn btn-primary"
+                            id="btnGuardarMaterial">
+                        <i class="bi bi-check-lg"></i>
+                        Guardar material
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- MODAL ELIMINAR MATERIAL -->
+<div class="modal fade"
+     id="eliminarMaterialModal"
+     tabindex="-1"
+     aria-labelledby="eliminarMaterialModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <h5 class="modal-title" id="eliminarMaterialModalLabel">
+                        Eliminar material
+                    </h5>
+                    <p>Confirma la eliminación del registro seleccionado.</p>
+                </div>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="delete-confirmation">
+
+                    <div class="delete-confirmation-icon">
+                        <i class="bi bi-exclamation-triangle"
+                           aria-hidden="true"></i>
+                    </div>
+
+                    <div>
+                        <strong id="eliminarMaterialMensaje">
+                            ¿Eliminar material?
+                        </strong>
+
+                        <p>
+                            Esta acción eliminará el registro del catálogo
+                            de materiales. Verifica que sea el material
+                            correcto antes de continuar.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button"
+                        class="btn btn-light"
+                        data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+
+                <button type="button"
+                        class="btn btn-danger"
+                        id="btnConfirmarEliminarMaterial">
+                    <i class="bi bi-trash"></i>
+                    Eliminar material
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
 <!-- SCRIPTS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
@@ -1908,6 +2190,7 @@
 <script src="js/sites.js"></script>
 <script src="js/tipos-actividades.js"></script>
 <script src="js/equipos.js"></script>
+<script src="js/materiales.js"></script>
 <script src="../../shared/js/sidebar.js"></script>
 
 </body>

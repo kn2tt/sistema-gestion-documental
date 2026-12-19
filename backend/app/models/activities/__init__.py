@@ -4,3 +4,4 @@ from app.models.activities.proyecto import ActivitiesProject
 from app.models.activities.site import ActivitiesSite
 from app.models.activities.tipo_actividad import ActivitiesType
 from app.models.activities.equipo import ActivitiesEquipment
+from app.models.activities.material import ActivitiesMaterial
