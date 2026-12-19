@@ -5,3 +5,8 @@ from app.models.activities.site import ActivitiesSite
 from app.models.activities.tipo_actividad import ActivitiesType
 from app.models.activities.equipo import ActivitiesEquipment
 from app.models.activities.material import ActivitiesMaterial
+from app.models.activities.registro import (
+    ActivitiesRecord,
+    ActivitiesRecordEvidence,
+    ActivitiesRecordReview,
+)

@@ -37,3 +37,6 @@ from app.models.activities import ActivitiesSite
 from app.models.activities import ActivitiesType
 from app.models.activities import ActivitiesEquipment
 from app.models.activities import ActivitiesMaterial
+from app.models.activities import ActivitiesRecord
+from app.models.activities import ActivitiesRecordEvidence
+from app.models.activities import ActivitiesRecordReview
