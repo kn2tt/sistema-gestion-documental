@@ -73,12 +73,11 @@ const eliminarPersonalModal = bootstrap.Modal.getOrCreateInstance(
    ========================================================= */
 
 async function apiFetch(url, opciones = {}) {
-
-    return fetch(url, {
-        ...opciones,
-        credentials: "include"
-    });
-
+    return window.activitiesApiFetch(
+        API_URL,
+        url,
+        opciones
+    );
 }
 
 

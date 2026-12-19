@@ -66,12 +66,11 @@ const eliminarSiteModal = bootstrap.Modal.getOrCreateInstance(
    ========================================================= */
 
 async function sitesApiFetch(url, opciones = {}) {
-
-    return fetch(url, {
-        ...opciones,
-        credentials: "include"
-    });
-
+    return window.activitiesApiFetch(
+        SITES_API_URL,
+        url,
+        opciones
+    );
 }
 
 

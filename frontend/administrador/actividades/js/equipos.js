@@ -46,12 +46,11 @@ const eliminarEquipoModal = bootstrap.Modal.getOrCreateInstance(
    ========================================================= */
 
 async function equiposApiFetch(url, opciones = {}) {
-
-    return fetch(url, {
-        ...opciones,
-        credentials: "include"
-    });
-
+    return window.activitiesApiFetch(
+        EQUIPOS_API_URL,
+        url,
+        opciones
+    );
 }
 
 

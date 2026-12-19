@@ -82,12 +82,11 @@ const eliminarTipoActividadModal = bootstrap.Modal.getOrCreateInstance(
    ========================================================= */
 
 async function tiposActividadesApiFetch(url, opciones = {}) {
-
-    return fetch(url, {
-        ...opciones,
-        credentials: "include"
-    });
-
+    return window.activitiesApiFetch(
+        TIPOS_ACTIVIDADES_API_URL,
+        url,
+        opciones
+    );
 }
 
 

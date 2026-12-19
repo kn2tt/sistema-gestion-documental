@@ -51,12 +51,11 @@ const eliminarMaterialModal = bootstrap.Modal.getOrCreateInstance(
    ========================================================= */
 
 async function materialesApiFetch(url, opciones = {}) {
-
-    return fetch(url, {
-        ...opciones,
-        credentials: "include"
-    });
-
+    return window.activitiesApiFetch(
+        MATERIALES_API_URL,
+        url,
+        opciones
+    );
 }
 
 

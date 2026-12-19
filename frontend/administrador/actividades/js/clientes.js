@@ -72,12 +72,11 @@ const eliminarClienteModal = bootstrap.Modal.getOrCreateInstance(
    ========================================================= */
 
 async function clientesApiFetch(url, opciones = {}) {
-
-    return fetch(url, {
-        ...opciones,
-        credentials: "include"
-    });
-
+    return window.activitiesApiFetch(
+        CLIENTES_API_URL,
+        url,
+        opciones
+    );
 }
 
 

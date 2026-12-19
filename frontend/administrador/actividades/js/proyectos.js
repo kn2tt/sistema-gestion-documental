@@ -66,12 +66,11 @@ const eliminarProyectoModal =
    ========================================================= */
 
 async function proyectosApiFetch(url, opciones = {}) {
-
-    return fetch(url, {
-        ...opciones,
-        credentials: "include"
-    });
-
+    return window.activitiesApiFetch(
+        PROYECTOS_API_URL,
+        url,
+        opciones
+    );
 }
 
 
