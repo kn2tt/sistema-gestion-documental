@@ -13,7 +13,9 @@ class ActivitiesRecordRepository:
     def __init__(self, db: Session):
         self.db = db
 
+    # =====================================================
     # REGISTROS
+    # =====================================================
 
     def get_by_id(self, record_id: int):
         return self.db.execute(
@@ -82,7 +84,9 @@ class ActivitiesRecordRepository:
         self.db.refresh(record)
         return record
 
+    # =====================================================
     # EVIDENCIAS
+    # =====================================================
 
     def get_evidence_by_id(self, evidence_id: int):
         return self.db.execute(
@@ -116,7 +120,10 @@ class ActivitiesRecordRepository:
             self.db.execute(statement).scalars().all()
         )
 
-    def create_evidence(self, evidence: ActivitiesRecordEvidence):
+    def create_evidence(
+        self,
+        evidence: ActivitiesRecordEvidence,
+    ):
         self.db.add(evidence)
         self.db.flush()
         self.db.refresh(evidence)
@@ -128,8 +135,11 @@ class ActivitiesRecordRepository:
     ):
         evidence.activa = False
         self.db.flush()
+        return evidence
 
+    # =====================================================
     # HISTORIAL
+    # =====================================================
 
     def get_reviews(self, record_id: int):
         statement = (
@@ -147,13 +157,18 @@ class ActivitiesRecordRepository:
             self.db.execute(statement).scalars().all()
         )
 
-    def create_review(self, review: ActivitiesRecordReview):
+    def create_review(
+        self,
+        review: ActivitiesRecordReview,
+    ):
         self.db.add(review)
         self.db.flush()
         self.db.refresh(review)
         return review
 
+    # =====================================================
     # TRANSACCIONES
+    # =====================================================
 
     def commit(self):
         self.db.commit()

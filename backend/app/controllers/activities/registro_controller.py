@@ -1,5 +1,3 @@
-from io import BytesIO
-
 from fastapi import (
     APIRouter,
     Depends,
@@ -9,7 +7,6 @@ from fastapi import (
     UploadFile,
     status,
 )
-from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
@@ -30,11 +27,18 @@ from app.services.activities.registro_service import (
 )
 
 
+MAX_EVIDENCE_SIZE = 10 * 1024 * 1024
+
+
 router = APIRouter(
     prefix="/actividades/registros",
     tags=["Registro de Actividades - Registros"],
 )
 
+
+# =========================================================
+# MANEJO DE ERRORES
+# =========================================================
 
 def convertir_error(error: Exception):
     mensaje = str(error)
@@ -80,9 +84,16 @@ def crear_registro_tecnico(
     service = ActivitiesRecordService(db)
 
     try:
-        return service.crear_registro(data, usuario)
+        return service.crear_registro(
+            data,
+            usuario,
+        )
 
-    except (ValueError, PermissionError, RuntimeError) as error:
+    except (
+        ValueError,
+        PermissionError,
+        RuntimeError,
+    ) as error:
         convertir_error(error)
 
 
@@ -105,7 +116,10 @@ def listar_mis_registros(
             estado,
         )
 
-    except (ValueError, PermissionError) as error:
+    except (
+        ValueError,
+        PermissionError,
+    ) as error:
         convertir_error(error)
 
 
@@ -128,7 +142,10 @@ def obtener_mi_registro(
             usuario.id,
         )
 
-    except (ValueError, PermissionError) as error:
+    except (
+        ValueError,
+        PermissionError,
+    ) as error:
         convertir_error(error)
 
 
@@ -153,7 +170,11 @@ def corregir_registro_tecnico(
             data,
         )
 
-    except (ValueError, PermissionError, RuntimeError) as error:
+    except (
+        ValueError,
+        PermissionError,
+        RuntimeError,
+    ) as error:
         convertir_error(error)
 
 
@@ -176,7 +197,11 @@ def reenviar_registro_tecnico(
             usuario.id,
         )
 
-    except (ValueError, PermissionError, RuntimeError) as error:
+    except (
+        ValueError,
+        PermissionError,
+        RuntimeError,
+    ) as error:
         convertir_error(error)
 
 
@@ -197,7 +222,7 @@ async def agregar_evidencia_tecnico(
 
     try:
         contenido = await archivo.read(
-            10 * 1024 * 1024 + 1
+            MAX_EVIDENCE_SIZE + 1
         )
 
         return service.agregar_evidencia(
@@ -208,7 +233,11 @@ async def agregar_evidencia_tecnico(
             contenido=contenido,
         )
 
-    except (ValueError, PermissionError, RuntimeError) as error:
+    except (
+        ValueError,
+        PermissionError,
+        RuntimeError,
+    ) as error:
         convertir_error(error)
 
     finally:
@@ -235,7 +264,11 @@ def retirar_evidencia_tecnico(
             usuario.id,
         )
 
-    except (ValueError, PermissionError, RuntimeError) as error:
+    except (
+        ValueError,
+        PermissionError,
+        RuntimeError,
+    ) as error:
         convertir_error(error)
 
 
@@ -261,7 +294,11 @@ def obtener_url_evidencia_tecnico(
             )
         }
 
-    except (ValueError, PermissionError, RuntimeError) as error:
+    except (
+        ValueError,
+        PermissionError,
+        RuntimeError,
+    ) as error:
         convertir_error(error)
 
 
@@ -272,7 +309,9 @@ def obtener_url_evidencia_tecnico(
 @router.get(
     "/admin/",
     response_model=list[ActivitiesRecordResponse],
-    dependencies=[Depends(require_roles("administrador"))],
+    dependencies=[
+        Depends(require_roles("administrador"))
+    ],
 )
 def listar_registros_admin(
     estado: str | None = Query(default=None),
@@ -290,7 +329,9 @@ def listar_registros_admin(
 @router.get(
     "/admin/{record_id}",
     response_model=ActivitiesRecordResponse,
-    dependencies=[Depends(require_roles("administrador"))],
+    dependencies=[
+        Depends(require_roles("administrador"))
+    ],
 )
 def obtener_registro_admin(
     record_id: int,
@@ -299,7 +340,9 @@ def obtener_registro_admin(
     service = ActivitiesRecordService(db)
 
     try:
-        return service.obtener_registro_admin(record_id)
+        return service.obtener_registro_admin(
+            record_id
+        )
 
     except ValueError as error:
         convertir_error(error)
@@ -308,7 +351,9 @@ def obtener_registro_admin(
 @router.post(
     "/admin/{record_id}/revisar",
     response_model=ActivitiesRecordResponse,
-    dependencies=[Depends(require_roles("administrador"))],
+    dependencies=[
+        Depends(require_roles("administrador"))
+    ],
 )
 def revisar_registro_admin(
     record_id: int,
@@ -327,14 +372,20 @@ def revisar_registro_admin(
             data,
         )
 
-    except (ValueError, PermissionError, RuntimeError) as error:
+    except (
+        ValueError,
+        PermissionError,
+        RuntimeError,
+    ) as error:
         convertir_error(error)
 
 
 @router.get(
     "/admin/{record_id}/historial",
     response_model=list[ActivitiesRecordReviewResponse],
-    dependencies=[Depends(require_roles("administrador"))],
+    dependencies=[
+        Depends(require_roles("administrador"))
+    ],
 )
 def obtener_historial_admin(
     record_id: int,
@@ -343,7 +394,9 @@ def obtener_historial_admin(
     service = ActivitiesRecordService(db)
 
     try:
-        return service.obtener_historial(record_id)
+        return service.obtener_historial(
+            record_id
+        )
 
     except ValueError as error:
         convertir_error(error)
@@ -351,7 +404,9 @@ def obtener_historial_admin(
 
 @router.get(
     "/admin/{record_id}/evidencias/{evidence_id}/url",
-    dependencies=[Depends(require_roles("administrador"))],
+    dependencies=[
+        Depends(require_roles("administrador"))
+    ],
 )
 def obtener_url_evidencia_admin(
     record_id: int,
@@ -369,5 +424,8 @@ def obtener_url_evidencia_admin(
             )
         }
 
-    except (ValueError, RuntimeError) as error:
+    except (
+        ValueError,
+        RuntimeError,
+    ) as error:
         convertir_error(error)
