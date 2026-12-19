@@ -1,3 +1,4 @@
+
 /* =========================================================
    REGISTRO DE ACTIVIDADES
    CONFIGURACIÓN - NAVEGACIÓN DE CATÁLOGOS
@@ -11,7 +12,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const resumenes = {
         personal: document.getElementById("resumenPersonal"),
         clientes: document.getElementById("resumenClientes"),
-        proyectos: document.getElementById("resumenProyectos")
+        proyectos: document.getElementById("resumenProyectos"),
+        sites: document.getElementById("resumenSites")
     };
 
     tabs.forEach(function (tab) {

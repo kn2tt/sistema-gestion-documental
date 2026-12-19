@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="css/personal.css">
     <link rel="stylesheet" href="css/clientes.css">
     <link rel="stylesheet" href="css/proyectos.css">
+    <link rel="stylesheet" href="css/sites.css">
 
     <link rel="stylesheet" href="../../shared/css/notificaciones.css">
     <link rel="stylesheet" href="../../shared/css/logout.css">
@@ -168,6 +169,39 @@
                     <div>
                         <span>Proyectos inactivos</span>
                         <strong id="proyectosInactivos">0</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESUMEN SITES -->
+            <div id="resumenSites" class="admin-summary personal-summary d-none">
+                <div class="admin-summary-card">
+                    <div class="admin-summary-icon users">
+                        <i class="bi bi-geo-alt"></i>
+                    </div>
+                    <div>
+                        <span>Total de sites</span>
+                        <strong id="totalSites">0</strong>
+                    </div>
+                </div>
+
+                <div class="admin-summary-card">
+                    <div class="admin-summary-icon documents">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+                    <div>
+                        <span>Sites activos</span>
+                        <strong id="sitesActivos">0</strong>
+                    </div>
+                </div>
+
+                <div class="admin-summary-card">
+                    <div class="admin-summary-icon requirements">
+                        <i class="bi bi-pause-circle"></i>
+                    </div>
+                    <div>
+                        <span>Sites inactivos</span>
+                        <strong id="sitesInactivos">0</strong>
                     </div>
                 </div>
             </div>
@@ -365,16 +399,26 @@
 
                 <!-- PANEL SITES -->
                 <div class="configuration-panel"
-                     id="panel-sites"
-                     role="tabpanel">
+                    id="panel-sites"
+                    role="tabpanel">
 
                     <div class="panel-toolbar">
                         <div>
-                            <h3>Sites</h3>
-                            <p>
-                                En este apartado se administrarán los sites
-                                asociados a los clientes y proyectos.
-                            </p>
+                            <h3>Sites registrados</h3>
+                            <p>Consulta y administra los sites asociados a cada cliente.</p>
+                        </div>
+
+                        <button type="button"
+                                class="btn btn-primary"
+                                id="btnNuevoSite">
+                            <i class="bi bi-plus-lg"></i>
+                            Nuevo site
+                        </button>
+                    </div>
+
+                    <div class="client-project-list" id="sitesPorCliente">
+                        <div class="text-center py-4 text-muted">
+                            Cargando sites...
                         </div>
                     </div>
                 </div>
@@ -986,7 +1030,6 @@
 </div>
 
 
-
 <!-- MODAL ELIMINAR PROYECTO -->
 <div
     class="modal fade"
@@ -1066,6 +1109,174 @@
 </div>
 
 
+<!-- =====================================================
+     MODAL NUEVO / EDITAR SITE
+     ===================================================== -->
+<div class="modal fade"
+     id="siteModal"
+     tabindex="-1"
+     aria-labelledby="siteModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <form id="siteForm" novalidate>
+
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title" id="siteModalLabel">
+                            Nuevo site
+                        </h5>
+                        <p>Completa los datos del site.</p>
+                    </div>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Cerrar"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="mb-3">
+                        <label for="clienteSite" class="form-label">
+                            Cliente <span class="text-danger">*</span>
+                        </label>
+
+                        <select id="clienteSite"
+                                class="form-select"
+                                required>
+                            <option value="">Selecciona un cliente</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="codigoSite" class="form-label">
+                            Código <span class="text-danger">*</span>
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="codigoSite"
+                               maxlength="100"
+                               placeholder="Ingresa el código del site"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="nombreSite" class="form-label">
+                            Nombre <span class="text-danger">*</span>
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="nombreSite"
+                               maxlength="150"
+                               placeholder="Ingresa el nombre del site"
+                               required>
+                    </div>
+
+                    <div class="mb-3"
+                         id="contenedorEstadoSite"
+                         style="display: none;">
+
+                        <label for="estadoSite" class="form-label">
+                            Estado
+                        </label>
+
+                        <select id="estadoSite" class="form-select">
+                            <option value="activo">Activo</option>
+                            <option value="inactivo">Inactivo</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button"
+                            class="btn btn-light"
+                            data-bs-dismiss="modal">
+                        Cancelar
+                    </button>
+
+                    <button type="submit"
+                            class="btn btn-primary"
+                            id="btnGuardarSite">
+                        <i class="bi bi-check-lg"></i>
+                        Guardar site
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<!-- MODAL ELIMINAR SITE -->
+<div class="modal fade"
+     id="eliminarSiteModal"
+     tabindex="-1"
+     aria-labelledby="eliminarSiteModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="eliminarSiteModalLabel">
+                    Eliminar site
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="text-center">
+
+                    <div class="mb-3">
+                        <i class="bi bi-trash3"
+                           style="font-size: 32px; color: #dc2626;"></i>
+                    </div>
+
+                    <p class="mb-2"
+                       style="font-size: 14px; font-weight: 600;">
+                        ¿Deseas eliminar este site?
+                    </p>
+
+                    <p id="eliminarSiteMensaje"
+                       class="text-muted mb-0"
+                       style="font-size: 13px;">
+                        Esta acción eliminará el registro del site.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button"
+                        class="btn btn-light"
+                        data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+
+                <button type="button"
+                        class="btn btn-danger"
+                        id="btnConfirmarEliminarSite">
+                    <i class="bi bi-trash3"></i>
+                    Eliminar site
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
 <!-- SCRIPTS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
@@ -1074,6 +1285,7 @@
 <script src="js/personal.js"></script>
 <script src="js/clientes.js"></script>
 <script src="js/proyectos.js"></script>
+<script src="js/sites.js"></script>
 <script src="../../shared/js/sidebar.js"></script>
 
 </body>

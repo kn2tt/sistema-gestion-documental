@@ -1,0 +1,100 @@
+/* =========================================================
+   REGISTRO DE ACTIVIDADES
+   CONFIGURACIÓN - SITES
+   ========================================================= */
+
+
+/* =========================================================
+   TARJETAS Y SITES
+   Reutiliza las clases de administracion.css.
+   ========================================================= */
+
+#panel-sites .client-project-list {
+    margin-top: 4px;
+}
+
+#panel-sites .project-item-actions {
+    align-items: center;
+}
+
+#panel-sites .project-item-actions .table-action {
+    flex: 0 0 30px;
+}
+
+
+/* =========================================================
+   ACCIONES DE TARJETAS Y SITES
+   ========================================================= */
+
+#panel-sites .client-project-actions,
+#panel-sites .project-item-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+#panel-sites .client-project-actions .btn,
+#panel-sites .project-item-actions .btn {
+    font-size: 11px;
+    padding: 6px 10px;
+}
+
+#panel-sites .client-project-actions .btn i,
+#panel-sites .project-item-actions .btn i {
+    margin-right: 4px;
+}
+
+
+/* =========================================================
+   MODAL NUEVO / EDITAR SITE
+   ========================================================= */
+
+#siteModal .modal-header p {
+    margin: 5px 0 0;
+    color: #7a8291;
+    font-size: 12px;
+}
+
+#siteModal .form-label {
+    color: #374151;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#siteModal .form-control,
+#siteModal .form-select {
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   MODAL ELIMINAR SITE
+   ========================================================= */
+
+#eliminarSiteModal .modal-title {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    #panel-sites .client-project-header,
+    #panel-sites .project-item-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #panel-sites .client-project-actions,
+    #panel-sites .project-item-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+}
