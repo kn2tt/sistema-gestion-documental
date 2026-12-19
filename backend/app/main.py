@@ -98,6 +98,9 @@ from app.controllers.activities.equipo_controller import (
 from app.controllers.activities.material_controller import (
     router as activities_material_router,
 )
+from app.controllers.activities.registro_controller import (
+    router as activities_registro_router,
+)
 
 
 scheduler = BackgroundScheduler(
@@ -330,6 +333,11 @@ app.include_router(
 
 app.include_router(
     activities_material_router,
+    dependencies=[Depends(get_current_user)],
+)
+
+app.include_router(
+    activities_registro_router,
     dependencies=[Depends(get_current_user)],
 )
 
