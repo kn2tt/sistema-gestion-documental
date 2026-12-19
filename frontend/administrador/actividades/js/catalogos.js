@@ -8,8 +8,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const tabs = document.querySelectorAll(".configuration-tab");
     const panels = document.querySelectorAll(".configuration-panel");
 
-    const resumenPersonal = document.getElementById("resumenPersonal");
-    const resumenClientes = document.getElementById("resumenClientes");
+    const resumenes = {
+        personal: document.getElementById("resumenPersonal"),
+        clientes: document.getElementById("resumenClientes"),
+        proyectos: document.getElementById("resumenProyectos")
+    };
 
     tabs.forEach(function (tab) {
 
@@ -17,13 +20,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const target = tab.dataset.tab;
 
-            // Actualizar pestañas
             tabs.forEach(function (item) {
                 item.classList.remove("active");
                 item.setAttribute("aria-selected", "false");
             });
 
-            // Actualizar paneles
             panels.forEach(function (panel) {
                 panel.classList.remove("active");
             });
@@ -31,20 +32,24 @@ document.addEventListener("DOMContentLoaded", function () {
             tab.classList.add("active");
             tab.setAttribute("aria-selected", "true");
 
-            const selectedPanel = document.getElementById("panel-" + target);
+            const selectedPanel = document.getElementById(
+                "panel-" + target
+            );
 
             if (selectedPanel) {
                 selectedPanel.classList.add("active");
             }
 
-            // Mostrar el resumen correspondiente
-            if (resumenPersonal) {
-                resumenPersonal.classList.toggle("d-none", target !== "personal");
-            }
+            Object.entries(resumenes).forEach(function ([key, elemento]) {
 
-            if (resumenClientes) {
-                resumenClientes.classList.toggle("d-none", target !== "clientes");
-            }
+                if (elemento) {
+                    elemento.classList.toggle(
+                        "d-none",
+                        target !== key
+                    );
+                }
+
+            });
 
         });
 

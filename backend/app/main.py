@@ -83,6 +83,9 @@ from app.controllers.activities.personal_controller import (
 from app.controllers.activities.cliente_controller import (
     router as activities_cliente_router,
 )
+from app.controllers.activities.proyecto_controller import (
+    router as activities_proyecto_router,
+)
 
 
 scheduler = BackgroundScheduler(
@@ -293,6 +296,10 @@ app.include_router(
     dependencies=[Depends(get_current_user)],
 )
 
+app.include_router(
+    activities_proyecto_router,
+    dependencies=[Depends(get_current_user)],
+)
 
 # TEST
 

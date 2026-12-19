@@ -1,0 +1,104 @@
+/* =========================================================
+   REGISTRO DE ACTIVIDADES
+   CONFIGURACIÓN - PROYECTOS
+   ========================================================= */
+
+
+/* =========================================================
+   TARJETAS Y PROYECTOS
+   Reutiliza las clases de administracion.css.
+   ========================================================= */
+
+#panel-proyectos .client-project-list {
+    margin-top: 4px;
+}
+
+#panel-proyectos .project-item-actions {
+    align-items: center;
+}
+
+#panel-proyectos .project-item-actions .table-action {
+    flex: 0 0 30px;
+}
+
+
+/* =========================================================
+   MODAL PROYECTOS
+   ========================================================= */
+
+#proyectoModal .modal-header p,
+#cambiarEstadoProyectoModal .modal-header p {
+    margin: 5px 0 0;
+    color: #7a8291;
+    font-size: 12px;
+}
+
+#proyectoModal .form-label {
+    color: #374151;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#proyectoModal .form-control,
+#proyectoModal .form-select {
+    font-size: 13px;
+}
+
+#proyectoModal textarea {
+    resize: vertical;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    #panel-proyectos .client-project-header,
+    #panel-proyectos .project-item-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    #panel-proyectos .client-project-actions,
+    #panel-proyectos .project-item-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+}
+
+.client-project-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.client-project-actions .btn {
+    font-size: 11px;
+    padding: 6px 10px;
+}
+
+.client-project-actions .btn i {
+    margin-right: 4px;
+}
+
+.project-item-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.project-item-actions .btn {
+    font-size: 11px;
+    padding: 6px 10px;
+}
+
+.project-item-actions .btn i {
+    margin-right: 4px;
+}

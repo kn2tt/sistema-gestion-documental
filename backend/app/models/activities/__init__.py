@@ -1,2 +1,3 @@
 from app.models.activities.personal import Personal
 from app.models.activities.cliente import ActivitiesClient
+from app.models.activities.proyecto import ActivitiesProject
