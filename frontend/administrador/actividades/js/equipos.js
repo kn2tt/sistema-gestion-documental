@@ -36,10 +36,6 @@ const equipoModal = bootstrap.Modal.getOrCreateInstance(
     document.getElementById("equipoModal")
 );
 
-const verEquipoModal = bootstrap.Modal.getOrCreateInstance(
-    document.getElementById("verEquipoModal")
-);
-
 const eliminarEquipoModal = bootstrap.Modal.getOrCreateInstance(
     document.getElementById("eliminarEquipoModal")
 );
@@ -205,10 +201,6 @@ equiposTablaBody.addEventListener("click", function(evento) {
     const id = Number(boton.dataset.id);
     const accion = boton.dataset.accion;
 
-    if (accion === "ver") {
-        verEquipo(id);
-    }
-
     if (accion === "editar") {
         abrirModalEditarEquipo(id);
     }
@@ -337,15 +329,6 @@ function renderizarEquipos() {
 
                         <button type="button"
                                 class="table-action"
-                                title="Ver equipo"
-                                aria-label="Ver equipo"
-                                data-accion="ver"
-                                data-id="${equipo.id}">
-                            <i class="bi bi-eye"></i>
-                        </button>
-
-                        <button type="button"
-                                class="table-action"
                                 title="Editar equipo"
                                 aria-label="Editar equipo"
                                 data-accion="editar"
@@ -369,56 +352,6 @@ function renderizarEquipos() {
         `;
 
     }).join("");
-
-}
-
-
-/* =========================================================
-   CONSULTAR EQUIPO
-   ========================================================= */
-
-async function verEquipo(id) {
-
-    try {
-
-        const respuesta = await equiposApiFetch(
-            `${EQUIPOS_ENDPOINT}${id}`
-        );
-
-        if (!respuesta.ok) {
-
-            throw new Error(
-                await obtenerErrorEquipo(
-                    respuesta,
-                    "No se pudo consultar el equipo."
-                )
-            );
-
-        }
-
-        const equipo = await respuesta.json();
-
-        document.getElementById("verNombreEquipo").textContent =
-            equipo.nombre || "Nombre no registrado";
-
-        document.getElementById("verPartNumberEquipo").textContent =
-            equipo.part_number || "No registrado";
-
-        document.getElementById("verSerialEquipo").textContent =
-            equipo.tiene_serial ? "Sí tiene" : "No tiene";
-
-        verEquipoModal.show();
-
-    } catch (error) {
-
-        console.error("Error al consultar equipo:", error);
-
-        mostrarNotificacion(
-            error.message || "No se pudo consultar el equipo.",
-            "error"
-        );
-
-    }
 
 }
 
@@ -708,81 +641,6 @@ async function confirmarEliminarEquipo() {
     }
 
 }
-
-
-/* =========================================================
-   EVENTOS DE LAS TARJETAS
-   ========================================================= */
-
-equiposGrid.addEventListener("click", function(evento) {
-
-    const botonMenu = evento.target.closest("[data-menu-equipo]");
-
-    if (botonMenu) {
-
-        const acciones = botonMenu.closest(".client-actions");
-        const menu = acciones.querySelector(".client-actions-menu");
-        const tarjeta = botonMenu.closest(".installation-card");
-
-        const estabaAbierto = menu.classList.contains("show");
-
-        cerrarMenusEquipos();
-
-        if (!estabaAbierto) {
-
-            tarjeta.classList.add("menu-abierto");
-
-            posicionarMenuEquipo(botonMenu, menu);
-
-        }
-
-        evento.stopPropagation();
-        return;
-
-    }
-
-    const opcion = evento.target.closest(".client-menu-item");
-
-    if (!opcion) {
-        return;
-    }
-
-    const id = Number(opcion.dataset.id);
-    const accion = opcion.dataset.accion;
-
-    cerrarMenusEquipos();
-
-    if (accion === "ver") {
-        verEquipo(id);
-    }
-
-    if (accion === "editar") {
-        abrirModalEditarEquipo(id);
-    }
-
-    if (accion === "eliminar") {
-        abrirConfirmacionEliminarEquipo(id);
-    }
-
-});
-
-
-/* =========================================================
-   CERRAR MENÚS
-   ========================================================= */
-
-document.addEventListener("click", function(evento) {
-
-    if (!evento.target.closest("#panel-equipos .client-actions")) {
-        cerrarMenusEquipos();
-    }
-
-});
-
-
-window.addEventListener("scroll", cerrarMenusEquipos, true);
-
-window.addEventListener("resize", cerrarMenusEquipos);
 
 
 /* =========================================================
