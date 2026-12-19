@@ -13,7 +13,8 @@ document.addEventListener("DOMContentLoaded", function () {
         personal: document.getElementById("resumenPersonal"),
         clientes: document.getElementById("resumenClientes"),
         proyectos: document.getElementById("resumenProyectos"),
-        sites: document.getElementById("resumenSites")
+        sites: document.getElementById("resumenSites"),
+        "tipos-actividades": document.getElementById("resumenTiposActividades")
     };
 
     tabs.forEach(function (tab) {

@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="css/clientes.css">
     <link rel="stylesheet" href="css/proyectos.css">
     <link rel="stylesheet" href="css/sites.css">
+    <link rel="stylesheet" href="css/tipos-actividades.css">
 
     <link rel="stylesheet" href="../../shared/css/notificaciones.css">
     <link rel="stylesheet" href="../../shared/css/logout.css">
@@ -206,6 +207,41 @@
                 </div>
             </div>
 
+            <!-- RESUMEN TIPOS DE ACTIVIDADES -->
+            <div id="resumenTiposActividades" class="admin-summary personal-summary d-none">
+
+                <div class="admin-summary-card">
+                    <div class="admin-summary-icon users">
+                        <i class="bi bi-list-task"></i>
+                    </div>
+                    <div>
+                        <span>Total de tipos</span>
+                        <strong id="totalTiposActividades">0</strong>
+                    </div>
+                </div>
+
+                <div class="admin-summary-card">
+                    <div class="admin-summary-icon documents">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+                    <div>
+                        <span>Tipos activos</span>
+                        <strong id="tiposActividadesActivos">0</strong>
+                    </div>
+                </div>
+
+                <div class="admin-summary-card">
+                    <div class="admin-summary-icon requirements">
+                        <i class="bi bi-pause-circle"></i>
+                    </div>
+                    <div>
+                        <span>Tipos inactivos</span>
+                        <strong id="tiposActividadesInactivos">0</strong>
+                    </div>
+                </div>
+
+            </div>
+
             <!-- CONFIGURACIÓN DE CATÁLOGOS -->
             <div class="configuration-card configuration-card-overflow">
 
@@ -251,6 +287,15 @@
                             aria-selected="false">
                         <i class="bi bi-geo-alt"></i>
                         Sites
+                    </button>
+
+                    <button type="button"
+                            class="configuration-tab"
+                            data-tab="tipos-actividades"
+                            role="tab"
+                            aria-selected="false">
+                        <i class="bi bi-list-task"></i>
+                        Tipos de actividades
                     </button>
 
                 </div>
@@ -421,6 +466,33 @@
                             Cargando sites...
                         </div>
                     </div>
+                </div>
+
+                <!-- PANEL TIPOS DE ACTIVIDADES -->
+                <div class="configuration-panel"
+                    id="panel-tipos-actividades"
+                    role="tabpanel">
+
+                    <div class="panel-toolbar">
+                        <div>
+                            <h3>Tipos de actividades registrados</h3>
+                            <p>Consulta y administra los tipos de actividades que podrán utilizarse en los registros.</p>
+                        </div>
+
+                        <button type="button"
+                                class="btn btn-primary"
+                                id="btnNuevoTipoActividad">
+                            <i class="bi bi-plus-lg"></i>
+                            Nuevo tipo
+                        </button>
+                    </div>
+
+                    <div class="entity-grid" id="tiposActividadesGrid">
+                        <div class="text-center py-4 text-muted">
+                            Cargando tipos de actividades...
+                        </div>
+                    </div>
+
                 </div>
 
             </div>
@@ -1276,6 +1348,162 @@
     </div>
 </div>
 
+<!-- MODAL NUEVO / EDITAR TIPO DE ACTIVIDAD -->
+<div class="modal fade"
+     id="tipoActividadModal"
+     tabindex="-1"
+     aria-labelledby="tipoActividadModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <form id="tipoActividadForm" novalidate>
+
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title" id="tipoActividadModalLabel">
+                            Nuevo tipo de actividad
+                        </h5>
+                        <p>Completa los datos del tipo de actividad.</p>
+                    </div>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Cerrar"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="mb-3">
+                        <label for="nombreTipoActividad" class="form-label">
+                            Nombre
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="nombreTipoActividad"
+                               maxlength="150"
+                               placeholder="Ingresa el nombre del tipo"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="descripcionTipoActividad" class="form-label">
+                            Descripción
+                        </label>
+
+                        <textarea class="form-control"
+                                  id="descripcionTipoActividad"
+                                  rows="3"
+                                  placeholder="Ingresa una descripción (opcional)"></textarea>
+                    </div>
+
+                    <div class="mb-3"
+                         id="contenedorEstadoTipoActividad"
+                         style="display: none;">
+
+                        <label for="estadoTipoActividad" class="form-label">
+                            Estado
+                        </label>
+
+                        <select class="form-select" id="estadoTipoActividad">
+                            <option value="activo">Activo</option>
+                            <option value="inactivo">Inactivo</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-light"
+                            data-bs-dismiss="modal">
+                        Cancelar
+                    </button>
+
+                    <button type="submit"
+                            class="btn btn-primary"
+                            id="btnGuardarTipoActividad">
+                        <i class="bi bi-check-lg"></i>
+                        Guardar tipo
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- MODAL ELIMINAR TIPO DE ACTIVIDAD -->
+<div class="modal fade"
+     id="eliminarTipoActividadModal"
+     tabindex="-1"
+     aria-labelledby="eliminarTipoActividadModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="eliminarTipoActividadModalLabel">
+                    Eliminar tipo de actividad
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="text-center">
+
+                    <div class="mb-3">
+                        <i class="bi bi-trash3"
+                           style="font-size: 32px; color: #dc2626;"></i>
+                    </div>
+
+                    <p class="mb-2"
+                       style="font-size: 14px; font-weight: 600;">
+                        ¿Deseas eliminar este tipo de actividad?
+                    </p>
+
+                    <p id="eliminarTipoActividadMensaje"
+                       class="text-muted mb-0"
+                       style="font-size: 13px;">
+                        Esta acción eliminará el registro.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-light"
+                        data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+
+                <button type="button"
+                        class="btn btn-danger"
+                        id="btnConfirmarEliminarTipoActividad">
+                    <i class="bi bi-trash3"></i>
+                    Eliminar tipo
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+</div>
 
 <!-- SCRIPTS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -1287,6 +1515,7 @@
 <script src="js/clientes.js"></script>
 <script src="js/proyectos.js"></script>
 <script src="js/sites.js"></script>
+<script src="js/tipos-actividades.js"></script>
 <script src="../../shared/js/sidebar.js"></script>
 
 </body>

@@ -1,0 +1,148 @@
+/* =========================================================
+   REGISTRO DE ACTIVIDADES
+   CONFIGURACIÓN - TIPOS DE ACTIVIDADES
+   ========================================================= */
+
+
+/* =========================================================
+   TARJETAS DE TIPOS DE ACTIVIDADES
+   Reutiliza el diseño de los catálogos existentes.
+   ========================================================= */
+
+#panel-tipos-actividades .entity-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    overflow: visible;
+}
+
+#panel-tipos-actividades .entity-card {
+    position: relative;
+    z-index: 1;
+    overflow: visible;
+
+    border: 1px solid #e7eaf0;
+    border-radius: 11px;
+    padding: 17px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    background: #ffffff;
+}
+
+#panel-tipos-actividades .entity-card-icon {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+
+    border-radius: 9px;
+    background: #eef2ff;
+    color: #4f46e5;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#panel-tipos-actividades .entity-card-content {
+    flex: 1;
+    min-width: 0;
+}
+
+#panel-tipos-actividades .entity-card-content strong {
+    display: block;
+    color: #172033;
+    font-size: 13px;
+    margin-bottom: 3px;
+    overflow-wrap: anywhere;
+}
+
+#panel-tipos-actividades .entity-card-content span,
+#panel-tipos-actividades .entity-card-content small {
+    display: block;
+    color: #7a8291;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+#panel-tipos-actividades .entity-card-content small {
+    margin-top: 4px;
+}
+
+#panel-tipos-actividades .tipo-actividad-status-active {
+    color: #15803d;
+}
+
+#panel-tipos-actividades .tipo-actividad-status-inactive {
+    color: #dc2626;
+}
+
+
+/* =========================================================
+   ACCIONES
+   ========================================================= */
+
+#panel-tipos-actividades .tipo-actividad-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex: 0 0 auto;
+}
+
+#panel-tipos-actividades .tipo-actividad-actions .table-action {
+    flex: 0 0 30px;
+}
+
+
+/* =========================================================
+   MODALES
+   ========================================================= */
+
+#tipoActividadModal .modal-header p {
+    margin: 5px 0 0;
+    color: #7a8291;
+    font-size: 12px;
+}
+
+#tipoActividadModal .form-label {
+    color: #374151;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#tipoActividadModal .form-control,
+#tipoActividadModal .form-select {
+    font-size: 13px;
+}
+
+#eliminarTipoActividadModal .modal-title {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    #panel-tipos-actividades .entity-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    #panel-tipos-actividades .entity-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #panel-tipos-actividades .entity-card {
+        align-items: flex-start;
+    }
+
+}
