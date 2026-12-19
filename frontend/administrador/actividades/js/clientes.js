@@ -867,10 +867,11 @@ async function actualizarCliente(evento) {
    17. PREPARAR ELIMINACIÓN
    ========================================================= */
 
+
 function abrirModalEliminarCliente(id) {
 
     const cliente = clientesActuales.find(
-        item => item.id === id
+        item => Number(item.id) === Number(id)
     );
 
     if (!cliente) {
@@ -885,11 +886,8 @@ function abrirModalEliminarCliente(id) {
 
     clienteEliminandoId = cliente.id;
 
-    document.getElementById("eliminarClienteNombre").textContent =
-        `¿Eliminar el cliente "${cliente.nombre}"?`;
-
     document.getElementById("eliminarClienteMensaje").textContent =
-        "Esta acción eliminará el registro del catálogo de clientes y no se puede deshacer.";
+        `Se eliminará el cliente "${cliente.nombre}". Esta acción no se puede deshacer.`;
 
     eliminarClienteModal.show();
 

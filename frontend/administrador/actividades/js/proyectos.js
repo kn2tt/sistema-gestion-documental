@@ -913,6 +913,7 @@ async function guardarProyecto(evento) {
    13. PREPARAR ELIMINACIÓN DE PROYECTO
    ========================================================= */
 
+
 function abrirConfirmacionEliminarProyecto(id) {
 
     const proyecto = proyectosActuales.find(
@@ -930,11 +931,6 @@ function abrirConfirmacionEliminarProyecto(id) {
     }
 
     proyectoPendienteEliminacionId = proyecto.id;
-
-    document.getElementById(
-        "eliminarProyectoNombre"
-    ).textContent =
-        `¿Deseas eliminar el proyecto "${proyecto.nombre}"?`;
 
     document.getElementById(
         "eliminarProyectoMensaje"
