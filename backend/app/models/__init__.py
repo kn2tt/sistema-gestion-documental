@@ -33,3 +33,4 @@ from app.models.mobile_launch_code import MobileLaunchCode
 from app.models.activities import Personal
 from app.models.activities import ActivitiesClient
 from app.models.activities import ActivitiesProject
+from app.models.activities import ActivitiesSite
