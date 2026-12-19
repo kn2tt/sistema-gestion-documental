@@ -1,87 +1,82 @@
 /* =========================================================
-   TARJETAS DE TIPOS DE ACTIVIDADES
-   Diseño basado en Alcances de Gestión Documental.
+   REGISTRO DE ACTIVIDADES
+   CONFIGURACIÓN - TIPOS DE ACTIVIDADES
+
+   Reutiliza los estilos originales de Gestión Documental:
+   installation-card, client-actions y personal-toolbar.
+   ========================================================= */
+
+
+/* =========================================================
+   TARJETAS
    ========================================================= */
 
 #panel-tipos-actividades .entity-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 15px;
-    overflow: visible !important;
+    overflow: visible;
 }
 
-/* Tarjeta */
-
-#panel-tipos-actividades .tipo-actividad-card {
+#panel-tipos-actividades .installation-card {
     position: relative;
-    z-index: 1;
     min-width: 0;
-    overflow: visible !important;
+    overflow: visible;
+    background: #ffffff;
 }
 
-#panel-tipos-actividades .tipo-actividad-card.menu-abierto {
+#panel-tipos-actividades .installation-card.menu-abierto {
     z-index: 2001;
 }
 
-/* Icono */
-
-#panel-tipos-actividades .tipo-actividad-card .installation-icon {
-    background: #f1f5f9;
-    color: #475569;
+#panel-tipos-actividades .installation-card.menu-abierto .client-actions {
+    z-index: 2002;
 }
 
-/* Información */
+/* Estado */
 
-#panel-tipos-actividades .installation-card-content {
-    flex: 1;
-    min-width: 0;
-}
-
-#panel-tipos-actividades .installation-card-content strong {
-    display: block;
-    margin-bottom: 4px;
-    color: #172033;
-    font-size: 13px;
-    overflow-wrap: anywhere;
-}
-
-#panel-tipos-actividades .installation-card-content span {
-    display: block;
-    color: #7a8291;
-    font-size: 11px;
-    line-height: 1.4;
-    overflow-wrap: anywhere;
-}
-
-#panel-tipos-actividades .installation-card-content .tipo-actividad-status-active {
+#panel-tipos-actividades .tipo-actividad-status-active {
     margin-top: 4px;
     color: #15803d;
 }
 
-#panel-tipos-actividades .installation-card-content .tipo-actividad-status-inactive {
+#panel-tipos-actividades .tipo-actividad-status-inactive {
     margin-top: 4px;
     color: #dc2626;
 }
 
-/* Menú de acciones */
+
+/* =========================================================
+   MENÚ DE TRES PUNTOS
+   Mismo diseño que Clientes y Alcances.
+   ========================================================= */
 
 #panel-tipos-actividades .client-actions {
     position: relative;
-    z-index: 2002;
+    z-index: 2;
     flex: 0 0 auto;
 }
 
 #panel-tipos-actividades .client-actions-menu {
     position: fixed !important;
     z-index: 99999 !important;
+
     display: none;
     flex-direction: column;
+
+    width: 190px;
     min-width: 190px;
+    max-width: calc(100vw - 20px);
+    max-height: calc(100vh - 20px);
+
     padding: 6px;
+
     background: #ffffff;
     border: 1px solid #e7eaf0;
     border-radius: 10px;
     box-shadow: 0 8px 24px rgba(23, 32, 51, 0.15);
+
+    overflow-y: auto;
 }
 
 #panel-tipos-actividades .client-actions-menu.show {
@@ -92,16 +87,21 @@
     display: flex;
     align-items: center;
     gap: 9px;
+
     width: 100%;
     min-height: 38px;
     padding: 8px 10px;
+
     border: 0;
     border-radius: 7px;
+
     background: transparent;
     color: #374151;
+
     font-size: 12px;
     font-weight: 500;
     text-align: left;
+
     cursor: pointer;
 }
 
@@ -135,29 +135,60 @@
     background: #fef2f2;
 }
 
-/* Filtros */
 
-#panel-tipos-actividades .catalog-filters {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 18px;
+/* =========================================================
+   MODAL VER TIPO DE ACTIVIDAD
+   Mismo diseño de detalle que Clientes.
+   ========================================================= */
+
+#verTipoActividadModal .client-detail {
+    height: 100%;
+    padding: 13px 15px;
+
+    background: #f8fafc;
+    border: 1px solid #e7eaf0;
+    border-radius: 9px;
 }
 
-/* Responsive */
+#verTipoActividadModal .client-detail-label {
+    display: block;
+    margin-bottom: 5px;
+
+    color: #6b7280;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+#verTipoActividadModal .client-detail-value {
+    display: block;
+
+    color: #172033;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
 
 @media (max-width: 700px) {
+
     #panel-tipos-actividades .entity-grid {
         grid-template-columns: 1fr;
     }
 
-    #panel-tipos-actividades .catalog-filters {
+    #panel-tipos-actividades .personal-toolbar {
         align-items: stretch;
         flex-direction: column;
     }
 
-    #panel-tipos-actividades .catalog-status-filter {
+    #panel-tipos-actividades .personal-filter {
         width: 100%;
         min-width: 0;
     }
+
 }

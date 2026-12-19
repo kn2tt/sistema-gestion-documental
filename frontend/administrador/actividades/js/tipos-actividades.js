@@ -942,7 +942,9 @@ tiposActividadesGrid.addEventListener(
 
 document.addEventListener("click", function(evento) {
 
-    if (!evento.target.closest(".tipo-actividad-actions")) {
+    if (!evento.target.closest(
+        "#panel-tipos-actividades .client-actions"
+    )) {
         cerrarMenusTiposActividades();
     }
 

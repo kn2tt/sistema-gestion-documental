@@ -487,34 +487,43 @@
                         </button>
                     </div>
 
-                    <div class="catalog-filters">
-                        <div class="catalog-search">
+                    <div class="personal-toolbar">
+
+                        <div class="personal-search">
                             <i class="bi bi-search"></i>
+
                             <input type="search"
                                 id="buscarTipoActividad"
+                                class="form-control"
                                 placeholder="Buscar tipo de actividad..."
-                                autocomplete="off">
+                                autocomplete="off"
+                                aria-label="Buscar tipo de actividad">
                         </div>
 
-                        <div class="catalog-status-filter">
-                            <select id="filtroEstadoTipoActividad"
-                                    class="form-select">
-                                <option value="">Todos los estados</option>
-                                <option value="activo">Activos</option>
-                                <option value="inactivo">Inactivos</option>
-                            </select>
-                        </div>
+                        <select id="filtroEstadoTipoActividad"
+                                class="form-select personal-filter"
+                                aria-label="Filtrar por estado">
+
+                            <option value="">Todos los estados</option>
+                            <option value="activo">Activos</option>
+                            <option value="inactivo">Inactivos</option>
+
+                        </select>
+
                     </div>
 
                     <div class="entity-grid" id="tiposActividadesGrid">
+
                         <div class="text-center py-4 text-muted">
                             Cargando tipos de actividades...
                         </div>
+
                     </div>
 
-                    <div class="catalog-footer">
+                    <div class="personal-card-footer">
                         <span id="contadorTiposActividades">0 registros</span>
                     </div>
+
 
                 </div>
 
