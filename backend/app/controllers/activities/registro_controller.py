@@ -2,15 +2,18 @@ from fastapi import (
     APIRouter,
     Depends,
     File,
+    Form,
     HTTPException,
     Query,
     UploadFile,
     status,
 )
+from fastapi.encoders import jsonable_encoder
+from pydantic import ValidationError
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
-from app.core.auth import require_roles
+from app.core.auth import require_roles, require_csrf
 from app.models.user import User
 
 from app.schemas.activities.registro import (
@@ -24,10 +27,9 @@ from app.schemas.activities.registro import (
 
 from app.services.activities.registro_service import (
     ActivitiesRecordService,
+    MAX_EVIDENCE_SIZE,
+    MAX_EVIDENCE_FILES,
 )
-
-
-MAX_EVIDENCE_SIZE = 10 * 1024 * 1024
 
 
 router = APIRouter(
@@ -73,20 +75,77 @@ def convertir_error(error: Exception):
     "/tecnico/",
     response_model=ActivitiesRecordResponse,
     status_code=status.HTTP_201_CREATED,
+    dependencies=[
+        Depends(require_csrf),
+    ],
 )
-def crear_registro_tecnico(
-    data: ActivitiesRecordCreate,
+async def crear_registro_tecnico(
+    datos: str = Form(...),
+    archivos: list[UploadFile] = File(...),
     db: Session = Depends(get_db),
     usuario: User = Depends(
         require_roles("tecnico", "documentador")
     ),
 ):
-    service = ActivitiesRecordService(db)
-
     try:
+        if not archivos:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail=(
+                    "Debes subir al menos una evidencia fotográfica."
+                ),
+            )
+
+        if len(archivos) > MAX_EVIDENCE_FILES:
+            raise HTTPException(
+                status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+                detail=(
+                    f"Puedes adjuntar como máximo "
+                    f"{MAX_EVIDENCE_FILES} fotografías por envío."
+                ),
+            )
+
+        try:
+            data = ActivitiesRecordCreate.model_validate_json(
+                datos
+            )
+
+        except ValidationError as error:
+            raise HTTPException(
+                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                detail=jsonable_encoder(
+                    error.errors(include_url=False)
+                ),
+            )
+
+        archivos_preparados = []
+
+        for archivo in archivos:
+            contenido = await archivo.read(
+                MAX_EVIDENCE_SIZE + 1
+            )
+
+            if len(contenido) > MAX_EVIDENCE_SIZE:
+                raise HTTPException(
+                    status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+                    detail=(
+                        f"La fotografía {archivo.filename or ''} "
+                        "supera el límite de 10 MB."
+                    ),
+                )
+
+            archivos_preparados.append({
+                "nombre_archivo": archivo.filename or "",
+                "tipo_contenido": archivo.content_type or "",
+                "contenido": contenido,
+            })
+
+        service = ActivitiesRecordService(db)
+
         return service.crear_registro(
-            data,
-            usuario,
+            data=data,
+            usuario=usuario,
+            archivos=archivos_preparados,
         )
 
     except (
@@ -95,6 +154,10 @@ def crear_registro_tecnico(
         RuntimeError,
     ) as error:
         convertir_error(error)
+
+    finally:
+        for archivo in archivos:
+            await archivo.close()
 
 
 @router.get(
@@ -116,10 +179,7 @@ def listar_mis_registros(
             estado,
         )
 
-    except (
-        ValueError,
-        PermissionError,
-    ) as error:
+    except ValueError as error:
         convertir_error(error)
 
 
@@ -152,6 +212,9 @@ def obtener_mi_registro(
 @router.put(
     "/tecnico/{record_id}",
     response_model=ActivitiesRecordResponse,
+    dependencies=[
+        Depends(require_csrf),
+    ],
 )
 def corregir_registro_tecnico(
     record_id: int,
@@ -181,6 +244,9 @@ def corregir_registro_tecnico(
 @router.post(
     "/tecnico/{record_id}/reenviar",
     response_model=ActivitiesRecordResponse,
+    dependencies=[
+        Depends(require_csrf),
+    ],
 )
 def reenviar_registro_tecnico(
     record_id: int,
@@ -209,6 +275,9 @@ def reenviar_registro_tecnico(
     "/tecnico/{record_id}/evidencias",
     response_model=ActivitiesRecordEvidenceResponse,
     status_code=status.HTTP_201_CREATED,
+    dependencies=[
+        Depends(require_csrf),
+    ],
 )
 async def agregar_evidencia_tecnico(
     record_id: int,
@@ -218,12 +287,12 @@ async def agregar_evidencia_tecnico(
         require_roles("tecnico", "documentador")
     ),
 ):
-    service = ActivitiesRecordService(db)
-
     try:
         contenido = await archivo.read(
             MAX_EVIDENCE_SIZE + 1
         )
+
+        service = ActivitiesRecordService(db)
 
         return service.agregar_evidencia(
             record_id=record_id,
@@ -246,6 +315,9 @@ async def agregar_evidencia_tecnico(
 
 @router.delete(
     "/tecnico/{record_id}/evidencias/{evidence_id}",
+    dependencies=[
+        Depends(require_csrf),
+    ],
 )
 def retirar_evidencia_tecnico(
     record_id: int,
@@ -352,7 +424,8 @@ def obtener_registro_admin(
     "/admin/{record_id}/revisar",
     response_model=ActivitiesRecordResponse,
     dependencies=[
-        Depends(require_roles("administrador"))
+        Depends(require_roles("administrador")),
+        Depends(require_csrf),
     ],
 )
 def revisar_registro_admin(

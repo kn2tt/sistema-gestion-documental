@@ -55,6 +55,17 @@ def obtener_material(
     return material
 
 
+@router.get(
+    "/activos",
+    response_model=list[ActivitiesMaterialResponse],
+)
+def listar_materiales_disponibles(
+    db: Session = Depends(get_db),
+):
+    service = ActivitiesMaterialService(db)
+    return service.get_all()
+
+
 @router.post(
     "/",
     response_model=ActivitiesMaterialResponse,

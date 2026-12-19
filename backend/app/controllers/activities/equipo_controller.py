@@ -55,6 +55,17 @@ def obtener_equipo(
     return equipo
 
 
+@router.get(
+    "/activos",
+    response_model=list[ActivitiesEquipmentResponse],
+)
+def listar_equipos_disponibles(
+    db: Session = Depends(get_db),
+):
+    service = ActivitiesEquipmentService(db)
+    return service.get_all()
+
+
 @router.post(
     "/",
     response_model=ActivitiesEquipmentResponse,

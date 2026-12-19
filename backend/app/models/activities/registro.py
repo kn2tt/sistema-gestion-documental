@@ -50,7 +50,7 @@ class ActivitiesRecord(Base):
         nullable=False,
     )
 
-    personal: Mapped[list] = mapped_column(
+    personal: Mapped[dict] = mapped_column(
         JSON,
         nullable=False,
     )

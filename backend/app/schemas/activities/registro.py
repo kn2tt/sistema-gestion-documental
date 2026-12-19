@@ -9,7 +9,7 @@ class ActivitiesRecordCreate(BaseModel):
     hora_inicio: str = Field(min_length=1, max_length=10)
     hora_fin: str = Field(min_length=1, max_length=10)
 
-    personal: list[Any] = Field(min_length=1)
+    personal: dict
     cliente: dict
     proyecto: dict | None = None
 
@@ -83,7 +83,7 @@ class ActivitiesRecordResponse(BaseModel):
     hora_inicio: str
     hora_fin: str
 
-    personal: list[Any]
+    personal: dict
     cliente: dict
     proyecto: dict | None
 

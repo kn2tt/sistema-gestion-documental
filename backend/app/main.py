@@ -25,7 +25,11 @@ from app.core.storage import verificar_conexion_storage
 
 from app.core.database import engine, settings
 
-from app.core.auth import get_current_user, require_admin
+from app.core.auth import (
+    get_current_user,
+    require_admin,
+    require_csrf_for_unsafe,
+)
 
 from app.controllers.user_controller import router as user_router
 from app.controllers.auth_controller import router as auth_router
@@ -301,44 +305,49 @@ app.include_router(indicator_router)
 # MÓDULOS OPERATIVOS DEL SISTEMA DE REGISTRO DE ACTIVIDADES
 # =========================================================
 
+activities_router_dependencies = [
+    Depends(get_current_user),
+    Depends(require_csrf_for_unsafe),
+]
+
 app.include_router(
     activities_personal_router,
-    dependencies=[Depends(get_current_user)],
+    dependencies=activities_router_dependencies
 )
 
 app.include_router(
     activities_cliente_router,
-    dependencies=[Depends(get_current_user)],
+    dependencies=activities_router_dependencies
 )
 
 app.include_router(
     activities_proyecto_router,
-    dependencies=[Depends(get_current_user)],
+    dependencies=activities_router_dependencies
 )
 
 app.include_router(
     activities_site_router,
-    dependencies=[Depends(get_current_user)],
+    dependencies=activities_router_dependencies
 )
 
 app.include_router(
     activities_tipo_router,
-    dependencies=[Depends(get_current_user)],
+    dependencies=activities_router_dependencies
 )
 
 app.include_router(
     activities_equipo_router,
-    dependencies=[Depends(get_current_user)],
+    dependencies=activities_router_dependencies
 )
 
 app.include_router(
     activities_material_router,
-    dependencies=[Depends(get_current_user)],
+    dependencies=activities_router_dependencies
 )
 
 app.include_router(
     activities_registro_router,
-    dependencies=[Depends(get_current_user)],
+    dependencies=activities_router_dependencies
 )
 
 # TEST

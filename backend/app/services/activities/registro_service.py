@@ -31,12 +31,7 @@ from app.schemas.activities.registro import (
 
 
 MAX_EVIDENCE_SIZE = 10 * 1024 * 1024
-
-ALLOWED_EVIDENCE_TYPES = {
-    "image/jpeg",
-    "image/png",
-    "image/webp",
-}
+MAX_EVIDENCE_FILES = 20
 
 ALLOWED_EVIDENCE_EXTENSIONS = {
     ".jpg",
@@ -45,9 +40,11 @@ ALLOWED_EVIDENCE_EXTENSIONS = {
     ".webp",
 }
 
-ALLOWED_INITIAL_REVIEW_ACTIONS = {
-    "envio",
-    "agregar_evidencia",
+MIME_BY_EXTENSION = {
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".png": "image/png",
+    ".webp": "image/webp",
 }
 
 
@@ -186,35 +183,9 @@ class ActivitiesRecordService:
                 "El estado indicado no es válido."
             )
 
-    def _validar_envio_inicial(self, record):
-        """
-        Permite agregar fotografías mientras el registro
-        permanece en su primer envío.
-
-        El historial inicial contiene la acción 'envio',
-        por lo que no debe bloquear la carga de fotografías.
-        """
-
-        if record.version != 1:
-            raise ValueError(
-                "Ya no es posible agregar evidencias al envío inicial."
-            )
-
-        revisiones = self.repository.get_reviews(record.id)
-
-        if not revisiones:
-            raise ValueError(
-                "No se encontró el historial del envío inicial."
-            )
-
-        if any(
-            revision.accion not in ALLOWED_INITIAL_REVIEW_ACTIONS
-            or revision.estado_nuevo != "pendiente"
-            for revision in revisiones
-        ):
-            raise ValueError(
-                "El envío inicial ya fue cerrado para agregar evidencias."
-            )
+    # =====================================================
+    # VALIDACIÓN DE EVIDENCIAS
+    # =====================================================
 
     @staticmethod
     def _normalizar_nombre_archivo(nombre_archivo):
@@ -242,6 +213,7 @@ class ActivitiesRecordService:
     def _validar_archivo(
         tipo_contenido,
         contenido,
+        extension,
     ):
         if not contenido:
             raise ValueError(
@@ -253,10 +225,101 @@ class ActivitiesRecordService:
                 "Cada fotografía puede pesar como máximo 10 MB."
             )
 
-        if tipo_contenido not in ALLOWED_EVIDENCE_TYPES:
+        mime_esperado = MIME_BY_EXTENSION.get(extension)
+
+        if not mime_esperado:
             raise ValueError(
-                "Formato no permitido. Utiliza JPG, PNG o WEBP."
+                "El formato de la fotografía no está permitido."
             )
+
+        mime_declarado = (
+            (tipo_contenido or "")
+            .split(";")[0]
+            .strip()
+            .lower()
+        )
+
+        if mime_declarado == "image/jpg":
+            mime_declarado = "image/jpeg"
+
+        if mime_declarado not in (
+            "",
+            "application/octet-stream",
+            mime_esperado,
+        ):
+            raise ValueError(
+                "El tipo de contenido no coincide con la extensión."
+            )
+
+        if extension in (".jpg", ".jpeg"):
+            firma_valida = (
+                len(contenido) >= 3
+                and contenido[:3] == b"\xff\xd8\xff"
+            )
+
+        elif extension == ".png":
+            firma_valida = contenido.startswith(
+                b"\x89PNG\r\n\x1a\n"
+            )
+
+        elif extension == ".webp":
+            firma_valida = (
+                len(contenido) >= 12
+                and contenido[:4] == b"RIFF"
+                and contenido[8:12] == b"WEBP"
+            )
+
+        else:
+            firma_valida = False
+
+        if not firma_valida:
+            raise ValueError(
+                "El contenido del archivo no corresponde "
+                "a una imagen JPG, PNG o WEBP válida."
+            )
+
+        return mime_esperado
+
+    @staticmethod
+    def _preparar_evidencias(archivos):
+        if not archivos:
+            raise ValueError(
+                "Debes subir al menos una evidencia fotográfica."
+            )
+
+        if len(archivos) > MAX_EVIDENCE_FILES:
+            raise ValueError(
+                f"Puedes adjuntar como máximo "
+                f"{MAX_EVIDENCE_FILES} fotografías por envío."
+            )
+
+        preparados = []
+
+        for archivo in archivos:
+            nombre, extension = (
+                ActivitiesRecordService._normalizar_nombre_archivo(
+                    archivo.get("nombre_archivo")
+                )
+            )
+
+            contenido = archivo.get("contenido") or b""
+
+            mime = (
+                ActivitiesRecordService._validar_archivo(
+                    archivo.get("tipo_contenido"),
+                    contenido,
+                    extension,
+                )
+            )
+
+            preparados.append({
+                "nombre_archivo": nombre,
+                "extension": extension,
+                "tipo_contenido": mime,
+                "contenido": contenido,
+            })
+
+        return preparados
 
     # =====================================================
     # CONSULTAS
@@ -302,13 +365,14 @@ class ActivitiesRecordService:
         return self.repository.get_reviews(record_id)
 
     # =====================================================
-    # CREAR REGISTRO
+    # CREAR REGISTRO CON TODAS SUS EVIDENCIAS
     # =====================================================
 
     def crear_registro(
         self,
         data: ActivitiesRecordCreate,
         usuario,
+        archivos,
     ):
         if not data.hora_inicio.strip():
             raise ValueError(
@@ -324,6 +388,10 @@ class ActivitiesRecordService:
             raise ValueError(
                 "Debes ingresar la descripción de la actividad."
             )
+
+        evidencias_preparadas = (
+            self._preparar_evidencias(archivos)
+        )
 
         record = ActivitiesRecord(
             usuario_id=usuario.id,
@@ -360,8 +428,36 @@ class ActivitiesRecordService:
             version=1,
         )
 
+        archivos_subidos = []
+
         try:
             self.repository.create(record)
+
+            for archivo in evidencias_preparadas:
+                storage_key = (
+                    f"actividades/registros/{record.id}/"
+                    f"{uuid.uuid4().hex}"
+                    f"{archivo['extension']}"
+                )
+
+                subir_evidencia(
+                    BytesIO(archivo["contenido"]),
+                    storage_key,
+                    archivo["tipo_contenido"],
+                )
+
+                archivos_subidos.append(storage_key)
+
+                evidencia = ActivitiesRecordEvidence(
+                    actividad_id=record.id,
+                    storage_key=storage_key,
+                    nombre_archivo=archivo["nombre_archivo"],
+                    tipo_contenido=archivo["tipo_contenido"],
+                    tamano_bytes=len(archivo["contenido"]),
+                    activa=True,
+                )
+
+                self.repository.create_evidence(evidencia)
 
             self._registrar_historial(
                 record=record,
@@ -377,6 +473,15 @@ class ActivitiesRecordService:
 
         except Exception:
             self.repository.rollback()
+
+            # PostgreSQL y R2 no comparten transacción.
+            # Si falla el envío, limpiar los objetos ya cargados.
+            for storage_key in archivos_subidos:
+                try:
+                    eliminar_evidencia(storage_key)
+                except Exception:
+                    pass
+
             raise
 
     # =====================================================
@@ -483,6 +588,16 @@ class ActivitiesRecordService:
                 "Solo puedes reenviar registros observados."
             )
 
+        evidencias_activas = self.repository.get_evidences(
+            record.id
+        )
+
+        if not evidencias_activas:
+            raise ValueError(
+                "Debes conservar o agregar al menos "
+                "una evidencia antes de reenviar."
+            )
+
         try:
             record.estado = "pendiente"
             record.observacion = None
@@ -509,7 +624,7 @@ class ActivitiesRecordService:
             raise
 
     # =====================================================
-    # AGREGAR EVIDENCIA
+    # AGREGAR EVIDENCIA DURANTE UNA CORRECCIÓN
     # =====================================================
 
     def agregar_evidencia(
@@ -529,21 +644,29 @@ class ActivitiesRecordService:
             usuario_id,
         )
 
-        if record.estado == "pendiente":
-            self._validar_envio_inicial(record)
-
-        elif record.estado != "observado":
+        if record.estado != "observado":
             raise ValueError(
-                "No puedes agregar evidencias a un registro aprobado."
+                "Solo puedes agregar evidencias "
+                "a registros observados."
             )
 
-        self._validar_archivo(
-            tipo_contenido,
-            contenido,
-        )
+        if (
+            len(self.repository.get_evidences(record.id))
+            >= MAX_EVIDENCE_FILES
+        ):
+            raise ValueError(
+                f"El registro ya tiene el máximo de "
+                f"{MAX_EVIDENCE_FILES} evidencias activas."
+            )
 
         nombre, extension = self._normalizar_nombre_archivo(
             nombre_archivo
+        )
+
+        mime = self._validar_archivo(
+            tipo_contenido,
+            contenido,
+            extension,
         )
 
         storage_key = (
@@ -557,7 +680,7 @@ class ActivitiesRecordService:
             subir_evidencia(
                 BytesIO(contenido),
                 storage_key,
-                tipo_contenido,
+                mime,
             )
 
             archivo_subido = True
@@ -566,21 +689,14 @@ class ActivitiesRecordService:
                 actividad_id=record.id,
                 storage_key=storage_key,
                 nombre_archivo=nombre,
-                tipo_contenido=tipo_contenido,
+                tipo_contenido=mime,
                 tamano_bytes=len(contenido),
                 activa=True,
             )
 
             self.repository.create_evidence(evidencia)
 
-            estado_actual = record.estado
-
-            # Durante el envío inicial la versión sigue siendo 1.
-            # En una corrección observada, cada cambio genera
-            # una nueva versión del registro.
-            if estado_actual == "observado":
-                record.version += 1
-
+            record.version += 1
             record.updated_at = datetime.utcnow()
 
             self.repository.update(record)
@@ -589,8 +705,8 @@ class ActivitiesRecordService:
                 record=record,
                 usuario_id=usuario_id,
                 accion="agregar_evidencia",
-                estado_anterior=estado_actual,
-                estado_nuevo=estado_actual,
+                estado_anterior="observado",
+                estado_nuevo="observado",
                 observacion=(
                     f"Se agregó la evidencia: {nombre}"
                 ),
@@ -603,21 +719,16 @@ class ActivitiesRecordService:
         except Exception:
             self.repository.rollback()
 
-            # La base de datos y R2 no comparten una transacción.
-            # Si falla PostgreSQL, se intenta eliminar el objeto
-            # que ya se había subido.
             if archivo_subido:
                 try:
                     eliminar_evidencia(storage_key)
                 except Exception:
-                    # No se reemplaza el error original por
-                    # un posible error de limpieza de R2.
                     pass
 
             raise
 
     # =====================================================
-    # RETIRAR EVIDENCIA
+    # RETIRAR EVIDENCIA DURANTE UNA CORRECCIÓN
     # =====================================================
 
     def retirar_evidencia(
@@ -637,7 +748,8 @@ class ActivitiesRecordService:
 
         if record.estado != "observado":
             raise ValueError(
-                "Solo puedes retirar evidencias de registros observados."
+                "Solo puedes retirar evidencias "
+                "de registros observados."
             )
 
         evidencia = self.repository.get_evidence_by_id(
@@ -741,6 +853,16 @@ class ActivitiesRecordService:
         if record.estado != "pendiente":
             raise ValueError(
                 "Solo se pueden revisar registros pendientes."
+            )
+
+        evidencias_activas = self.repository.get_evidences(
+            record.id
+        )
+
+        if not evidencias_activas:
+            raise ValueError(
+                "No se puede revisar el registro porque "
+                "no tiene evidencias fotográficas activas."
             )
 
         estado_anterior = record.estado
