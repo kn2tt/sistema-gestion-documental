@@ -5,21 +5,77 @@
 
 
 /* =========================================================
+   FILTROS DEL CATÁLOGO
+   Mismo estilo que Personal y Clientes.
+   ========================================================= */
+
+#panel-tipos-actividades .catalog-filters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+#panel-tipos-actividades .catalog-search {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+#panel-tipos-actividades .catalog-search > i {
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    transform: translateY(-50%);
+    color: #8a92a0;
+    font-size: 14px;
+    pointer-events: none;
+}
+
+#panel-tipos-actividades .catalog-search input {
+    width: 100%;
+    height: 40px;
+    padding: 8px 12px 8px 38px;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #172033;
+    font-size: 13px;
+    outline: none;
+}
+
+#panel-tipos-actividades .catalog-search input:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.12);
+}
+
+#panel-tipos-actividades .catalog-status-filter {
+    width: 190px;
+    min-width: 190px;
+}
+
+#panel-tipos-actividades .catalog-status-filter .form-select {
+    width: 100%;
+    height: 40px;
+    font-size: 13px;
+}
+
+
+/* =========================================================
    TARJETAS DE TIPOS DE ACTIVIDADES
-   Reutiliza el diseño de los catálogos existentes.
    ========================================================= */
 
 #panel-tipos-actividades .entity-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 15px;
-    overflow: visible;
+    overflow: visible !important;
 }
 
 #panel-tipos-actividades .entity-card {
     position: relative;
     z-index: 1;
-    overflow: visible;
+    overflow: visible !important;
 
     border: 1px solid #e7eaf0;
     border-radius: 11px;
@@ -44,6 +100,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+#panel-tipos-actividades .entity-card-icon i {
+    font-size: 17px;
 }
 
 #panel-tipos-actividades .entity-card-content {
@@ -81,18 +141,156 @@
 
 
 /* =========================================================
-   ACCIONES
+   MENÚ DE TRES PUNTOS
+   Mismo comportamiento que el catálogo de Clientes.
    ========================================================= */
 
+/* Evitar que los contenedores recorten el menú */
+
+.configuration-card {
+    overflow: visible !important;
+}
+
+#panel-tipos-actividades,
+#panel-tipos-actividades .entity-grid {
+    overflow: visible !important;
+}
+
+#panel-tipos-actividades .entity-card.menu-abierto {
+    z-index: 10000;
+}
+
 #panel-tipos-actividades .tipo-actividad-actions {
-    display: flex;
-    align-items: center;
-    gap: 5px;
+    position: relative;
+    z-index: 10001;
     flex: 0 0 auto;
 }
 
-#panel-tipos-actividades .tipo-actividad-actions .table-action {
-    flex: 0 0 30px;
+/* Botón de opciones */
+
+#panel-tipos-actividades .tipo-actividad-actions > .table-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+    padding: 0;
+
+    border: 0;
+    border-radius: 7px;
+
+    background: transparent;
+    color: #6b7280;
+
+    cursor: pointer;
+}
+
+#panel-tipos-actividades .tipo-actividad-actions > .table-action:hover {
+    background: #f5f7fa;
+    color: #2563eb;
+}
+
+#panel-tipos-actividades .tipo-actividad-actions > .table-action i {
+    font-size: 17px;
+}
+
+/* Menú flotante */
+
+#panel-tipos-actividades .tipo-actividad-actions-menu {
+    position: fixed !important;
+    z-index: 99999 !important;
+
+    display: none;
+    flex-direction: column;
+
+    width: 190px;
+    min-width: 190px;
+    max-width: calc(100vw - 20px);
+
+    padding: 6px;
+
+    background: #ffffff;
+    border: 1px solid #e7eaf0;
+    border-radius: 10px;
+
+    box-shadow: 0 8px 24px rgba(23, 32, 51, 0.15);
+
+    overflow-y: auto;
+}
+
+#panel-tipos-actividades .tipo-actividad-actions-menu.show {
+    display: flex;
+}
+
+/* Opciones del menú */
+
+#panel-tipos-actividades .tipo-actividad-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 10px;
+
+    border: 0;
+    border-radius: 7px;
+
+    background: transparent;
+    color: #374151;
+
+    font-size: 12px;
+    font-weight: 500;
+    text-align: left;
+
+    cursor: pointer;
+}
+
+#panel-tipos-actividades .tipo-actividad-menu-item i {
+    width: 17px;
+    color: #6b7280;
+    font-size: 14px;
+    text-align: center;
+}
+
+#panel-tipos-actividades .tipo-actividad-menu-item:hover {
+    background: #f5f7fa;
+    color: #172033;
+}
+
+#panel-tipos-actividades .tipo-actividad-menu-item:hover i {
+    color: #2563eb;
+}
+
+/* Opción eliminar */
+
+#panel-tipos-actividades .tipo-actividad-menu-item:last-child {
+    color: #dc2626;
+}
+
+#panel-tipos-actividades .tipo-actividad-menu-item:last-child i {
+    color: #dc2626;
+}
+
+#panel-tipos-actividades .tipo-actividad-menu-item:last-child:hover {
+    background: #fef2f2;
+}
+
+
+/* =========================================================
+   CONTADOR DE REGISTROS
+   ========================================================= */
+
+#panel-tipos-actividades .catalog-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    padding: 13px 0 0;
+
+    color: #7a8291;
+    font-size: 12px;
 }
 
 
@@ -135,7 +333,18 @@
 
 }
 
+
 @media (max-width: 700px) {
+
+    #panel-tipos-actividades .catalog-filters {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    #panel-tipos-actividades .catalog-status-filter {
+        width: 100%;
+        min-width: 0;
+    }
 
     #panel-tipos-actividades .entity-grid {
         grid-template-columns: 1fr;
@@ -143,6 +352,10 @@
 
     #panel-tipos-actividades .entity-card {
         align-items: flex-start;
+    }
+
+    #panel-tipos-actividades .catalog-footer {
+        padding-top: 12px;
     }
 
 }

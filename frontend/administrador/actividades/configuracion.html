@@ -487,13 +487,37 @@
                         </button>
                     </div>
 
+                    <div class="catalog-filters">
+                        <div class="catalog-search">
+                            <i class="bi bi-search"></i>
+                            <input type="search"
+                                id="buscarTipoActividad"
+                                placeholder="Buscar tipo de actividad..."
+                                autocomplete="off">
+                        </div>
+
+                        <div class="catalog-status-filter">
+                            <select id="filtroEstadoTipoActividad"
+                                    class="form-select">
+                                <option value="">Todos los estados</option>
+                                <option value="activo">Activos</option>
+                                <option value="inactivo">Inactivos</option>
+                            </select>
+                        </div>
+                    </div>
+
                     <div class="entity-grid" id="tiposActividadesGrid">
                         <div class="text-center py-4 text-muted">
                             Cargando tipos de actividades...
                         </div>
                     </div>
 
+                    <div class="catalog-footer">
+                        <span id="contadorTiposActividades">0 registros</span>
+                    </div>
+
                 </div>
+
 
             </div>
         </section>

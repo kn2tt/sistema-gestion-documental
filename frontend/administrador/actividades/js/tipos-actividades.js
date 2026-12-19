@@ -31,6 +31,18 @@ const tiposActividadesGrid = document.getElementById(
     "tiposActividadesGrid"
 );
 
+const buscarTipoActividad = document.getElementById(
+    "buscarTipoActividad"
+);
+
+const filtroEstadoTipoActividad = document.getElementById(
+    "filtroEstadoTipoActividad"
+);
+
+const contadorTiposActividades = document.getElementById(
+    "contadorTiposActividades"
+);
+
 const btnNuevoTipoActividad = document.getElementById(
     "btnNuevoTipoActividad"
 );
@@ -217,6 +229,8 @@ async function cargarTiposActividades() {
             </div>
         `;
 
+        contadorTiposActividades.textContent = "0 registros";
+
         mostrarNotificacion(
             error.message || "No se pudieron consultar los tipos de actividades.",
             "error"
@@ -257,19 +271,142 @@ function actualizarResumenTiposActividades() {
 
 
 /* =========================================================
-   9. MOSTRAR TIPOS DE ACTIVIDADES
+   9. FILTRAR TIPOS DE ACTIVIDADES
+   ========================================================= */
+
+function obtenerTiposActividadesFiltrados() {
+
+    const busqueda = buscarTipoActividad.value
+        .trim()
+        .toLowerCase();
+
+    const estado = filtroEstadoTipoActividad.value;
+
+    return tiposActividadesActuales.filter(tipo => {
+
+        const nombre = (tipo.nombre || "").toLowerCase();
+        const descripcion = (tipo.descripcion || "").toLowerCase();
+
+        const coincideBusqueda =
+            nombre.includes(busqueda) ||
+            descripcion.includes(busqueda);
+
+        const coincideEstado =
+            !estado || tipo.estado === estado;
+
+        return coincideBusqueda && coincideEstado;
+
+    });
+
+}
+
+
+/* =========================================================
+   10. CERRAR MENÚS
+   ========================================================= */
+
+function cerrarMenusTiposActividades() {
+
+    document.querySelectorAll(
+        "#panel-tipos-actividades .tipo-actividad-actions-menu.show"
+    ).forEach(menu => {
+
+        menu.classList.remove("show");
+
+        const tarjeta = menu.closest(".entity-card");
+
+        tarjeta?.classList.remove("menu-abierto");
+
+    });
+
+}
+
+
+/* =========================================================
+   11. POSICIONAR MENÚ
+   ========================================================= */
+
+function posicionarMenuTipoActividad(boton, menu) {
+
+    menu.classList.add("show");
+
+    const rectBoton = boton.getBoundingClientRect();
+
+    const alturaMenu = menu.offsetHeight;
+    const anchoMenu = menu.offsetWidth;
+
+    const espacioAbajo =
+        window.innerHeight - rectBoton.bottom;
+
+    const espacioArriba = rectBoton.top;
+
+    const separacion = 6;
+
+    const abrirArriba =
+        espacioAbajo < alturaMenu + separacion &&
+        espacioArriba > espacioAbajo;
+
+    let posicionTop;
+
+    if (abrirArriba) {
+
+        posicionTop =
+            rectBoton.top -
+            alturaMenu -
+            separacion;
+
+    } else {
+
+        posicionTop =
+            rectBoton.bottom +
+            separacion;
+
+    }
+
+    let posicionLeft =
+        rectBoton.right - anchoMenu;
+
+    if (posicionLeft + anchoMenu > window.innerWidth - 10) {
+        posicionLeft = window.innerWidth - anchoMenu - 10;
+    }
+
+    if (posicionLeft < 10) {
+        posicionLeft = 10;
+    }
+
+    menu.style.top = posicionTop + "px";
+    menu.style.left = posicionLeft + "px";
+
+}
+
+
+/* =========================================================
+   12. MOSTRAR TIPOS DE ACTIVIDADES
    ========================================================= */
 
 function renderizarTiposActividades() {
 
-    const registros = tiposActividadesActuales;
+    const registros = obtenerTiposActividadesFiltrados();
+
+    contadorTiposActividades.textContent =
+        `${registros.length} ${
+            registros.length === 1 ? "registro" : "registros"
+        }`;
 
     if (registros.length === 0) {
+
+        const hayFiltros =
+            buscarTipoActividad.value.trim() !== "" ||
+            filtroEstadoTipoActividad.value !== "";
 
         tiposActividadesGrid.innerHTML = `
             <div class="text-muted py-4">
                 <i class="bi bi-list-task me-2"></i>
-                Todavía no hay tipos de actividades registrados.
+                ${
+                    hayFiltros
+                        ? "No se encontraron tipos de actividades con los filtros seleccionados."
+                        : "Todavía no hay tipos de actividades registrados."
+                }
             </div>
         `;
 
@@ -314,22 +451,33 @@ function renderizarTiposActividades() {
                     <button
                         type="button"
                         class="table-action"
-                        title="Editar tipo"
-                        aria-label="Editar ${nombre}"
-                        data-accion="editar"
-                        data-id="${tipo.id}">
-                        <i class="bi bi-pencil"></i>
+                        title="Opciones"
+                        aria-label="Opciones de ${nombre}"
+                        data-menu-tipo-actividad="${tipo.id}">
+                        <i class="bi bi-three-dots"></i>
                     </button>
 
-                    <button
-                        type="button"
-                        class="table-action"
-                        title="Eliminar tipo"
-                        aria-label="Eliminar ${nombre}"
-                        data-accion="eliminar"
-                        data-id="${tipo.id}">
-                        <i class="bi bi-trash3"></i>
-                    </button>
+                    <div class="tipo-actividad-actions-menu">
+
+                        <button
+                            type="button"
+                            class="tipo-actividad-menu-item"
+                            data-accion="editar"
+                            data-id="${tipo.id}">
+                            <i class="bi bi-pencil"></i>
+                            Editar tipo
+                        </button>
+
+                        <button
+                            type="button"
+                            class="tipo-actividad-menu-item"
+                            data-accion="eliminar"
+                            data-id="${tipo.id}">
+                            <i class="bi bi-trash"></i>
+                            Eliminar tipo
+                        </button>
+
+                    </div>
 
                 </div>
 
@@ -342,7 +490,7 @@ function renderizarTiposActividades() {
 
 
 /* =========================================================
-   10. ABRIR MODAL NUEVO TIPO
+   13. ABRIR MODAL NUEVO TIPO
    ========================================================= */
 
 function abrirModalNuevoTipoActividad() {
@@ -370,7 +518,7 @@ function abrirModalNuevoTipoActividad() {
 
 
 /* =========================================================
-   11. EDITAR TIPO DE ACTIVIDAD
+   14. EDITAR TIPO DE ACTIVIDAD
    ========================================================= */
 
 function abrirModalEditarTipoActividad(id) {
@@ -424,7 +572,7 @@ function abrirModalEditarTipoActividad(id) {
 
 
 /* =========================================================
-   12. GUARDAR TIPO DE ACTIVIDAD
+   15. GUARDAR TIPO DE ACTIVIDAD
    ========================================================= */
 
 async function guardarTipoActividad(evento) {
@@ -534,7 +682,7 @@ async function guardarTipoActividad(evento) {
 
 
 /* =========================================================
-   13. PREPARAR ELIMINACIÓN
+   16. PREPARAR ELIMINACIÓN
    ========================================================= */
 
 function abrirConfirmacionEliminarTipoActividad(id) {
@@ -566,7 +714,7 @@ function abrirConfirmacionEliminarTipoActividad(id) {
 
 
 /* =========================================================
-   14. CONFIRMAR ELIMINACIÓN
+   17. CONFIRMAR ELIMINACIÓN
    ========================================================= */
 
 async function confirmarEliminarTipoActividad() {
@@ -642,28 +790,67 @@ async function confirmarEliminarTipoActividad() {
 
 
 /* =========================================================
-   15. EVENTOS DE LOS REGISTROS
+   18. EVENTOS DE LAS TARJETAS
    ========================================================= */
 
 tiposActividadesGrid.addEventListener(
     "click",
-    function (evento) {
+    function(evento) {
 
-        const boton = evento.target.closest(
-            "button[data-accion]"
+        const botonMenu = evento.target.closest(
+            "[data-menu-tipo-actividad]"
         );
 
-        if (!boton) {
+        if (botonMenu) {
+
+            const acciones = botonMenu.closest(
+                ".tipo-actividad-actions"
+            );
+
+            const menu = acciones.querySelector(
+                ".tipo-actividad-actions-menu"
+            );
+
+            const tarjeta = botonMenu.closest(".entity-card");
+
+            const estabaAbierto = menu.classList.contains("show");
+
+            cerrarMenusTiposActividades();
+
+            if (!estabaAbierto) {
+
+                tarjeta.classList.add("menu-abierto");
+
+                posicionarMenuTipoActividad(
+                    botonMenu,
+                    menu
+                );
+
+            }
+
+            evento.stopPropagation();
+            return;
+
+        }
+
+        const opcion = evento.target.closest(
+            ".tipo-actividad-menu-item"
+        );
+
+        if (!opcion) {
             return;
         }
 
-        const id = Number(boton.dataset.id);
+        const id = Number(opcion.dataset.id);
+        const accion = opcion.dataset.accion;
 
-        if (boton.dataset.accion === "editar") {
+        cerrarMenusTiposActividades();
+
+        if (accion === "editar") {
             abrirModalEditarTipoActividad(id);
         }
 
-        if (boton.dataset.accion === "eliminar") {
+        if (accion === "eliminar") {
             abrirConfirmacionEliminarTipoActividad(id);
         }
 
@@ -672,7 +859,38 @@ tiposActividadesGrid.addEventListener(
 
 
 /* =========================================================
-   16. EVENTOS GENERALES
+   19. CERRAR MENÚS AL HACER CLIC FUERA
+   ========================================================= */
+
+document.addEventListener("click", function(evento) {
+
+    if (!evento.target.closest(".tipo-actividad-actions")) {
+        cerrarMenusTiposActividades();
+    }
+
+});
+
+
+/* Cerrar menús al desplazar la página */
+
+window.addEventListener("scroll", () => {
+
+    cerrarMenusTiposActividades();
+
+}, true);
+
+
+/* Cerrar menús al cambiar el tamaño de la ventana */
+
+window.addEventListener("resize", () => {
+
+    cerrarMenusTiposActividades();
+
+});
+
+
+/* =========================================================
+   20. EVENTOS GENERALES
    ========================================================= */
 
 btnNuevoTipoActividad.addEventListener(
@@ -690,13 +908,23 @@ btnConfirmarEliminarTipoActividad.addEventListener(
     confirmarEliminarTipoActividad
 );
 
+buscarTipoActividad.addEventListener(
+    "input",
+    renderizarTiposActividades
+);
+
+filtroEstadoTipoActividad.addEventListener(
+    "change",
+    renderizarTiposActividades
+);
+
 
 /* =========================================================
-   17. LIMPIAR MODALES
+   21. LIMPIAR ESTADOS DE LOS MODALES
    ========================================================= */
 
 document.getElementById("tipoActividadModal")
-    .addEventListener("hidden.bs.modal", function () {
+    .addEventListener("hidden.bs.modal", function() {
 
         tipoActividadForm.reset();
 
@@ -710,7 +938,7 @@ document.getElementById("tipoActividadModal")
 
 
 document.getElementById("eliminarTipoActividadModal")
-    .addEventListener("hidden.bs.modal", function () {
+    .addEventListener("hidden.bs.modal", function() {
 
         tipoActividadEliminandoId = null;
 
@@ -718,7 +946,7 @@ document.getElementById("eliminarTipoActividadModal")
 
 
 /* =========================================================
-   18. INICIALIZACIÓN
+   22. INICIALIZACIÓN
    ========================================================= */
 
 cargarTiposActividades();
