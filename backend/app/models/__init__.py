@@ -35,3 +35,4 @@ from app.models.activities import ActivitiesClient
 from app.models.activities import ActivitiesProject
 from app.models.activities import ActivitiesSite
 from app.models.activities import ActivitiesType
+from app.models.activities import ActivitiesEquipment

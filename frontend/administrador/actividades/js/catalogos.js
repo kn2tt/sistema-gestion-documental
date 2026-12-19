@@ -14,7 +14,8 @@ document.addEventListener("DOMContentLoaded", function () {
         clientes: document.getElementById("resumenClientes"),
         proyectos: document.getElementById("resumenProyectos"),
         sites: document.getElementById("resumenSites"),
-        "tipos-actividades": document.getElementById("resumenTiposActividades")
+        "tipos-actividades": document.getElementById("resumenTiposActividades"),
+        equipos: document.getElementById("resumenEquipos")
     };
 
     tabs.forEach(function (tab) {
