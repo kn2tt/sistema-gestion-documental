@@ -25,7 +25,7 @@ let proyectosActuales = [];
 let clientesProyectos = [];
 
 let proyectoEditandoId = null;
-let proyectoPendienteCambioEstado = null;
+let proyectoPendienteEliminacionId = null;
 
 
 /* =========================================================
@@ -48,19 +48,18 @@ const btnGuardarProyecto = document.getElementById(
     "btnGuardarProyecto"
 );
 
-const btnConfirmarCambioEstadoProyecto = document.getElementById(
-    "btnConfirmarCambioEstadoProyecto"
-);
-
 const proyectoModal = bootstrap.Modal.getOrCreateInstance(
     document.getElementById("proyectoModal")
 );
 
-const cambiarEstadoProyectoModal =
-    bootstrap.Modal.getOrCreateInstance(
-        document.getElementById("cambiarEstadoProyectoModal")
-    );
+const btnConfirmarEliminarProyecto = document.getElementById(
+    "btnConfirmarEliminarProyecto"
+);
 
+const eliminarProyectoModal =
+    bootstrap.Modal.getOrCreateInstance(
+        document.getElementById("eliminarProyectoModal")
+    );
 
 /* =========================================================
    4. PETICIONES AL BACKEND
@@ -569,36 +568,29 @@ function renderizarProyectos() {
                 botonEditar.innerHTML =
                     '<i class="bi bi-pencil"></i>';
 
-                /* BOTÓN CAMBIAR ESTADO */
+                /* BOTÓN ELIMINAR */
 
-                const botonEstado =
-                    document.createElement("button");
+                const botonEliminar = document.createElement("button");
 
-                botonEstado.type = "button";
-                botonEstado.className = "table-action";
+                botonEliminar.type = "button";
+                botonEliminar.className = "table-action";
+                botonEliminar.title = "Eliminar proyecto";
 
-                const activar = proyecto.estado !== "activo";
-
-                botonEstado.title = activar
-                    ? "Activar proyecto"
-                    : "Desactivar proyecto";
-
-                botonEstado.setAttribute(
+                botonEliminar.setAttribute(
                     "aria-label",
-                    botonEstado.title
+                    "Eliminar proyecto"
                 );
 
-                botonEstado.dataset.accion = "estado";
-                botonEstado.dataset.id = proyecto.id;
+                botonEliminar.dataset.accion = "eliminar";
+                botonEliminar.dataset.id = proyecto.id;
 
-                botonEstado.innerHTML = activar
-                    ? '<i class="bi bi-toggle-off"></i>'
-                    : '<i class="bi bi-toggle-on"></i>';
+                botonEliminar.innerHTML =
+                    '<i class="bi bi-trash3"></i>';
 
                 accionesProyecto.append(
                     estadoProyecto,
                     botonEditar,
-                    botonEstado
+                    botonEliminar
                 );
 
 
@@ -633,6 +625,10 @@ function abrirModalNuevoProyecto(clienteId = null) {
     proyectoEditandoId = null;
 
     proyectoForm.reset();
+
+    document.getElementById(
+        "contenedorEstadoProyecto"
+    ).style.display = "none";
 
     const selector = document.getElementById(
         "clienteProyecto"
@@ -734,6 +730,14 @@ function abrirModalEditarProyecto(id) {
     document.getElementById("fechaFinProyecto").value =
         proyecto.fecha_fin || "";
 
+    document.getElementById(
+        "contenedorEstadoProyecto"
+    ).style.display = "";
+
+    document.getElementById(
+        "estadoProyecto"
+    ).value = proyecto.estado || "activo";
+
     btnGuardarProyecto.innerHTML = `
         <i class="bi bi-check-lg"></i>
         Guardar cambios
@@ -818,7 +822,11 @@ async function guardarProyecto(evento) {
         fecha_fin: fechaFin || null
     };
 
-    if (!editando) {
+    if (editando) {
+        datos.estado = document.getElementById(
+            "estadoProyecto"
+        ).value;
+    } else {
         datos.estado = "activo";
     }
 
@@ -902,13 +910,13 @@ async function guardarProyecto(evento) {
 
 
 /* =========================================================
-   13. PREPARAR CAMBIO DE ESTADO
+   13. PREPARAR ELIMINACIÓN DE PROYECTO
    ========================================================= */
 
-function abrirConfirmacionCambioEstadoProyecto(id) {
+function abrirConfirmacionEliminarProyecto(id) {
 
     const proyecto = proyectosActuales.find(
-        item => item.id === id
+        item => Number(item.id) === Number(id)
     );
 
     if (!proyecto) {
@@ -921,51 +929,30 @@ function abrirConfirmacionCambioEstadoProyecto(id) {
         return;
     }
 
-    proyectoPendienteCambioEstado = proyecto;
-
-    const activar = proyecto.estado !== "activo";
+    proyectoPendienteEliminacionId = proyecto.id;
 
     document.getElementById(
-        "cambiarEstadoProyectoModalLabel"
-    ).textContent = activar
-        ? "Activar proyecto"
-        : "Desactivar proyecto";
+        "eliminarProyectoNombre"
+    ).textContent =
+        `¿Deseas eliminar el proyecto "${proyecto.nombre}"?`;
 
     document.getElementById(
-        "cambiarEstadoProyectoNombre"
-    ).textContent = activar
-        ? `¿Deseas activar el proyecto ${proyecto.nombre}?`
-        : `¿Deseas desactivar el proyecto ${proyecto.nombre}?`;
+        "eliminarProyectoMensaje"
+    ).textContent =
+        "Esta acción eliminará el proyecto del catálogo y no se puede deshacer.";
 
-    document.getElementById(
-        "cambiarEstadoProyectoMensaje"
-    ).textContent = activar
-        ? "El proyecto volverá a estar disponible para utilizarse en el Registro de Actividades."
-        : "El proyecto dejará de estar disponible para nuevos registros. Sus datos se conservarán.";
-
-    document.getElementById(
-        "cambiarEstadoProyectoIcono"
-    ).className = activar
-        ? "bi bi-check-circle"
-        : "bi bi-exclamation-triangle";
-
-    btnConfirmarCambioEstadoProyecto.innerHTML = `
-        <i class="bi bi-check-lg"></i>
-        ${activar ? "Confirmar activación" : "Confirmar desactivación"}
-    `;
-
-    cambiarEstadoProyectoModal.show();
+    eliminarProyectoModal.show();
 
 }
 
 
 /* =========================================================
-   14. CONFIRMAR CAMBIO DE ESTADO
+   14. CONFIRMAR ELIMINACIÓN DE PROYECTO
    ========================================================= */
 
-async function confirmarCambioEstadoProyecto() {
+async function confirmarEliminarProyecto() {
 
-    if (!proyectoPendienteCambioEstado) {
+    if (proyectoPendienteEliminacionId === null) {
 
         mostrarNotificacion(
             "No se pudo identificar el proyecto seleccionado.",
@@ -975,32 +962,17 @@ async function confirmarCambioEstadoProyecto() {
         return;
     }
 
-    const proyecto = proyectoPendienteCambioEstado;
-
-    const nuevoEstado =
-        proyecto.estado !== "activo"
-            ? "activo"
-            : "inactivo";
-
-
     const estadoBoton = iniciarCargaBotonProyecto(
-        btnConfirmarCambioEstadoProyecto,
-        "Actualizando..."
+        btnConfirmarEliminarProyecto,
+        "Eliminando..."
     );
-
 
     try {
 
         const respuesta = await proyectosApiFetch(
-            `${PROYECTOS_ENDPOINT}${proyecto.id}`,
+            `${PROYECTOS_ENDPOINT}${proyectoPendienteEliminacionId}`,
             {
-                method: "PUT",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    estado: nuevoEstado
-                })
+                method: "DELETE"
             }
         );
 
@@ -1009,21 +981,18 @@ async function confirmarCambioEstadoProyecto() {
             throw new Error(
                 await obtenerErrorProyecto(
                     respuesta,
-                    "No se pudo actualizar el estado del proyecto."
+                    "No se pudo eliminar el proyecto."
                 )
             );
 
         }
 
-        cambiarEstadoProyectoModal.hide();
+        eliminarProyectoModal.hide();
 
-        proyectoPendienteCambioEstado = null;
-
+        proyectoPendienteEliminacionId = null;
 
         mostrarNotificacion(
-            nuevoEstado === "activo"
-                ? "El proyecto fue activado correctamente."
-                : "El proyecto fue desactivado correctamente.",
+            "El proyecto se eliminó correctamente.",
             "success"
         );
 
@@ -1032,19 +1001,19 @@ async function confirmarCambioEstadoProyecto() {
     } catch (error) {
 
         console.error(
-            "Error al cambiar el estado del proyecto:",
+            "Error al eliminar proyecto:",
             error
         );
 
         mostrarNotificacion(
-            error.message || "No se pudo actualizar el estado del proyecto.",
+            error.message || "No se pudo eliminar el proyecto.",
             "error"
         );
 
     } finally {
 
         finalizarCargaBotonProyecto(
-            btnConfirmarCambioEstadoProyecto,
+            btnConfirmarEliminarProyecto,
             estadoBoton
         );
 
@@ -1167,8 +1136,8 @@ proyectosPorCliente.addEventListener(
             abrirModalEditarProyecto(id);
         }
 
-        if (botonAccion.dataset.accion === "estado") {
-            abrirConfirmacionCambioEstadoProyecto(id);
+        if (botonAccion.dataset.accion === "eliminar") {
+            abrirConfirmacionEliminarProyecto(id);
         }
 
     }
@@ -1189,9 +1158,9 @@ proyectoForm.addEventListener(
     guardarProyecto
 );
 
-btnConfirmarCambioEstadoProyecto.addEventListener(
+btnConfirmarEliminarProyecto.addEventListener(
     "click",
-    confirmarCambioEstadoProyecto
+    confirmarEliminarProyecto
 );
 
 
@@ -1208,12 +1177,16 @@ document.getElementById("proyectoModal")
             "clienteProyecto"
         ).disabled = false;
 
+        document.getElementById(
+            "contenedorEstadoProyecto"
+        ).style.display = "none";
+
     });
 
-document.getElementById("cambiarEstadoProyectoModal")
+document.getElementById("eliminarProyectoModal")
     .addEventListener("hidden.bs.modal", function () {
 
-        proyectoPendienteCambioEstado = null;
+        proyectoPendienteEliminacionId = null;
 
     });
 

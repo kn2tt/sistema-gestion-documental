@@ -516,14 +516,14 @@
 </div>
 
 
+
 <!-- =====================================================
-     MODAL NUEVO / EDITAR PERSONAL
+     MODAL NUEVO PERSONAL
      ===================================================== -->
 <div
     class="modal fade"
     id="personalModal"
     tabindex="-1"
-    aria-labelledby="personalModalLabel"
     aria-hidden="true"
 >
     <div class="modal-dialog modal-dialog-centered">
@@ -533,9 +533,7 @@
 
                 <div class="modal-header">
                     <div>
-                        <h5 class="modal-title" id="personalModalLabel">
-                            Nuevo personal
-                        </h5>
+                        <h5 class="modal-title">Nuevo personal</h5>
                         <p>Completa los datos del trabajador.</p>
                     </div>
 
@@ -561,6 +559,7 @@
                             maxlength="120"
                             placeholder="Ingresa los nombres"
                             autocomplete="given-name"
+                            required
                         >
                     </div>
 
@@ -576,6 +575,7 @@
                             maxlength="120"
                             placeholder="Ingresa los apellidos"
                             autocomplete="family-name"
+                            required
                         >
                     </div>
 
@@ -624,30 +624,22 @@
 
 
 <!-- =====================================================
-     MODAL CONFIRMAR CAMBIO DE ESTADO PERSONAL
+     MODAL EDITAR PERSONAL
      ===================================================== -->
 <div
     class="modal fade"
-    id="cambiarEstadoPersonalModal"
+    id="editarPersonalModal"
     tabindex="-1"
-    aria-labelledby="cambiarEstadoPersonalModalLabel"
     aria-hidden="true"
 >
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
 
             <div class="modal-header">
-                <div>
-                    <h5
-                        class="modal-title"
-                        id="cambiarEstadoPersonalModalLabel"
-                    >
-                        Cambiar estado del personal
-                    </h5>
 
-                    <p>
-                        Confirma el cambio de estado del registro seleccionado.
-                    </p>
+                <div>
+                    <h5 class="modal-title">Editar personal</h5>
+                    <p>Actualiza los datos del trabajador seleccionado.</p>
                 </div>
 
                 <button
@@ -656,28 +648,70 @@
                     data-bs-dismiss="modal"
                     aria-label="Cerrar"
                 ></button>
+
             </div>
 
             <div class="modal-body">
 
-                <div class="delete-confirmation">
+                <div class="row g-3">
 
-                    <div class="delete-confirmation-icon">
-                        <i
-                            class="bi bi-exclamation-triangle"
-                            id="cambiarEstadoPersonalIcono"
-                            aria-hidden="true"
-                        ></i>
+                    <div class="col-12">
+                        <label for="editarNombres" class="form-label">
+                            Nombres
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="editarNombres"
+                            maxlength="120"
+                            placeholder="Nombres"
+                            required
+                        >
                     </div>
 
-                    <div>
-                        <strong id="cambiarEstadoPersonalNombre">
-                            ¿Cambiar estado del personal?
-                        </strong>
+                    <div class="col-12">
+                        <label for="editarApellidos" class="form-label">
+                            Apellidos
+                        </label>
 
-                        <p id="cambiarEstadoPersonalMensaje">
-                            Verifica el registro antes de continuar.
-                        </p>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="editarApellidos"
+                            maxlength="120"
+                            placeholder="Apellidos"
+                            required
+                        >
+                    </div>
+
+                    <div class="col-12">
+                        <label for="editarDocumentoIdentidad" class="form-label">
+                            Documento de identidad
+                        </label>
+
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="editarDocumentoIdentidad"
+                            maxlength="20"
+                            placeholder="Documento de identidad"
+                        >
+                    </div>
+
+                    <div class="col-12">
+                        <label for="editarPersonalEstado" class="form-label">
+                            Estado
+                        </label>
+
+                        <select
+                            class="form-select"
+                            id="editarPersonalEstado"
+                            required
+                        >
+                            <option value="true">Activo</option>
+                            <option value="false">Inactivo</option>
+                        </select>
                     </div>
 
                 </div>
@@ -697,10 +731,91 @@
                 <button
                     type="button"
                     class="btn btn-primary"
-                    id="btnConfirmarCambioEstado"
+                    id="btnActualizarPersonal"
                 >
                     <i class="bi bi-check-lg"></i>
-                    Confirmar
+                    Guardar cambios
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- =====================================================
+     MODAL CONFIRMAR ELIMINACIÓN DE PERSONAL
+     ===================================================== -->
+<div
+    class="modal fade"
+    id="eliminarPersonalModal"
+    tabindex="-1"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <div>
+                    <h5 class="modal-title">Eliminar personal</h5>
+                    <p>Confirma la eliminación del registro seleccionado.</p>
+                </div>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Cerrar"
+                ></button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div class="delete-confirmation">
+
+                    <div class="delete-confirmation-icon">
+                        <i
+                            class="bi bi-exclamation-triangle"
+                            aria-hidden="true"
+                        ></i>
+                    </div>
+
+                    <div>
+                        <strong id="eliminarPersonalNombre">
+                            ¿Eliminar personal?
+                        </strong>
+
+                        <p>
+                            Esta acción eliminará el registro del catálogo
+                            de personal. Verifica que sea el trabajador
+                            correcto antes de continuar.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="btn btn-light"
+                    data-bs-dismiss="modal"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    type="button"
+                    class="btn btn-danger"
+                    id="btnConfirmarEliminarPersonal"
+                >
+                    <i class="bi bi-trash"></i>
+                    Eliminar personal
                 </button>
 
             </div>
@@ -904,8 +1019,7 @@
     aria-labelledby="proyectoModalLabel"
     aria-hidden="true"
 >
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-        <div class="modal-content">
+        <div class="modal-dialog modal-dialog-centered">        <div class="modal-content">
 
             <form id="proyectoForm" novalidate>
 
@@ -969,9 +1083,10 @@
                         ></textarea>
                     </div>
 
-                    <div class="row">
+                    <div class="row g-3 mb-3">
 
-                        <div class="col-md-6 mb-3">
+                        <div class="col-md-6">
+
                             <label for="fechaInicioProyecto" class="form-label">
                                 Fecha de inicio
                             </label>
@@ -981,11 +1096,13 @@
                                 class="form-control"
                                 id="fechaInicioProyecto"
                             >
+
                         </div>
 
-                        <div class="col-md-6 mb-3">
+                        <div class="col-md-6">
+
                             <label for="fechaFinProyecto" class="form-label">
-                                Fecha de finalización
+                                Fecha de fin
                             </label>
 
                             <input
@@ -993,8 +1110,20 @@
                                 class="form-control"
                                 id="fechaFinProyecto"
                             >
+
                         </div>
 
+                    </div>
+
+                    <div class="mb-3" id="contenedorEstadoProyecto" style="display: none;">
+                        <label for="estadoProyecto" class="form-label">
+                            Estado
+                        </label>
+
+                        <select id="estadoProyecto" class="form-select">
+                            <option value="activo">Activo</option>
+                            <option value="inactivo">Inactivo</option>
+                        </select>
                     </div>
 
                 </div>
@@ -1026,30 +1155,28 @@
     </div>
 </div>
 
+
 <!-- =====================================================
-     MODAL CONFIRMAR CAMBIO DE ESTADO PROYECTO
+     MODAL CONFIRMAR ELIMINACIÓN DE PROYECTO
      ===================================================== -->
 <div
     class="modal fade"
-    id="cambiarEstadoProyectoModal"
+    id="eliminarProyectoModal"
     tabindex="-1"
-    aria-labelledby="cambiarEstadoProyectoModalLabel"
+    aria-labelledby="eliminarProyectoModalLabel"
     aria-hidden="true"
 >
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
 
             <div class="modal-header">
-                <div>
-                    <h5
-                        class="modal-title"
-                        id="cambiarEstadoProyectoModalLabel"
-                    >
-                        Cambiar estado del proyecto
-                    </h5>
 
-                    <p>Confirma el cambio de estado del registro seleccionado.</p>
-                </div>
+                <h5
+                    class="modal-title"
+                    id="eliminarProyectoModalLabel"
+                >
+                    Eliminar proyecto
+                </h5>
 
                 <button
                     type="button"
@@ -1057,28 +1184,35 @@
                     data-bs-dismiss="modal"
                     aria-label="Cerrar"
                 ></button>
+
             </div>
 
             <div class="modal-body">
 
-                <div class="delete-confirmation">
+                <div class="text-center">
 
-                    <div class="delete-confirmation-icon">
+                    <div class="mb-3">
                         <i
-                            class="bi bi-exclamation-triangle"
-                            id="cambiarEstadoProyectoIcono"
+                            class="bi bi-trash3"
+                            style="font-size: 32px; color: #dc2626;"
                         ></i>
                     </div>
 
-                    <div>
-                        <strong id="cambiarEstadoProyectoNombre">
-                            ¿Cambiar estado del proyecto?
-                        </strong>
+                    <p
+                        class="mb-2"
+                        id="eliminarProyectoNombre"
+                        style="font-size: 14px; font-weight: 600;"
+                    >
+                        ¿Deseas eliminar este proyecto?
+                    </p>
 
-                        <p id="cambiarEstadoProyectoMensaje">
-                            Verifica el registro antes de continuar.
-                        </p>
-                    </div>
+                    <p
+                        id="eliminarProyectoMensaje"
+                        class="text-muted mb-0"
+                        style="font-size: 13px;"
+                    >
+                        Esta acción eliminará el registro del proyecto.
+                    </p>
 
                 </div>
 
@@ -1096,11 +1230,11 @@
 
                 <button
                     type="button"
-                    class="btn btn-primary"
-                    id="btnConfirmarCambioEstadoProyecto"
+                    class="btn btn-danger"
+                    id="btnConfirmarEliminarProyecto"
                 >
-                    <i class="bi bi-check-lg"></i>
-                    Confirmar
+                    <i class="bi bi-trash3"></i>
+                    Eliminar proyecto
                 </button>
 
             </div>
@@ -1108,6 +1242,7 @@
         </div>
     </div>
 </div>
+
 
 <!-- SCRIPTS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

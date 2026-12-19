@@ -18,7 +18,7 @@ const PERSONAL_ENDPOINT = `${API_URL}/actividades/personal/`;
 
 let personalActual = [];
 let personalEditandoId = null;
-let personalPendienteCambioEstado = null;
+let personalPendienteEliminacionId = null;
 
 
 /* =========================================================
@@ -47,18 +47,25 @@ const btnGuardarPersonal = document.getElementById(
     "btnGuardarPersonal"
 );
 
-const btnConfirmarCambioEstado = document.getElementById(
-    "btnConfirmarCambioEstado"
+const btnActualizarPersonal = document.getElementById(
+    "btnActualizarPersonal"
+);
+
+const btnConfirmarEliminarPersonal = document.getElementById(
+    "btnConfirmarEliminarPersonal"
 );
 
 const personalModal = bootstrap.Modal.getOrCreateInstance(
     document.getElementById("personalModal")
 );
 
-const cambiarEstadoPersonalModal =
-    bootstrap.Modal.getOrCreateInstance(
-        document.getElementById("cambiarEstadoPersonalModal")
-    );
+const editarPersonalModal = bootstrap.Modal.getOrCreateInstance(
+    document.getElementById("editarPersonalModal")
+);
+
+const eliminarPersonalModal = bootstrap.Modal.getOrCreateInstance(
+    document.getElementById("eliminarPersonalModal")
+);
 
 
 /* =========================================================
@@ -382,14 +389,6 @@ function renderizarPersonal() {
                 </span>
             `;
 
-        const accionEstado = persona.activo
-            ? "Desactivar"
-            : "Activar";
-
-        const iconoEstado = persona.activo
-            ? "bi-toggle-on"
-            : "bi-toggle-off";
-
         return `
             <tr>
 
@@ -438,12 +437,12 @@ function renderizarPersonal() {
                         <button
                             type="button"
                             class="table-action"
-                            title="${accionEstado}"
-                            aria-label="${accionEstado}"
-                            data-accion="estado"
+                            title="Eliminar personal"
+                            aria-label="Eliminar personal"
+                            data-accion="eliminar"
                             data-id="${persona.id}"
                         >
-                            <i class="bi ${iconoEstado}"></i>
+                            <i class="bi bi-trash"></i>
                         </button>
 
                     </div>
@@ -457,6 +456,7 @@ function renderizarPersonal() {
 }
 
 
+
 /* =========================================================
    11. NUEVO PERSONAL
    ========================================================= */
@@ -466,10 +466,6 @@ function abrirModalNuevoPersonal() {
     personalEditandoId = null;
 
     personalForm.reset();
-
-    document.getElementById(
-        "personalModalLabel"
-    ).textContent = "Nuevo personal";
 
     btnGuardarPersonal.innerHTML = `
         <i class="bi bi-check-lg"></i>
@@ -503,31 +499,25 @@ function abrirModalEditarPersonal(id) {
 
     personalEditandoId = persona.id;
 
-    document.getElementById(
-        "personalModalLabel"
-    ).textContent = "Editar personal";
-
-    document.getElementById("nombres").value =
+    document.getElementById("editarNombres").value =
         persona.nombres;
 
-    document.getElementById("apellidos").value =
+    document.getElementById("editarApellidos").value =
         persona.apellidos;
 
-    document.getElementById("documentoIdentidad").value =
+    document.getElementById("editarDocumentoIdentidad").value =
         persona.documento_identidad || "";
 
-    btnGuardarPersonal.innerHTML = `
-        <i class="bi bi-check-lg"></i>
-        Guardar cambios
-    `;
+    document.getElementById("editarPersonalEstado").value =
+        String(persona.activo);
 
-    personalModal.show();
+    editarPersonalModal.show();
 
 }
 
 
 /* =========================================================
-   13. GUARDAR PERSONAL
+   13. GUARDAR NUEVO PERSONAL
    ========================================================= */
 
 async function guardarPersonal(evento) {
@@ -544,8 +534,6 @@ async function guardarPersonal(evento) {
         "documentoIdentidad"
     ).value.trim();
 
-
-    /* VALIDACIÓN */
     if (!nombres || !apellidos) {
 
         mostrarNotificacion(
@@ -556,40 +544,24 @@ async function guardarPersonal(evento) {
         return;
     }
 
-
-    const editando = personalEditandoId !== null;
-
     const datos = {
         nombres,
         apellidos,
-        documento_identidad: documento || null
+        documento_identidad: documento || null,
+        activo: true
     };
-
-
-    /* LOS NUEVOS REGISTROS COMIENZAN ACTIVOS */
-    if (!editando) {
-        datos.activo = true;
-    }
-
-
-    const url = editando
-        ? `${PERSONAL_ENDPOINT}${personalEditandoId}`
-        : PERSONAL_ENDPOINT;
-
-    const metodo = editando ? "PUT" : "POST";
 
     const estadoBoton = iniciarCargaBoton(
         btnGuardarPersonal,
-        editando ? "Actualizando..." : "Guardando..."
+        "Guardando..."
     );
-
 
     try {
 
         const respuesta = await apiFetch(
-            url,
+            PERSONAL_ENDPOINT,
             {
-                method: metodo,
+                method: "POST",
                 headers: {
                     "Content-Type": "application/json"
                 },
@@ -602,39 +574,31 @@ async function guardarPersonal(evento) {
             throw new Error(
                 await obtenerMensajeError(
                     respuesta,
-                    "No se pudo guardar el registro."
+                    "No se pudo registrar el personal."
                 )
             );
 
         }
 
-
         personalModal.hide();
-
         personalForm.reset();
 
-        personalEditandoId = null;
-
-
         mostrarNotificacion(
-            editando
-                ? "Los datos del personal se actualizaron correctamente."
-                : "El personal se registró correctamente.",
+            "El personal se registró correctamente.",
             "success"
         );
-
 
         await cargarPersonal();
 
     } catch (error) {
 
         console.error(
-            "Error al guardar personal:",
+            "Error al registrar personal:",
             error
         );
 
         mostrarNotificacion(
-            error.message || "No se pudo guardar el registro.",
+            error.message || "No se pudo registrar el personal.",
             "error"
         );
 
@@ -651,10 +615,113 @@ async function guardarPersonal(evento) {
 
 
 /* =========================================================
-   14. PREPARAR CAMBIO DE ESTADO
+   14. ACTUALIZAR PERSONAL
    ========================================================= */
 
-function abrirConfirmacionCambioEstado(id) {
+async function actualizarPersonal() {
+
+    if (personalEditandoId === null) {
+        return;
+    }
+
+    const nombres = document.getElementById("editarNombres")
+        .value.trim();
+
+    const apellidos = document.getElementById("editarApellidos")
+        .value.trim();
+
+    const documento = document.getElementById(
+        "editarDocumentoIdentidad"
+    ).value.trim();
+
+    const activo = document.getElementById(
+        "editarPersonalEstado"
+    ).value === "true";
+
+    if (!nombres || !apellidos) {
+
+        mostrarNotificacion(
+            "Completa los nombres y apellidos.",
+            "warning"
+        );
+
+        return;
+    }
+
+    const datos = {
+        nombres,
+        apellidos,
+        documento_identidad: documento || null,
+        activo
+    };
+
+    const estadoBoton = iniciarCargaBoton(
+        btnActualizarPersonal,
+        "Actualizando..."
+    );
+
+    try {
+
+        const respuesta = await apiFetch(
+            `${PERSONAL_ENDPOINT}${personalEditandoId}`,
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(datos)
+            }
+        );
+
+        if (!respuesta.ok) {
+
+            throw new Error(
+                await obtenerMensajeError(
+                    respuesta,
+                    "No se pudo actualizar el personal."
+                )
+            );
+
+        }
+
+        editarPersonalModal.hide();
+
+        mostrarNotificacion(
+            "Los datos del personal se actualizaron correctamente.",
+            "success"
+        );
+
+        await cargarPersonal();
+
+    } catch (error) {
+
+        console.error(
+            "Error al actualizar personal:",
+            error
+        );
+
+        mostrarNotificacion(
+            error.message || "No se pudo actualizar el personal.",
+            "error"
+        );
+
+    } finally {
+
+        finalizarCargaBoton(
+            btnActualizarPersonal,
+            estadoBoton
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   15. ELIMINAR PERSONAL
+   ========================================================= */
+
+function abrirConfirmacionEliminarPersonal(id) {
 
     const persona = personalActual.find(
         item => item.id === id
@@ -670,96 +737,36 @@ function abrirConfirmacionCambioEstado(id) {
         return;
     }
 
-    personalPendienteCambioEstado = persona;
+    personalPendienteEliminacionId = persona.id;
 
-    const activar = !persona.activo;
-    const nombre = obtenerNombreCompleto(persona);
+    document.getElementById(
+        "eliminarPersonalNombre"
+    ).textContent = `¿Eliminar a ${obtenerNombreCompleto(persona)}?`;
 
-    const titulo = document.getElementById(
-        "cambiarEstadoPersonalModalLabel"
-    );
-
-    const nombreElemento = document.getElementById(
-        "cambiarEstadoPersonalNombre"
-    );
-
-    const mensaje = document.getElementById(
-        "cambiarEstadoPersonalMensaje"
-    );
-
-    const icono = document.getElementById(
-        "cambiarEstadoPersonalIcono"
-    );
-
-
-    titulo.textContent = activar
-        ? "Activar personal"
-        : "Desactivar personal";
-
-
-    nombreElemento.textContent = activar
-        ? `¿Deseas activar a ${nombre}?`
-        : `¿Deseas desactivar a ${nombre}?`;
-
-
-    mensaje.textContent = activar
-        ? "El registro volverá a estar disponible para utilizarse en el Registro de Actividades."
-        : "El registro dejará de estar disponible para utilizarse en el Registro de Actividades. Sus datos se conservarán.";
-
-
-    icono.className = activar
-        ? "bi bi-person-check"
-        : "bi bi-exclamation-triangle";
-
-
-    btnConfirmarCambioEstado.innerHTML = `
-        <i class="bi bi-check-lg"></i>
-        ${activar ? "Confirmar activación" : "Confirmar desactivación"}
-    `;
-
-
-    cambiarEstadoPersonalModal.show();
+    eliminarPersonalModal.show();
 
 }
 
 
-/* =========================================================
-   15. CONFIRMAR CAMBIO DE ESTADO
-   ========================================================= */
+async function confirmarEliminarPersonal() {
 
-async function confirmarCambioEstadoPersonal() {
-
-    if (!personalPendienteCambioEstado) {
-
-        mostrarNotificacion(
-            "No se pudo identificar el registro seleccionado.",
-            "error"
-        );
-
+    if (personalPendienteEliminacionId === null) {
         return;
     }
 
-    const persona = personalPendienteCambioEstado;
-    const nuevoEstado = !persona.activo;
+    const id = personalPendienteEliminacionId;
 
     const estadoBoton = iniciarCargaBoton(
-        btnConfirmarCambioEstado,
-        "Actualizando..."
+        btnConfirmarEliminarPersonal,
+        "Eliminando..."
     );
-
 
     try {
 
         const respuesta = await apiFetch(
-            `${PERSONAL_ENDPOINT}${persona.id}`,
+            `${PERSONAL_ENDPOINT}${id}`,
             {
-                method: "PUT",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    activo: nuevoEstado
-                })
+                method: "DELETE"
             }
         );
 
@@ -768,44 +775,39 @@ async function confirmarCambioEstadoPersonal() {
             throw new Error(
                 await obtenerMensajeError(
                     respuesta,
-                    "No se pudo actualizar el estado del personal."
+                    "No se pudo eliminar el registro de personal."
                 )
             );
 
         }
 
+        eliminarPersonalModal.hide();
 
-        cambiarEstadoPersonalModal.hide();
-
-        personalPendienteCambioEstado = null;
-
+        personalPendienteEliminacionId = null;
 
         mostrarNotificacion(
-            nuevoEstado
-                ? "El personal fue activado correctamente."
-                : "El personal fue desactivado correctamente.",
+            "El registro de personal se eliminó correctamente.",
             "success"
         );
-
 
         await cargarPersonal();
 
     } catch (error) {
 
         console.error(
-            "Error al cambiar el estado del personal:",
+            "Error al eliminar personal:",
             error
         );
 
         mostrarNotificacion(
-            error.message || "No se pudo actualizar el estado.",
+            error.message || "No se pudo eliminar el personal.",
             "error"
         );
 
     } finally {
 
         finalizarCargaBoton(
-            btnConfirmarCambioEstado,
+            btnConfirmarEliminarPersonal,
             estadoBoton
         );
 
@@ -837,8 +839,8 @@ personalTablaBody.addEventListener(
             abrirModalEditarPersonal(id);
         }
 
-        if (accion === "estado") {
-            abrirConfirmacionCambioEstado(id);
+        if (accion === "eliminar") {
+            abrirConfirmacionEliminarPersonal(id);
         }
 
     }
@@ -854,24 +856,25 @@ btnNuevoPersonal.addEventListener(
     abrirModalNuevoPersonal
 );
 
-
 personalForm.addEventListener(
     "submit",
     guardarPersonal
 );
 
-
-btnConfirmarCambioEstado.addEventListener(
+btnActualizarPersonal.addEventListener(
     "click",
-    confirmarCambioEstadoPersonal
+    actualizarPersonal
 );
 
+btnConfirmarEliminarPersonal.addEventListener(
+    "click",
+    confirmarEliminarPersonal
+);
 
 buscarPersonal.addEventListener(
     "input",
     renderizarPersonal
 );
-
 
 filtroEstado.addEventListener(
     "change",
@@ -885,15 +888,22 @@ document.getElementById("personalModal")
     .addEventListener("hidden.bs.modal", function () {
 
         personalForm.reset();
+
+    });
+
+
+document.getElementById("editarPersonalModal")
+    .addEventListener("hidden.bs.modal", function () {
+
         personalEditandoId = null;
 
     });
 
 
-document.getElementById("cambiarEstadoPersonalModal")
+document.getElementById("eliminarPersonalModal")
     .addEventListener("hidden.bs.modal", function () {
 
-        personalPendienteCambioEstado = null;
+        personalPendienteEliminacionId = null;
 
     });
 

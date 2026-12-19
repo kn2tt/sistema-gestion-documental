@@ -113,24 +113,29 @@
 }
 
 
+
 /* =========================================================
    MODALES
    ========================================================= */
 
 #personalModal .modal-header p,
-#cambiarEstadoPersonalModal .modal-header p {
+#editarPersonalModal .modal-header p,
+#eliminarPersonalModal .modal-header p {
     margin: 5px 0 0;
     color: #7a8291;
     font-size: 12px;
 }
 
-#personalModal .form-label {
+#personalModal .form-label,
+#editarPersonalModal .form-label {
     color: #374151;
     font-size: 13px;
     font-weight: 600;
 }
 
-#personalModal .form-control {
+#personalModal .form-control,
+#editarPersonalModal .form-control,
+#editarPersonalModal .form-select {
     font-size: 13px;
 }
 

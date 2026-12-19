@@ -1,3 +1,4 @@
+
 /* =========================================================
    REGISTRO DE ACTIVIDADES
    CONFIGURACIÓN - PROYECTOS
@@ -23,11 +24,35 @@
 
 
 /* =========================================================
-   MODAL PROYECTOS
+   ACCIONES DE TARJETAS Y PROYECTOS
    ========================================================= */
 
-#proyectoModal .modal-header p,
-#cambiarEstadoProyectoModal .modal-header p {
+#panel-proyectos .client-project-actions,
+#panel-proyectos .project-item-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+#panel-proyectos .client-project-actions .btn,
+#panel-proyectos .project-item-actions .btn {
+    font-size: 11px;
+    padding: 6px 10px;
+}
+
+#panel-proyectos .client-project-actions .btn i,
+#panel-proyectos .project-item-actions .btn i {
+    margin-right: 4px;
+}
+
+
+/* =========================================================
+   MODAL NUEVO / EDITAR PROYECTO
+   ========================================================= */
+
+#proyectoModal .modal-header p {
     margin: 5px 0 0;
     color: #7a8291;
     font-size: 12px;
@@ -50,6 +75,17 @@
 
 
 /* =========================================================
+   MODAL ELIMINAR PROYECTO
+   Mantiene el diseño del CRUD de Gestión Documental.
+   ========================================================= */
+
+#eliminarProyectoModal .modal-title {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
    RESPONSIVE
    ========================================================= */
 
@@ -67,38 +103,4 @@
         justify-content: flex-start;
     }
 
-}
-
-.client-project-actions {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 9px;
-    flex-wrap: wrap;
-}
-
-.client-project-actions .btn {
-    font-size: 11px;
-    padding: 6px 10px;
-}
-
-.client-project-actions .btn i {
-    margin-right: 4px;
-}
-
-.project-item-actions {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 9px;
-    flex-wrap: wrap;
-}
-
-.project-item-actions .btn {
-    font-size: 11px;
-    padding: 6px 10px;
-}
-
-.project-item-actions .btn i {
-    margin-right: 4px;
 }
