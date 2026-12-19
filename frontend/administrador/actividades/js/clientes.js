@@ -18,51 +18,57 @@ const CLIENTES_ENDPOINT = `${CLIENTES_API_URL}/actividades/clientes/`;
 
 let clientesActuales = [];
 let clienteEditandoId = null;
-let clientePendienteCambioEstado = null;
+let clienteEliminandoId = null;
 
 
 /* =========================================================
    3. ELEMENTOS DEL DOM
    ========================================================= */
 
+const clientesGrid = document.getElementById("clientesGrid");
+
+const buscarCliente = document.getElementById("buscarCliente");
+
+const filtroEstadoCliente = document.getElementById("filtroEstadoCliente");
+
+const btnNuevoCliente = document.getElementById("btnNuevoCliente");
+
 const clienteForm = document.getElementById("clienteForm");
 
-const clientesTablaBody = document.getElementById(
-    "clientesTablaBody"
+const editarClienteForm = document.getElementById("editarClienteForm");
+
+const btnGuardarCliente = document.getElementById("btnGuardarCliente");
+
+const btnActualizarCliente = document.getElementById("btnActualizarCliente");
+
+const btnConfirmarEliminarCliente = document.getElementById(
+    "btnConfirmarEliminarCliente"
 );
 
-const buscarCliente = document.getElementById(
-    "buscarCliente"
-);
 
-const filtroEstadoCliente = document.getElementById(
-    "filtroEstadoCliente"
-);
-
-const btnNuevoCliente = document.getElementById(
-    "btnNuevoCliente"
-);
-
-const btnGuardarCliente = document.getElementById(
-    "btnGuardarCliente"
-);
-
-const btnConfirmarCambioEstadoCliente = document.getElementById(
-    "btnConfirmarCambioEstadoCliente"
-);
+/* =========================================================
+   4. MODALES
+   ========================================================= */
 
 const clienteModal = bootstrap.Modal.getOrCreateInstance(
     document.getElementById("clienteModal")
 );
 
-const cambiarEstadoClienteModal =
-    bootstrap.Modal.getOrCreateInstance(
-        document.getElementById("cambiarEstadoClienteModal")
-    );
+const verClienteModal = bootstrap.Modal.getOrCreateInstance(
+    document.getElementById("verClienteModal")
+);
+
+const editarClienteModal = bootstrap.Modal.getOrCreateInstance(
+    document.getElementById("editarClienteModal")
+);
+
+const eliminarClienteModal = bootstrap.Modal.getOrCreateInstance(
+    document.getElementById("eliminarClienteModal")
+);
 
 
 /* =========================================================
-   4. PETICIONES AL BACKEND
+   5. PETICIONES AL BACKEND
    ========================================================= */
 
 async function clientesApiFetch(url, opciones = {}) {
@@ -76,7 +82,7 @@ async function clientesApiFetch(url, opciones = {}) {
 
 
 /* =========================================================
-   5. UTILIDADES
+   6. UTILIDADES
    ========================================================= */
 
 function escaparHTMLCliente(valor) {
@@ -95,10 +101,7 @@ function escaparHTMLCliente(valor) {
 }
 
 
-async function obtenerErrorCliente(
-    respuesta,
-    mensajePorDefecto
-) {
+async function obtenerErrorCliente(respuesta, mensajePorDefecto) {
 
     try {
 
@@ -128,14 +131,7 @@ async function obtenerErrorCliente(
 }
 
 
-function iniciarCargaBotonCliente(
-    boton,
-    texto = "Procesando..."
-) {
-
-    if (!boton) {
-        return null;
-    }
+function iniciarCargaBotonCliente(boton, texto = "Procesando...") {
 
     const estadoOriginal = {
         contenido: boton.innerHTML,
@@ -158,10 +154,7 @@ function iniciarCargaBotonCliente(
 }
 
 
-function finalizarCargaBotonCliente(
-    boton,
-    estadoOriginal
-) {
+function finalizarCargaBotonCliente(boton, estadoOriginal) {
 
     if (!boton || !estadoOriginal) {
         return;
@@ -174,29 +167,21 @@ function finalizarCargaBotonCliente(
 
 
 /* =========================================================
-   6. CARGAR CLIENTES
+   7. CARGAR CLIENTES
    ========================================================= */
 
 async function cargarClientes() {
 
-    clientesTablaBody.innerHTML = `
-        <tr>
-            <td colspan="4" class="text-center py-4">
-                <span
-                    class="spinner-border spinner-border-sm me-2"
-                    role="status"
-                    aria-hidden="true">
-                </span>
-                Cargando clientes...
-            </td>
-        </tr>
+    clientesGrid.innerHTML = `
+        <div class="text-center py-4 text-muted">
+            <span class="spinner-border spinner-border-sm me-2"></span>
+            Cargando clientes...
+        </div>
     `;
 
     try {
 
-        const respuesta = await clientesApiFetch(
-            CLIENTES_ENDPOINT
-        );
+        const respuesta = await clientesApiFetch(CLIENTES_ENDPOINT);
 
         if (!respuesta.ok) {
 
@@ -216,17 +201,12 @@ async function cargarClientes() {
 
     } catch (error) {
 
-        console.error(
-            "Error al cargar clientes:",
-            error
-        );
+        console.error("Error al cargar clientes:", error);
 
-        clientesTablaBody.innerHTML = `
-            <tr>
-                <td colspan="4" class="text-center py-4 text-muted">
-                    No se pudo cargar el catálogo de clientes.
-                </td>
-            </tr>
+        clientesGrid.innerHTML = `
+            <div class="text-center py-4 text-muted">
+                No se pudo cargar el catálogo de clientes.
+            </div>
         `;
 
         mostrarNotificacion(
@@ -240,7 +220,7 @@ async function cargarClientes() {
 
 
 /* =========================================================
-   7. ACTUALIZAR RESUMEN
+   8. ACTUALIZAR RESUMEN
    ========================================================= */
 
 function actualizarResumenClientes() {
@@ -253,20 +233,17 @@ function actualizarResumenClientes() {
 
     const inactivos = total - activos;
 
-    document.getElementById("totalClientes").textContent =
-        total;
+    document.getElementById("totalClientes").textContent = total;
 
-    document.getElementById("clientesActivos").textContent =
-        activos;
+    document.getElementById("clientesActivos").textContent = activos;
 
-    document.getElementById("clientesInactivos").textContent =
-        inactivos;
+    document.getElementById("clientesInactivos").textContent = inactivos;
 
 }
 
 
 /* =========================================================
-   8. FILTRAR CLIENTES
+   9. FILTRAR CLIENTES
    ========================================================= */
 
 function obtenerClientesFiltrados() {
@@ -279,13 +256,11 @@ function obtenerClientesFiltrados() {
 
     return clientesActuales.filter(cliente => {
 
-        const nombre = (
-            cliente.nombre || ""
-        ).toLocaleLowerCase("es");
+        const nombre = (cliente.nombre || "")
+            .toLocaleLowerCase("es");
 
-        const ruc = (
-            cliente.ruc || ""
-        ).toLocaleLowerCase("es");
+        const ruc = (cliente.ruc || "")
+            .toLocaleLowerCase("es");
 
         const coincideBusqueda =
             nombre.includes(busqueda) ||
@@ -304,8 +279,128 @@ function obtenerClientesFiltrados() {
 
 
 /* =========================================================
-   9. MOSTRAR CLIENTES
+   10. MOSTRAR CLIENTES EN TARJETAS
    ========================================================= */
+
+
+/* =========================================================
+   POSICIONAR MENÚ DE CLIENTES
+   ========================================================= */
+
+function posicionarMenuCliente(boton, menu) {
+
+    // Mostrar primero para poder calcular sus dimensiones.
+    menu.classList.add("show");
+
+    requestAnimationFrame(() => {
+
+        const rectBoton = boton.getBoundingClientRect();
+
+        const alturaMenu = menu.offsetHeight;
+        const anchoMenu = menu.offsetWidth;
+
+        const espacioAbajo =
+            window.innerHeight - rectBoton.bottom;
+
+        const espacioArriba = rectBoton.top;
+
+        const separacion = 6;
+        const margen = 10;
+
+        // Determinar si conviene abrir hacia arriba.
+        const abrirArriba =
+            espacioAbajo < alturaMenu + separacion &&
+            espacioArriba > espacioAbajo;
+
+        // Limitar la altura cuando no existe espacio suficiente.
+        const espacioDisponible = abrirArriba
+            ? espacioArriba - separacion - margen
+            : espacioAbajo - separacion - margen;
+
+        if (espacioDisponible < alturaMenu) {
+            menu.style.maxHeight =
+                `${Math.max(100, espacioDisponible)}px`;
+        } else {
+            menu.style.maxHeight = "";
+        }
+
+        // Calcular posición vertical.
+        let posicionTop;
+
+        if (abrirArriba) {
+            posicionTop =
+                rectBoton.top -
+                Math.min(alturaMenu, espacioDisponible) -
+                separacion;
+        } else {
+            posicionTop =
+                rectBoton.bottom + separacion;
+        }
+
+        // Evitar que el menú salga de la pantalla.
+        posicionTop = Math.max(
+            margen,
+            Math.min(
+                posicionTop,
+                window.innerHeight - margen -
+                Math.min(alturaMenu, espacioDisponible)
+            )
+        );
+
+        // Alinear el menú al lado derecho del botón.
+        let posicionLeft =
+            rectBoton.right - anchoMenu;
+
+        posicionLeft = Math.max(
+            margen,
+            Math.min(
+                posicionLeft,
+                window.innerWidth - anchoMenu - margen
+            )
+        );
+
+        menu.style.top = `${posicionTop}px`;
+        menu.style.left = `${posicionLeft}px`;
+
+    });
+}
+
+
+/* Cerrar menús cuando se desplaza la página */
+window.addEventListener("scroll", () => {
+
+    document.querySelectorAll(
+        "#panel-clientes .client-actions-menu.show"
+    ).forEach(menu => {
+
+        menu.classList.remove("show");
+
+        const tarjeta = menu.closest(".entity-card");
+
+        tarjeta?.classList.remove("menu-abierto");
+
+    });
+
+}, true);
+
+
+/* Cerrar menús al cambiar el tamaño de la ventana */
+window.addEventListener("resize", () => {
+
+    document.querySelectorAll(
+        "#panel-clientes .client-actions-menu.show"
+    ).forEach(menu => {
+
+        menu.classList.remove("show");
+
+        const tarjeta = menu.closest(".entity-card");
+
+        tarjeta?.classList.remove("menu-abierto");
+
+    });
+
+});
+
 
 function renderizarClientes() {
 
@@ -318,95 +413,94 @@ function renderizarClientes() {
 
     if (registros.length === 0) {
 
-        clientesTablaBody.innerHTML = `
-            <tr>
-                <td colspan="4" class="text-center py-4 text-muted">
-                    <i class="bi bi-building me-2"></i>
-                    No se encontraron registros de clientes.
-                </td>
-            </tr>
+        clientesGrid.innerHTML = `
+            <div class="text-muted py-4">
+                <i class="bi bi-building me-2"></i>
+                No se encontraron registros de clientes.
+            </div>
         `;
 
         return;
     }
 
-    clientesTablaBody.innerHTML = registros.map(cliente => {
+    clientesGrid.innerHTML = registros.map(cliente => {
 
         const nombre = escaparHTMLCliente(cliente.nombre);
 
         const ruc = cliente.ruc
-            ? escaparHTMLCliente(cliente.ruc)
-            : "No registrado";
+            ? `RUC: ${escaparHTMLCliente(cliente.ruc)}`
+            : "RUC no registrado";
 
-        const estadoHTML = cliente.activo
-            ? `
-                <span class="status-badge success">
-                    Activo
-                </span>
-            `
-            : `
-                <span class="status-badge neutral">
-                    Inactivo
-                </span>
-            `;
-
-        const accionEstado = cliente.activo
-            ? "Desactivar"
-            : "Activar";
-
-        const iconoEstado = cliente.activo
-            ? "bi-toggle-on"
-            : "bi-toggle-off";
+        const estado = cliente.activo ? "Activo" : "Inactivo";
 
         return `
-            <tr>
+            <div class="entity-card">
 
-                <td>
-                    <div class="table-user">
-                        <div class="table-avatar">
-                            <i class="bi bi-building"></i>
-                        </div>
+                <div class="entity-card-icon">
+                    <i class="bi bi-building"></i>
+                </div>
 
-                        <div>
-                            <strong>${nombre}</strong>
-                            <span>ID: ${cliente.id}</span>
-                        </div>
-                    </div>
-                </td>
+                <div class="entity-card-content">
 
-                <td>${ruc}</td>
+                    <strong>${nombre}</strong>
 
-                <td>${estadoHTML}</td>
+                    <span>${ruc}</span>
 
-                <td>
-                    <div class="personal-actions">
+                    <small class="${cliente.activo ? "client-status-active" : "client-status-inactive"}">
+                        ${estado}
+                    </small>
+
+                </div>
+
+                <div class="client-actions">
+
+                    <button
+                        type="button"
+                        class="table-action"
+                        title="Opciones"
+                        aria-label="Opciones de ${nombre}"
+                        data-menu-cliente="${cliente.id}"
+                    >
+                        <i class="bi bi-three-dots"></i>
+                    </button>
+
+                    <div class="client-actions-menu">
 
                         <button
                             type="button"
-                            class="table-action"
-                            title="Editar cliente"
-                            aria-label="Editar cliente"
+                            class="client-menu-item"
+                            data-accion="ver"
+                            data-id="${cliente.id}"
+                        >
+                            <i class="bi bi-eye"></i>
+                            Visualizar cliente
+                        </button>
+
+                        <button
+                            type="button"
+                            class="client-menu-item"
                             data-accion="editar"
                             data-id="${cliente.id}"
                         >
                             <i class="bi bi-pencil"></i>
+                            Editar cliente
                         </button>
 
                         <button
                             type="button"
-                            class="table-action"
-                            title="${accionEstado}"
-                            aria-label="${accionEstado}"
-                            data-accion="estado"
+                            class="client-menu-item"
+                            data-accion="eliminar"
                             data-id="${cliente.id}"
                         >
-                            <i class="bi ${iconoEstado}"></i>
+                            <i class="bi bi-trash"></i>
+                            Eliminar cliente
                         </button>
 
                     </div>
-                </td>
 
-            </tr>
+                </div>
+
+            </div>
         `;
 
     }).join("");
@@ -415,7 +509,121 @@ function renderizarClientes() {
 
 
 /* =========================================================
-   10. NUEVO CLIENTE
+   11. MENÚ DE TRES PUNTOS
+   ========================================================= */
+
+function cerrarMenusClientes() {
+
+    document.querySelectorAll(".client-actions-menu.show").forEach(
+        menu => menu.classList.remove("show")
+    );
+
+    document.querySelectorAll(".entity-card.menu-abierto").forEach(
+        tarjeta => tarjeta.classList.remove("menu-abierto")
+    );
+
+}
+
+
+
+clientesGrid.addEventListener("click", function(evento) {
+
+    const botonMenu = evento.target.closest("[data-menu-cliente]");
+
+    if (botonMenu) {
+
+        const acciones = botonMenu.closest(".client-actions");
+        const menu = acciones.querySelector(".client-actions-menu");
+        const tarjeta = botonMenu.closest(".entity-card");
+
+        const estabaAbierto = menu.classList.contains("show");
+
+        cerrarMenusClientes();
+
+        if (!estabaAbierto) {
+
+            tarjeta.classList.add("menu-abierto");
+
+            // Posiciona el menú según el espacio disponible.
+            posicionarMenuCliente(botonMenu, menu);
+
+        }
+
+        evento.stopPropagation();
+        return;
+    }
+
+    const opcion = evento.target.closest(".client-menu-item");
+
+    if (!opcion) {
+        return;
+    }
+
+    const id = Number(opcion.dataset.id);
+    const accion = opcion.dataset.accion;
+
+    cerrarMenusClientes();
+
+    if (accion === "ver") {
+        abrirModalVerCliente(id);
+    }
+
+    if (accion === "editar") {
+        abrirModalEditarCliente(id);
+    }
+
+    if (accion === "eliminar") {
+        abrirModalEliminarCliente(id);
+    }
+
+});
+
+
+document.addEventListener("click", function(evento) {
+
+    if (!evento.target.closest(".client-actions")) {
+        cerrarMenusClientes();
+    }
+
+});
+
+
+/* =========================================================
+   12. VISUALIZAR CLIENTE
+   ========================================================= */
+
+function abrirModalVerCliente(id) {
+
+    const cliente = clientesActuales.find(
+        item => item.id === id
+    );
+
+    if (!cliente) {
+
+        mostrarNotificacion(
+            "No se encontró el cliente seleccionado.",
+            "error"
+        );
+
+        return;
+    }
+
+    document.getElementById("verClienteNombre").textContent =
+        cliente.nombre || "Nombre no registrado";
+
+    document.getElementById("verClienteRuc").textContent =
+        cliente.ruc || "RUC no registrado";
+
+    document.getElementById("verClienteEstado").textContent =
+        cliente.activo ? "Activo" : "Inactivo";
+
+    verClienteModal.show();
+
+}
+
+
+/* =========================================================
+   13. NUEVO CLIENTE
    ========================================================= */
 
 function abrirModalNuevoCliente() {
@@ -424,22 +632,13 @@ function abrirModalNuevoCliente() {
 
     clienteForm.reset();
 
-    document.getElementById(
-        "clienteModalLabel"
-    ).textContent = "Nuevo cliente";
-
-    btnGuardarCliente.innerHTML = `
-        <i class="bi bi-check-lg"></i>
-        Guardar cliente
-    `;
-
     clienteModal.show();
 
 }
 
 
 /* =========================================================
-   11. EDITAR CLIENTE
+   14. EDITAR CLIENTE
    ========================================================= */
 
 function abrirModalEditarCliente(id) {
@@ -460,28 +659,22 @@ function abrirModalEditarCliente(id) {
 
     clienteEditandoId = cliente.id;
 
-    document.getElementById(
-        "clienteModalLabel"
-    ).textContent = "Editar cliente";
+    document.getElementById("editarNombreCliente").value =
+        cliente.nombre || "";
 
-    document.getElementById("nombreCliente").value =
-        cliente.nombre;
-
-    document.getElementById("rucCliente").value =
+    document.getElementById("editarRucCliente").value =
         cliente.ruc || "";
 
-    btnGuardarCliente.innerHTML = `
-        <i class="bi bi-check-lg"></i>
-        Guardar cambios
-    `;
+    document.getElementById("editarEstadoCliente").value =
+        String(cliente.activo);
 
-    clienteModal.show();
+    editarClienteModal.show();
 
 }
 
 
 /* =========================================================
-   12. GUARDAR CLIENTE
+   15. GUARDAR NUEVO CLIENTE
    ========================================================= */
 
 async function guardarCliente(evento) {
@@ -514,34 +707,23 @@ async function guardarCliente(evento) {
         return;
     }
 
-    const editando = clienteEditandoId !== null;
-
     const datos = {
         nombre,
-        ruc: ruc || null
+        ruc: ruc || null,
+        activo: true
     };
-
-    if (!editando) {
-        datos.activo = true;
-    }
-
-    const url = editando
-        ? `${CLIENTES_ENDPOINT}${clienteEditandoId}`
-        : CLIENTES_ENDPOINT;
-
-    const metodo = editando ? "PUT" : "POST";
 
     const estadoBoton = iniciarCargaBotonCliente(
         btnGuardarCliente,
-        editando ? "Actualizando..." : "Guardando..."
+        "Guardando..."
     );
 
     try {
 
         const respuesta = await clientesApiFetch(
-            url,
+            CLIENTES_ENDPOINT,
             {
-                method: metodo,
+                method: "POST",
                 headers: {
                     "Content-Type": "application/json"
                 },
@@ -554,7 +736,7 @@ async function guardarCliente(evento) {
             throw new Error(
                 await obtenerErrorCliente(
                     respuesta,
-                    "No se pudo guardar el cliente."
+                    "No se pudo registrar el cliente."
                 )
             );
 
@@ -562,12 +744,9 @@ async function guardarCliente(evento) {
 
         clienteModal.hide();
         clienteForm.reset();
-        clienteEditandoId = null;
 
         mostrarNotificacion(
-            editando
-                ? "El cliente se actualizó correctamente."
-                : "El cliente se registró correctamente.",
+            "El cliente se registró correctamente.",
             "success"
         );
 
@@ -575,13 +754,10 @@ async function guardarCliente(evento) {
 
     } catch (error) {
 
-        console.error(
-            "Error al guardar cliente:",
-            error
-        );
+        console.error("Error al registrar cliente:", error);
 
         mostrarNotificacion(
-            error.message || "No se pudo guardar el cliente.",
+            error.message || "No se pudo registrar el cliente.",
             "error"
         );
 
@@ -598,10 +774,124 @@ async function guardarCliente(evento) {
 
 
 /* =========================================================
-   13. PREPARAR CAMBIO DE ESTADO
+   16. ACTUALIZAR CLIENTE
    ========================================================= */
 
-function abrirConfirmacionCambioEstadoCliente(id) {
+async function actualizarCliente(evento) {
+
+    evento.preventDefault();
+
+    if (!clienteEditandoId) {
+
+        mostrarNotificacion(
+            "No se pudo identificar el cliente.",
+            "error"
+        );
+
+        return;
+    }
+
+    const nombre = document.getElementById("editarNombreCliente")
+        .value.trim();
+
+    const ruc = document.getElementById("editarRucCliente")
+        .value.trim();
+
+    const activo = document.getElementById("editarEstadoCliente")
+        .value === "true";
+
+    if (!nombre) {
+
+        mostrarNotificacion(
+            "Ingresa el nombre del cliente.",
+            "warning"
+        );
+
+        return;
+    }
+
+    if (ruc && !/^\d{11}$/.test(ruc)) {
+
+        mostrarNotificacion(
+            "El RUC debe contener exactamente 11 dígitos.",
+            "warning"
+        );
+
+        return;
+    }
+
+    const datos = {
+        nombre,
+        ruc: ruc || null,
+        activo
+    };
+
+    const estadoBoton = iniciarCargaBotonCliente(
+        btnActualizarCliente,
+        "Actualizando..."
+    );
+
+    try {
+
+        const respuesta = await clientesApiFetch(
+            `${CLIENTES_ENDPOINT}${clienteEditandoId}`,
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(datos)
+            }
+        );
+
+        if (!respuesta.ok) {
+
+            throw new Error(
+                await obtenerErrorCliente(
+                    respuesta,
+                    "No se pudo actualizar el cliente."
+                )
+            );
+
+        }
+
+        editarClienteModal.hide();
+
+        clienteEditandoId = null;
+
+        mostrarNotificacion(
+            "El cliente se actualizó correctamente.",
+            "success"
+        );
+
+        await cargarClientes();
+
+    } catch (error) {
+
+        console.error("Error al actualizar cliente:", error);
+
+        mostrarNotificacion(
+            error.message || "No se pudo actualizar el cliente.",
+            "error"
+        );
+
+    } finally {
+
+        finalizarCargaBotonCliente(
+            btnActualizarCliente,
+            estadoBoton
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   17. PREPARAR ELIMINACIÓN
+   ========================================================= */
+
+function abrirModalEliminarCliente(id) {
 
     const cliente = clientesActuales.find(
         item => item.id === id
@@ -617,80 +907,43 @@ function abrirConfirmacionCambioEstadoCliente(id) {
         return;
     }
 
-    clientePendienteCambioEstado = cliente;
+    clienteEliminandoId = cliente.id;
 
-    const activar = !cliente.activo;
+    document.getElementById("eliminarClienteMensaje").textContent =
+        `Se eliminará el cliente "${cliente.nombre}". Esta acción no se puede deshacer.`;
 
-    document.getElementById(
-        "cambiarEstadoClienteModalLabel"
-    ).textContent = activar
-        ? "Activar cliente"
-        : "Desactivar cliente";
-
-    document.getElementById(
-        "cambiarEstadoClienteNombre"
-    ).textContent = activar
-        ? `¿Deseas activar a ${cliente.nombre}?`
-        : `¿Deseas desactivar a ${cliente.nombre}?`;
-
-    document.getElementById(
-        "cambiarEstadoClienteMensaje"
-    ).textContent = activar
-        ? "El cliente volverá a estar disponible para utilizarse en el Registro de Actividades."
-        : "El cliente dejará de estar disponible para nuevos registros. Sus datos se conservarán.";
-
-    document.getElementById(
-        "cambiarEstadoClienteIcono"
-    ).className = activar
-        ? "bi bi-check-circle"
-        : "bi bi-exclamation-triangle";
-
-    btnConfirmarCambioEstadoCliente.innerHTML = `
-        <i class="bi bi-check-lg"></i>
-        ${activar ? "Confirmar activación" : "Confirmar desactivación"}
-    `;
-
-    cambiarEstadoClienteModal.show();
+    eliminarClienteModal.show();
 
 }
 
 
 /* =========================================================
-   14. CONFIRMAR CAMBIO DE ESTADO
+   18. CONFIRMAR ELIMINACIÓN
    ========================================================= */
 
-async function confirmarCambioEstadoCliente() {
+async function confirmarEliminarCliente() {
 
-    if (!clientePendienteCambioEstado) {
+    if (!clienteEliminandoId) {
 
         mostrarNotificacion(
-            "No se pudo identificar el cliente seleccionado.",
+            "No se pudo identificar el cliente.",
             "error"
         );
 
         return;
     }
 
-    const cliente = clientePendienteCambioEstado;
-    const nuevoEstado = !cliente.activo;
-
     const estadoBoton = iniciarCargaBotonCliente(
-        btnConfirmarCambioEstadoCliente,
-        "Actualizando..."
+        btnConfirmarEliminarCliente,
+        "Eliminando..."
     );
 
     try {
 
         const respuesta = await clientesApiFetch(
-            `${CLIENTES_ENDPOINT}${cliente.id}`,
+            `${CLIENTES_ENDPOINT}${clienteEliminandoId}`,
             {
-                method: "PUT",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    activo: nuevoEstado
-                })
+                method: "DELETE"
             }
         );
 
@@ -699,19 +952,18 @@ async function confirmarCambioEstadoCliente() {
             throw new Error(
                 await obtenerErrorCliente(
                     respuesta,
-                    "No se pudo actualizar el estado del cliente."
+                    "No se pudo eliminar el cliente."
                 )
             );
 
         }
 
-        cambiarEstadoClienteModal.hide();
-        clientePendienteCambioEstado = null;
+        eliminarClienteModal.hide();
+
+        clienteEliminandoId = null;
 
         mostrarNotificacion(
-            nuevoEstado
-                ? "El cliente fue activado correctamente."
-                : "El cliente fue desactivado correctamente.",
+            "El cliente se eliminó correctamente.",
             "success"
         );
 
@@ -719,20 +971,17 @@ async function confirmarCambioEstadoCliente() {
 
     } catch (error) {
 
-        console.error(
-            "Error al cambiar el estado del cliente:",
-            error
-        );
+        console.error("Error al eliminar cliente:", error);
 
         mostrarNotificacion(
-            error.message || "No se pudo actualizar el estado del cliente.",
+            error.message || "No se pudo eliminar el cliente.",
             "error"
         );
 
     } finally {
 
         finalizarCargaBotonCliente(
-            btnConfirmarCambioEstadoCliente,
+            btnConfirmarEliminarCliente,
             estadoBoton
         );
 
@@ -742,38 +991,7 @@ async function confirmarCambioEstadoCliente() {
 
 
 /* =========================================================
-   15. EVENTOS DE LA TABLA
-   ========================================================= */
-
-clientesTablaBody.addEventListener(
-    "click",
-    function (evento) {
-
-        const boton = evento.target.closest(
-            "button[data-accion]"
-        );
-
-        if (!boton) {
-            return;
-        }
-
-        const id = Number(boton.dataset.id);
-        const accion = boton.dataset.accion;
-
-        if (accion === "editar") {
-            abrirModalEditarCliente(id);
-        }
-
-        if (accion === "estado") {
-            abrirConfirmacionCambioEstadoCliente(id);
-        }
-
-    }
-);
-
-
-/* =========================================================
-   16. EVENTOS GENERALES
+   19. EVENTOS GENERALES
    ========================================================= */
 
 btnNuevoCliente.addEventListener(
@@ -786,9 +1004,14 @@ clienteForm.addEventListener(
     guardarCliente
 );
 
-btnConfirmarCambioEstadoCliente.addEventListener(
+editarClienteForm.addEventListener(
+    "submit",
+    actualizarCliente
+);
+
+btnConfirmarEliminarCliente.addEventListener(
     "click",
-    confirmarCambioEstadoCliente
+    confirmarEliminarCliente
 );
 
 buscarCliente.addEventListener(
@@ -802,26 +1025,37 @@ filtroEstadoCliente.addEventListener(
 );
 
 
-/* LIMPIAR ESTADO AL CERRAR LOS MODALES */
+/* =========================================================
+   20. LIMPIAR ESTADOS DE LOS MODALES
+   ========================================================= */
 
 document.getElementById("clienteModal")
-    .addEventListener("hidden.bs.modal", function () {
+    .addEventListener("hidden.bs.modal", function() {
 
         clienteForm.reset();
+
+    });
+
+
+document.getElementById("editarClienteModal")
+    .addEventListener("hidden.bs.modal", function() {
+
+        editarClienteForm.reset();
         clienteEditandoId = null;
 
     });
 
-document.getElementById("cambiarEstadoClienteModal")
-    .addEventListener("hidden.bs.modal", function () {
 
-        clientePendienteCambioEstado = null;
+document.getElementById("eliminarClienteModal")
+    .addEventListener("hidden.bs.modal", function() {
+
+        clienteEliminandoId = null;
 
     });
 
 
 /* =========================================================
-   17. INICIALIZACIÓN
+   21. INICIALIZACIÓN
    ========================================================= */
 
 cargarClientes();

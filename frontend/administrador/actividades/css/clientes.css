@@ -5,54 +5,229 @@
 
 
 /* =========================================================
-   TABLA DE CLIENTES
-   Reutiliza los estilos de personal.css y administracion.css.
+   TARJETAS DE CLIENTES
+   Reutiliza el diseño de Gestión Documental.
    ========================================================= */
 
-.clientes-table {
-    min-width: 650px;
+#panel-clientes .entity-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    overflow: visible;
 }
 
-.clientes-table th:last-child,
-.clientes-table td:last-child {
-    width: 120px;
-}
+#panel-clientes .entity-card {
+    position: relative;
+    z-index: 1;
+    overflow: visible;
 
+    border: 1px solid #e7eaf0;
+    border-radius: 11px;
+    padding: 17px;
 
-/* =========================================================
-   ACCIONES
-   ========================================================= */
-
-.clientes-actions {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    gap: 5px;
+    gap: 12px;
+
+    background: #ffffff;
+}
+
+#panel-clientes .entity-card-icon {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+
+    border-radius: 9px;
+    background: #eef2ff;
+    color: #4f46e5;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#panel-clientes .entity-card-content {
+    flex: 1;
+    min-width: 0;
+}
+
+#panel-clientes .entity-card-content strong {
+    display: block;
+    color: #172033;
+    font-size: 13px;
+    margin-bottom: 3px;
+    overflow-wrap: anywhere;
+}
+
+#panel-clientes .entity-card-content span,
+#panel-clientes .entity-card-content small {
+    display: block;
+    color: #7a8291;
+    font-size: 11px;
+}
+
+#panel-clientes .entity-card-content small {
+    margin-top: 4px;
+}
+
+#panel-clientes .client-status-active {
+    color: #15803d;
+}
+
+#panel-clientes .client-status-inactive {
+    color: #dc2626;
 }
 
 
 /* =========================================================
-   MODAL CLIENTES
+   MENÚ DE TRES PUNTOS
+   ========================================================= */
+
+#panel-clientes .client-actions {
+    position: relative;
+    z-index: 20;
+    flex: 0 0 auto;
+}
+
+#panel-clientes .client-actions-menu {
+    position: absolute;
+    top: 36px;
+    right: 0;
+    z-index: 2000;
+
+    display: none;
+    flex-direction: column;
+
+    min-width: 190px;
+    padding: 6px;
+
+    background: #ffffff;
+    border: 1px solid #e7eaf0;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(23, 32, 51, 0.10);
+}
+
+#panel-clientes .client-actions-menu.show {
+    display: flex;
+}
+
+#panel-clientes .client-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 10px;
+
+    border: 0;
+    border-radius: 7px;
+
+    background: transparent;
+    color: #374151;
+
+    font-size: 12px;
+    font-weight: 500;
+    text-align: left;
+
+    cursor: pointer;
+}
+
+#panel-clientes .client-menu-item i {
+    width: 17px;
+    color: #6b7280;
+    font-size: 14px;
+    text-align: center;
+}
+
+#panel-clientes .client-menu-item:hover {
+    background: #f5f7fa;
+    color: #172033;
+}
+
+#panel-clientes .client-menu-item:hover i {
+    color: #2563eb;
+}
+
+#panel-clientes .client-menu-item:last-child {
+    color: #dc2626;
+}
+
+#panel-clientes .client-menu-item:last-child i {
+    color: #dc2626;
+}
+
+#panel-clientes .client-menu-item:last-child:hover {
+    background: #fef2f2;
+}
+
+#panel-clientes .entity-card.menu-abierto {
+    z-index: 50;
+}
+
+
+/* =========================================================
+   DETALLE DE CLIENTE
+   ========================================================= */
+
+#verClienteModal .client-detail {
+    height: 100%;
+    padding: 13px 15px;
+
+    background: #f8fafc;
+    border: 1px solid #e7eaf0;
+    border-radius: 9px;
+}
+
+#verClienteModal .client-detail-label {
+    display: block;
+    margin-bottom: 5px;
+
+    color: #6b7280;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+#verClienteModal .client-detail-value {
+    display: block;
+
+    color: #172033;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   MODALES
    ========================================================= */
 
 #clienteModal .modal-header p,
-#cambiarEstadoClienteModal .modal-header p {
+#verClienteModal .modal-header p,
+#editarClienteModal .modal-header p,
+#eliminarClienteModal .modal-header p {
     margin: 5px 0 0;
     color: #7a8291;
     font-size: 12px;
 }
 
-#clienteModal .form-label {
+#clienteModal .form-label,
+#editarClienteModal .form-label {
     color: #374151;
     font-size: 13px;
     font-weight: 600;
 }
 
-#clienteModal .form-control {
+#clienteModal .form-control,
+#editarClienteModal .form-control,
+#editarClienteModal .form-select {
     font-size: 13px;
 }
 
-#clienteModal small {
+#clienteModal small,
+#editarClienteModal small {
     display: block;
     margin-top: 6px;
     font-size: 11px;
@@ -60,10 +235,68 @@
 
 
 /* =========================================================
+   CONFIRMACIÓN DE ELIMINACIÓN
+   ========================================================= */
+
+#eliminarClienteModal .delete-confirmation {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+
+    padding: 15px;
+
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    border-radius: 10px;
+}
+
+#eliminarClienteModal .delete-confirmation-icon {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 9px;
+    background: #ffedd5;
+    color: #ea580c;
+    font-size: 18px;
+}
+
+#eliminarClienteModal .delete-confirmation strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #172033;
+    font-size: 14px;
+}
+
+#eliminarClienteModal .delete-confirmation p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
    RESPONSIVE
    ========================================================= */
 
+@media (max-width: 1100px) {
+
+    #panel-clientes .entity-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
 @media (max-width: 700px) {
+
+    #panel-clientes .entity-grid {
+        grid-template-columns: 1fr;
+    }
 
     #panel-clientes .personal-toolbar {
         align-items: stretch;
@@ -75,4 +308,138 @@
         min-width: 0;
     }
 
+}
+
+
+/* =========================================================
+   MENÚ DE OPCIONES DE CLIENTES
+   Comportamiento equivalente a Gestión Documental
+   ========================================================= */
+
+/* Evitar que los contenedores recorten el menú */
+.configuration-card {
+    overflow: visible !important;
+}
+
+#panel-clientes,
+#panel-clientes .entity-grid {
+    overflow: visible !important;
+}
+
+#panel-clientes .entity-card {
+    position: relative;
+    z-index: 1;
+    overflow: visible;
+}
+
+/* Tarjeta que tiene abierto el menú */
+#panel-clientes .entity-card.menu-abierto {
+    z-index: 10000;
+}
+
+#panel-clientes .client-actions {
+    position: relative;
+    z-index: 10001;
+    flex: 0 0 auto;
+}
+
+/* Menú flotante */
+#panel-clientes .client-actions-menu {
+    position: fixed !important;
+    z-index: 99999 !important;
+
+    display: none;
+    min-width: 190px;
+    max-width: calc(100vw - 20px);
+    padding: 6px;
+
+    background: #ffffff;
+    border: 1px solid #e7eaf0;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(23, 32, 51, 0.15);
+
+    overflow-y: auto;
+}
+
+#panel-clientes .client-actions-menu.show {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Opciones */
+#panel-clientes .client-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 10px;
+
+    border: 0;
+    border-radius: 7px;
+
+    background: transparent;
+    color: #374151;
+
+    font-size: 12px;
+    font-weight: 500;
+    text-align: left;
+
+    cursor: pointer;
+}
+
+#panel-clientes .client-menu-item i {
+    width: 17px;
+    color: #6b7280;
+    font-size: 14px;
+    text-align: center;
+}
+
+#panel-clientes .client-menu-item:hover {
+    background: #f5f7fa;
+    color: #172033;
+}
+
+#panel-clientes .client-menu-item:hover i {
+    color: #2563eb;
+}
+
+#panel-clientes .client-menu-item:last-child {
+    color: #dc2626;
+}
+
+#panel-clientes .client-menu-item:last-child i {
+    color: #dc2626;
+}
+
+#panel-clientes .client-menu-item:last-child:hover {
+    background: #fef2f2;
+}
+
+/* Permitir que los menús sobresalgan de los contenedores */
+.configuration-card-overflow {
+    overflow: visible !important;
+}
+
+#panel-clientes {
+    overflow: visible !important;
+}
+
+#clientesGrid {
+    overflow: visible !important;
+}
+
+#clientesGrid .entity-card {
+    overflow: visible !important;
+}
+
+#clientesGrid .entity-card.menu-abierto {
+    position: relative;
+    z-index: 10000;
+}
+
+#clientesGrid .client-actions-menu {
+    position: fixed !important;
+    z-index: 99999 !important;
 }
