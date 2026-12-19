@@ -791,57 +791,78 @@
     </div>
 </div>
 
-<!-- MODAL ELIMINAR CLIENTE -->
-<div class="modal fade"
-     id="eliminarClienteModal"
-     tabindex="-1"
-     aria-labelledby="eliminarClienteModalLabel"
-     aria-hidden="true">
 
+
+<!-- MODAL ELIMINAR CLIENTE -->
+<div
+    class="modal fade"
+    id="eliminarClienteModal"
+    tabindex="-1"
+    aria-labelledby="eliminarClienteModalLabel"
+    aria-hidden="true"
+>
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
 
             <div class="modal-header">
-                <div>
-                    <h5 class="modal-title" id="eliminarClienteModalLabel">
-                        Eliminar cliente
-                    </h5>
-                    <p>Confirma la eliminación del registro seleccionado.</p>
-                </div>
-                <button type="button"
-                        class="btn-close"
-                        data-bs-dismiss="modal"
-                        aria-label="Cerrar"></button>
+                <h5
+                    class="modal-title"
+                    id="eliminarClienteModalLabel"
+                >
+                    Eliminar cliente
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Cerrar"
+                ></button>
             </div>
 
             <div class="modal-body">
-                <div class="delete-confirmation">
-                    <div class="delete-confirmation-icon">
-                        <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+                <div class="text-center">
+
+                    <div class="mb-3">
+                        <i
+                            class="bi bi-trash3"
+                            style="font-size: 32px; color: #dc2626;"
+                        ></i>
                     </div>
-                    <div>
-                        <strong id="eliminarClienteMensaje">
-                            ¿Deseas eliminar este cliente?
-                        </strong>
-                        <p>
-                            Esta acción eliminará el registro del catálogo
-                            de clientes. Verifica que sea el cliente correcto
-                            antes de continuar.
-                        </p>
-                    </div>
+
+                    <p
+                        class="mb-2"
+                        style="font-size: 14px; font-weight: 600;"
+                    >
+                        ¿Deseas eliminar este cliente?
+                    </p>
+
+                    <p
+                        id="eliminarClienteMensaje"
+                        class="text-muted mb-0"
+                        style="font-size: 13px;"
+                    >
+                        Esta acción eliminará el registro del cliente.
+                    </p>
+
                 </div>
             </div>
 
             <div class="modal-footer">
-                <button type="button"
-                        class="btn btn-light"
-                        data-bs-dismiss="modal">
+                <button
+                    type="button"
+                    class="btn btn-light"
+                    data-bs-dismiss="modal"
+                >
                     Cancelar
                 </button>
-                <button type="button"
-                        class="btn btn-danger"
-                        id="btnConfirmarEliminarCliente">
-                    <i class="bi bi-trash"></i>
+
+                <button
+                    type="button"
+                    class="btn btn-danger"
+                    id="btnConfirmarEliminarCliente"
+                >
+                    <i class="bi bi-trash3"></i>
                     Eliminar cliente
                 </button>
             </div>
@@ -849,6 +870,7 @@
         </div>
     </div>
 </div>
+
 
 <!-- =====================================================
      MODAL NUEVO / EDITAR PROYECTO
@@ -963,56 +985,77 @@
     </div>
 </div>
 
-<!-- MODAL ELIMINAR PROYECTO -->
-<div class="modal fade"
-     id="eliminarProyectoModal"
-     tabindex="-1"
-     aria-labelledby="eliminarProyectoModalLabel"
-     aria-hidden="true">
 
+
+<!-- MODAL ELIMINAR PROYECTO -->
+<div
+    class="modal fade"
+    id="eliminarProyectoModal"
+    tabindex="-1"
+    aria-labelledby="eliminarProyectoModalLabel"
+    aria-hidden="true"
+>
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
 
             <div class="modal-header">
-                <h5 class="modal-title" id="eliminarProyectoModalLabel">
+                <h5
+                    class="modal-title"
+                    id="eliminarProyectoModalLabel"
+                >
                     Eliminar proyecto
                 </h5>
-                <button type="button"
-                        class="btn-close"
-                        data-bs-dismiss="modal"
-                        aria-label="Cerrar"></button>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Cerrar"
+                ></button>
             </div>
 
             <div class="modal-body">
                 <div class="text-center">
+
                     <div class="mb-3">
-                        <i class="bi bi-trash3"
-                           style="font-size: 32px; color: #dc2626;"></i>
+                        <i
+                            class="bi bi-trash3"
+                            style="font-size: 32px; color: #dc2626;"
+                        ></i>
                     </div>
 
-                    <p class="mb-2"
-                       id="eliminarProyectoNombre"
-                       style="font-size: 14px; font-weight: 600;">
+                    <p
+                        class="mb-2"
+                        style="font-size: 14px; font-weight: 600;"
+                    >
                         ¿Deseas eliminar este proyecto?
                     </p>
 
-                    <p id="eliminarProyectoMensaje"
-                       class="text-muted mb-0"
-                       style="font-size: 13px;">
+                    <p
+                        id="eliminarProyectoMensaje"
+                        class="text-muted mb-0"
+                        style="font-size: 13px;"
+                    >
                         Esta acción eliminará el registro del proyecto.
                     </p>
+
                 </div>
             </div>
 
             <div class="modal-footer">
-                <button type="button"
-                        class="btn btn-light"
-                        data-bs-dismiss="modal">
+                <button
+                    type="button"
+                    class="btn btn-light"
+                    data-bs-dismiss="modal"
+                >
                     Cancelar
                 </button>
-                <button type="button"
-                        class="btn btn-danger"
-                        id="btnConfirmarEliminarProyecto">
+
+                <button
+                    type="button"
+                    class="btn btn-danger"
+                    id="btnConfirmarEliminarProyecto"
+                >
                     <i class="bi bi-trash3"></i>
                     Eliminar proyecto
                 </button>
@@ -1021,6 +1064,7 @@
         </div>
     </div>
 </div>
+
 
 <!-- SCRIPTS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

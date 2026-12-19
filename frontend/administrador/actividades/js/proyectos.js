@@ -939,7 +939,7 @@ function abrirConfirmacionEliminarProyecto(id) {
     document.getElementById(
         "eliminarProyectoMensaje"
     ).textContent =
-        "Esta acción eliminará el proyecto del catálogo y no se puede deshacer.";
+        `Se eliminará el proyecto "${proyecto.nombre}". Esta acción no se puede deshacer.`;
 
     eliminarProyectoModal.show();
 

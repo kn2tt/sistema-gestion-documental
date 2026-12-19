@@ -289,80 +289,56 @@ function obtenerClientesFiltrados() {
 
 function posicionarMenuCliente(boton, menu) {
 
-    // Mostrar primero para poder calcular sus dimensiones.
     menu.classList.add("show");
 
-    requestAnimationFrame(() => {
+    const rectBoton = boton.getBoundingClientRect();
 
-        const rectBoton = boton.getBoundingClientRect();
+    const alturaMenu = menu.offsetHeight;
+    const anchoMenu = menu.offsetWidth;
 
-        const alturaMenu = menu.offsetHeight;
-        const anchoMenu = menu.offsetWidth;
+    const espacioAbajo =
+        window.innerHeight - rectBoton.bottom;
 
-        const espacioAbajo =
-            window.innerHeight - rectBoton.bottom;
+    const espacioArriba = rectBoton.top;
 
-        const espacioArriba = rectBoton.top;
+    const separacion = 6;
 
-        const separacion = 6;
-        const margen = 10;
+    const abrirArriba =
+        espacioAbajo < alturaMenu + separacion &&
+        espacioArriba > espacioAbajo;
 
-        // Determinar si conviene abrir hacia arriba.
-        const abrirArriba =
-            espacioAbajo < alturaMenu + separacion &&
-            espacioArriba > espacioAbajo;
+    let posicionTop;
 
-        // Limitar la altura cuando no existe espacio suficiente.
-        const espacioDisponible = abrirArriba
-            ? espacioArriba - separacion - margen
-            : espacioAbajo - separacion - margen;
+    if (abrirArriba) {
 
-        if (espacioDisponible < alturaMenu) {
-            menu.style.maxHeight =
-                `${Math.max(100, espacioDisponible)}px`;
-        } else {
-            menu.style.maxHeight = "";
-        }
+        posicionTop =
+            rectBoton.top -
+            alturaMenu -
+            separacion;
 
-        // Calcular posición vertical.
-        let posicionTop;
+    } else {
 
-        if (abrirArriba) {
-            posicionTop =
-                rectBoton.top -
-                Math.min(alturaMenu, espacioDisponible) -
-                separacion;
-        } else {
-            posicionTop =
-                rectBoton.bottom + separacion;
-        }
+        posicionTop =
+            rectBoton.bottom +
+            separacion;
 
-        // Evitar que el menú salga de la pantalla.
-        posicionTop = Math.max(
-            margen,
-            Math.min(
-                posicionTop,
-                window.innerHeight - margen -
-                Math.min(alturaMenu, espacioDisponible)
-            )
-        );
+    }
 
-        // Alinear el menú al lado derecho del botón.
-        let posicionLeft =
-            rectBoton.right - anchoMenu;
+    let posicionLeft =
+        rectBoton.right -
+        anchoMenu;
 
-        posicionLeft = Math.max(
-            margen,
-            Math.min(
-                posicionLeft,
-                window.innerWidth - anchoMenu - margen
-            )
-        );
+    if (posicionLeft + anchoMenu > window.innerWidth - 10) {
+        posicionLeft = window.innerWidth - anchoMenu - 10;
+    }
 
-        menu.style.top = `${posicionTop}px`;
-        menu.style.left = `${posicionLeft}px`;
+    if (posicionLeft < 10) {
+        posicionLeft = 10;
+    }
 
-    });
+    menu.style.top = posicionTop + "px";
+    menu.style.left = posicionLeft + "px";
+
 }
 
 
@@ -473,7 +449,7 @@ function renderizarClientes() {
                             data-id="${cliente.id}"
                         >
                             <i class="bi bi-eye"></i>
-                            Visualizar cliente
+                            Ver cliente
                         </button>
 
                         <button
@@ -909,8 +885,11 @@ function abrirModalEliminarCliente(id) {
 
     clienteEliminandoId = cliente.id;
 
+    document.getElementById("eliminarClienteNombre").textContent =
+        `¿Eliminar el cliente "${cliente.nombre}"?`;
+
     document.getElementById("eliminarClienteMensaje").textContent =
-        `Se eliminará el cliente "${cliente.nombre}". Esta acción no se puede deshacer.`;
+        "Esta acción eliminará el registro del catálogo de clientes y no se puede deshacer.";
 
     eliminarClienteModal.show();
 
