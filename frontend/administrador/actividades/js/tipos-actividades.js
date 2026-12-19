@@ -68,6 +68,10 @@ const tipoActividadModal = bootstrap.Modal.getOrCreateInstance(
     document.getElementById("tipoActividadModal")
 );
 
+const verTipoActividadModal = bootstrap.Modal.getOrCreateInstance(
+    document.getElementById("verTipoActividadModal")
+);
+
 const eliminarTipoActividadModal = bootstrap.Modal.getOrCreateInstance(
     document.getElementById("eliminarTipoActividadModal")
 );
@@ -308,12 +312,12 @@ function obtenerTiposActividadesFiltrados() {
 function cerrarMenusTiposActividades() {
 
     document.querySelectorAll(
-        "#panel-tipos-actividades .tipo-actividad-actions-menu.show"
+        "#panel-tipos-actividades .client-actions-menu.show"
     ).forEach(menu => {
 
         menu.classList.remove("show");
 
-        const tarjeta = menu.closest(".entity-card");
+        const tarjeta = menu.closest(".installation-card");
 
         tarjeta?.classList.remove("menu-abierto");
 
@@ -419,34 +423,34 @@ function renderizarTiposActividades() {
 
         const descripcion = tipo.descripcion
             ? escaparHTMLTipoActividad(tipo.descripcion)
-            : "Sin descripción";
+            : "Sin descripción registrada.";
 
         const activo = tipo.estado === "activo";
 
         return `
-            <div class="entity-card tipo-actividad-card">
+            <div class="installation-card tipo-actividad-card">
 
-                <div class="entity-card-icon">
+                <div class="installation-icon">
                     <i class="bi bi-list-task"></i>
                 </div>
 
-                <div class="entity-card-content">
+                <div class="installation-card-content">
 
                     <strong>${nombre}</strong>
 
                     <span>${descripcion}</span>
 
-                    <small class="${
+                    <span class="${
                         activo
                             ? "tipo-actividad-status-active"
                             : "tipo-actividad-status-inactive"
                     }">
                         ${activo ? "Activo" : "Inactivo"}
-                    </small>
+                    </span>
 
                 </div>
 
-                <div class="tipo-actividad-actions">
+                <div class="client-actions">
 
                     <button
                         type="button"
@@ -457,11 +461,20 @@ function renderizarTiposActividades() {
                         <i class="bi bi-three-dots"></i>
                     </button>
 
-                    <div class="tipo-actividad-actions-menu">
+                    <div class="client-actions-menu">
 
                         <button
                             type="button"
-                            class="tipo-actividad-menu-item"
+                            class="client-menu-item"
+                            data-accion="ver"
+                            data-id="${tipo.id}">
+                            <i class="bi bi-eye"></i>
+                            Ver tipo de actividad
+                        </button>
+
+                        <button
+                            type="button"
+                            class="client-menu-item"
                             data-accion="editar"
                             data-id="${tipo.id}">
                             <i class="bi bi-pencil"></i>
@@ -470,7 +483,7 @@ function renderizarTiposActividades() {
 
                         <button
                             type="button"
-                            class="tipo-actividad-menu-item"
+                            class="client-menu-item"
                             data-accion="eliminar"
                             data-id="${tipo.id}">
                             <i class="bi bi-trash"></i>
@@ -485,6 +498,65 @@ function renderizarTiposActividades() {
         `;
 
     }).join("");
+
+}
+
+
+/* =========================================================
+   VER TIPO DE ACTIVIDAD
+   ========================================================= */
+
+async function verTipoActividad(id) {
+
+    try {
+
+        const respuesta = await tiposActividadesApiFetch(
+            `${TIPOS_ACTIVIDADES_ENDPOINT}${id}`
+        );
+
+        if (!respuesta.ok) {
+
+            throw new Error(
+                await obtenerErrorTipoActividad(
+                    respuesta,
+                    "No se pudo consultar el tipo de actividad."
+                )
+            );
+
+        }
+
+        const tipo = await respuesta.json();
+
+        document.getElementById(
+            "verNombreTipoActividad"
+        ).textContent =
+            tipo.nombre || "Nombre no registrado";
+
+        document.getElementById(
+            "verDescripcionTipoActividad"
+        ).textContent =
+            tipo.descripcion || "Sin descripción registrada.";
+
+        document.getElementById(
+            "verEstadoTipoActividad"
+        ).textContent =
+            tipo.estado === "activo" ? "Activo" : "Inactivo";
+
+        verTipoActividadModal.show();
+
+    } catch (error) {
+
+        console.error(
+            "Error al consultar el tipo de actividad:",
+            error
+        );
+
+        mostrarNotificacion(
+            error.message || "No se pudo consultar el tipo de actividad.",
+            "error"
+        );
+
+    }
 
 }
 
@@ -804,14 +876,16 @@ tiposActividadesGrid.addEventListener(
         if (botonMenu) {
 
             const acciones = botonMenu.closest(
-                ".tipo-actividad-actions"
+                ".client-actions"
             );
 
             const menu = acciones.querySelector(
-                ".tipo-actividad-actions-menu"
+                ".client-actions-menu"
             );
 
-            const tarjeta = botonMenu.closest(".entity-card");
+            const tarjeta = botonMenu.closest(
+                ".installation-card"
+            );
 
             const estabaAbierto = menu.classList.contains("show");
 
@@ -834,7 +908,7 @@ tiposActividadesGrid.addEventListener(
         }
 
         const opcion = evento.target.closest(
-            ".tipo-actividad-menu-item"
+            ".client-menu-item"
         );
 
         if (!opcion) {
@@ -845,6 +919,10 @@ tiposActividadesGrid.addEventListener(
         const accion = opcion.dataset.accion;
 
         cerrarMenusTiposActividades();
+
+        if (accion === "ver") {
+            verTipoActividad(id);
+        }
 
         if (accion === "editar") {
             abrirModalEditarTipoActividad(id);
