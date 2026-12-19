@@ -13,7 +13,6 @@
 
     <nav class="sidebar-nav">
 
-        <!-- GESTIÓN DOCUMENTAL -->
         <div class="nav-section-title">
             GESTIÓN DOCUMENTAL
         </div>
@@ -60,10 +59,23 @@
             <span>Configuración</span>
         </a>
 
-        <!-- REGISTRO DE ACTIVIDADES -->
         <div class="nav-section-title nav-section-space">
             REGISTRO DE ACTIVIDADES
         </div>
+
+        <a href="{{BASE}}actividades/pendientes.html"
+           class="nav-item"
+           data-menu-key="activities-pending">
+            <i class="bi bi-inbox"></i>
+            <span>Actividades pendientes</span>
+        </a>
+
+        <a href="{{BASE}}actividades/aprobadas.html"
+           class="nav-item"
+           data-menu-key="activities-approved">
+            <i class="bi bi-check2-circle"></i>
+            <span>Actividades aprobadas</span>
+        </a>
 
         <a href="{{BASE}}actividades/configuracion.html"
            class="nav-item"
@@ -75,7 +87,6 @@
     </nav>
 
     <div class="sidebar-footer">
-
         <div class="sidebar-user">
 
             <div class="user-avatar">AD</div>
@@ -98,7 +109,6 @@
             </button>
 
         </div>
-
     </div>
 
 </aside>
