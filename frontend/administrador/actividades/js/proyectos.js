@@ -1146,7 +1146,9 @@ proyectosPorCliente.addEventListener(
 
 btnNuevoProyecto.addEventListener(
     "click",
-    abrirModalNuevoProyecto
+    function () {
+        abrirModalNuevoProyecto();
+    }
 );
 
 proyectoForm.addEventListener(
