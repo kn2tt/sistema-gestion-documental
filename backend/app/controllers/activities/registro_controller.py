@@ -68,32 +68,26 @@ def convertir_error(error: Exception):
 
 
 # =========================================================
-# OPERACIONES DEL TÉCNICO / DOCUMENTADOR
+# OPERACIONES DEL TÉCNICO
 # =========================================================
 
 @router.post(
     "/tecnico/",
     response_model=ActivitiesRecordResponse,
     status_code=status.HTTP_201_CREATED,
-    dependencies=[
-        Depends(require_csrf),
-    ],
+    dependencies=[Depends(require_csrf)],
 )
 async def crear_registro_tecnico(
     datos: str = Form(...),
     archivos: list[UploadFile] = File(...),
     db: Session = Depends(get_db),
-    usuario: User = Depends(
-        require_roles("tecnico", "documentador")
-    ),
+    usuario: User = Depends(require_roles("tecnico")),
 ):
     try:
         if not archivos:
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                detail=(
-                    "Debes subir al menos una evidencia fotográfica."
-                ),
+                detail="Debes subir al menos una evidencia fotográfica.",
             )
 
         if len(archivos) > MAX_EVIDENCE_FILES:
@@ -106,10 +100,7 @@ async def crear_registro_tecnico(
             )
 
         try:
-            data = ActivitiesRecordCreate.model_validate_json(
-                datos
-            )
-
+            data = ActivitiesRecordCreate.model_validate_json(datos)
         except ValidationError as error:
             raise HTTPException(
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
@@ -121,9 +112,7 @@ async def crear_registro_tecnico(
         archivos_preparados = []
 
         for archivo in archivos:
-            contenido = await archivo.read(
-                MAX_EVIDENCE_SIZE + 1
-            )
+            contenido = await archivo.read(MAX_EVIDENCE_SIZE + 1)
 
             if len(contenido) > MAX_EVIDENCE_SIZE:
                 raise HTTPException(
@@ -167,9 +156,7 @@ async def crear_registro_tecnico(
 def listar_mis_registros(
     estado: str | None = Query(default=None),
     db: Session = Depends(get_db),
-    usuario: User = Depends(
-        require_roles("tecnico", "documentador")
-    ),
+    usuario: User = Depends(require_roles("tecnico")),
 ):
     service = ActivitiesRecordService(db)
 
@@ -178,7 +165,6 @@ def listar_mis_registros(
             usuario.id,
             estado,
         )
-
     except ValueError as error:
         convertir_error(error)
 
@@ -190,9 +176,7 @@ def listar_mis_registros(
 def obtener_mi_registro(
     record_id: int,
     db: Session = Depends(get_db),
-    usuario: User = Depends(
-        require_roles("tecnico", "documentador")
-    ),
+    usuario: User = Depends(require_roles("tecnico")),
 ):
     service = ActivitiesRecordService(db)
 
@@ -201,7 +185,6 @@ def obtener_mi_registro(
             record_id,
             usuario.id,
         )
-
     except (
         ValueError,
         PermissionError,
@@ -212,17 +195,13 @@ def obtener_mi_registro(
 @router.put(
     "/tecnico/{record_id}",
     response_model=ActivitiesRecordResponse,
-    dependencies=[
-        Depends(require_csrf),
-    ],
+    dependencies=[Depends(require_csrf)],
 )
 def corregir_registro_tecnico(
     record_id: int,
     data: ActivitiesRecordUpdate,
     db: Session = Depends(get_db),
-    usuario: User = Depends(
-        require_roles("tecnico", "documentador")
-    ),
+    usuario: User = Depends(require_roles("tecnico")),
 ):
     service = ActivitiesRecordService(db)
 
@@ -232,7 +211,6 @@ def corregir_registro_tecnico(
             usuario.id,
             data,
         )
-
     except (
         ValueError,
         PermissionError,
@@ -244,16 +222,12 @@ def corregir_registro_tecnico(
 @router.post(
     "/tecnico/{record_id}/reenviar",
     response_model=ActivitiesRecordResponse,
-    dependencies=[
-        Depends(require_csrf),
-    ],
+    dependencies=[Depends(require_csrf)],
 )
 def reenviar_registro_tecnico(
     record_id: int,
     db: Session = Depends(get_db),
-    usuario: User = Depends(
-        require_roles("tecnico", "documentador")
-    ),
+    usuario: User = Depends(require_roles("tecnico")),
 ):
     service = ActivitiesRecordService(db)
 
@@ -262,7 +236,6 @@ def reenviar_registro_tecnico(
             record_id,
             usuario.id,
         )
-
     except (
         ValueError,
         PermissionError,
@@ -275,22 +248,16 @@ def reenviar_registro_tecnico(
     "/tecnico/{record_id}/evidencias",
     response_model=ActivitiesRecordEvidenceResponse,
     status_code=status.HTTP_201_CREATED,
-    dependencies=[
-        Depends(require_csrf),
-    ],
+    dependencies=[Depends(require_csrf)],
 )
 async def agregar_evidencia_tecnico(
     record_id: int,
     archivo: UploadFile = File(...),
     db: Session = Depends(get_db),
-    usuario: User = Depends(
-        require_roles("tecnico", "documentador")
-    ),
+    usuario: User = Depends(require_roles("tecnico")),
 ):
     try:
-        contenido = await archivo.read(
-            MAX_EVIDENCE_SIZE + 1
-        )
+        contenido = await archivo.read(MAX_EVIDENCE_SIZE + 1)
 
         service = ActivitiesRecordService(db)
 
@@ -301,31 +268,25 @@ async def agregar_evidencia_tecnico(
             tipo_contenido=archivo.content_type or "",
             contenido=contenido,
         )
-
     except (
         ValueError,
         PermissionError,
         RuntimeError,
     ) as error:
         convertir_error(error)
-
     finally:
         await archivo.close()
 
 
 @router.delete(
     "/tecnico/{record_id}/evidencias/{evidence_id}",
-    dependencies=[
-        Depends(require_csrf),
-    ],
+    dependencies=[Depends(require_csrf)],
 )
 def retirar_evidencia_tecnico(
     record_id: int,
     evidence_id: int,
     db: Session = Depends(get_db),
-    usuario: User = Depends(
-        require_roles("tecnico", "documentador")
-    ),
+    usuario: User = Depends(require_roles("tecnico")),
 ):
     service = ActivitiesRecordService(db)
 
@@ -335,7 +296,6 @@ def retirar_evidencia_tecnico(
             evidence_id,
             usuario.id,
         )
-
     except (
         ValueError,
         PermissionError,
@@ -351,9 +311,7 @@ def obtener_url_evidencia_tecnico(
     record_id: int,
     evidence_id: int,
     db: Session = Depends(get_db),
-    usuario: User = Depends(
-        require_roles("tecnico", "documentador")
-    ),
+    usuario: User = Depends(require_roles("tecnico")),
 ):
     service = ActivitiesRecordService(db)
 
@@ -365,7 +323,6 @@ def obtener_url_evidencia_tecnico(
                 usuario_id=usuario.id,
             )
         }
-
     except (
         ValueError,
         PermissionError,
@@ -381,19 +338,24 @@ def obtener_url_evidencia_tecnico(
 @router.get(
     "/admin/",
     response_model=list[ActivitiesRecordResponse],
-    dependencies=[
-        Depends(require_roles("administrador"))
-    ],
+    dependencies=[Depends(require_roles("administrador"))],
 )
 def listar_registros_admin(
-    estado: str | None = Query(default=None),
+    estado: str = Query(default="pendiente"),
     db: Session = Depends(get_db),
 ):
+    # La bandeja administrativa solo separa pendientes y aprobadas.
+    # Los observados se gestionan desde el panel del técnico.
+    if estado not in ("pendiente", "aprobado"):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Solo puedes consultar registros pendientes o aprobados.",
+        )
+
     service = ActivitiesRecordService(db)
 
     try:
         return service.listar_registros(estado)
-
     except ValueError as error:
         convertir_error(error)
 
@@ -401,9 +363,7 @@ def listar_registros_admin(
 @router.get(
     "/admin/{record_id}",
     response_model=ActivitiesRecordResponse,
-    dependencies=[
-        Depends(require_roles("administrador"))
-    ],
+    dependencies=[Depends(require_roles("administrador"))],
 )
 def obtener_registro_admin(
     record_id: int,
@@ -412,10 +372,7 @@ def obtener_registro_admin(
     service = ActivitiesRecordService(db)
 
     try:
-        return service.obtener_registro_admin(
-            record_id
-        )
-
+        return service.obtener_registro_admin(record_id)
     except ValueError as error:
         convertir_error(error)
 
@@ -432,9 +389,7 @@ def revisar_registro_admin(
     record_id: int,
     data: ActivitiesRecordReviewCreate,
     db: Session = Depends(get_db),
-    administrador: User = Depends(
-        require_roles("administrador")
-    ),
+    administrador: User = Depends(require_roles("administrador")),
 ):
     service = ActivitiesRecordService(db)
 
@@ -444,7 +399,6 @@ def revisar_registro_admin(
             administrador.id,
             data,
         )
-
     except (
         ValueError,
         PermissionError,
@@ -456,9 +410,7 @@ def revisar_registro_admin(
 @router.get(
     "/admin/{record_id}/historial",
     response_model=list[ActivitiesRecordReviewResponse],
-    dependencies=[
-        Depends(require_roles("administrador"))
-    ],
+    dependencies=[Depends(require_roles("administrador"))],
 )
 def obtener_historial_admin(
     record_id: int,
@@ -467,19 +419,14 @@ def obtener_historial_admin(
     service = ActivitiesRecordService(db)
 
     try:
-        return service.obtener_historial(
-            record_id
-        )
-
+        return service.obtener_historial(record_id)
     except ValueError as error:
         convertir_error(error)
 
 
 @router.get(
     "/admin/{record_id}/evidencias/{evidence_id}/url",
-    dependencies=[
-        Depends(require_roles("administrador"))
-    ],
+    dependencies=[Depends(require_roles("administrador"))],
 )
 def obtener_url_evidencia_admin(
     record_id: int,
@@ -496,7 +443,6 @@ def obtener_url_evidencia_admin(
                 es_admin=True,
             )
         }
-
     except (
         ValueError,
         RuntimeError,
