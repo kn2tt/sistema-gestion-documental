@@ -216,7 +216,7 @@
 
                             <div class="col-md-4">
                                 <label for="fechaActividad" class="form-label">
-                                    Fecha de la actividad *
+                                    Fecha de la actividad
                                 </label>
 
                                 <input
@@ -229,7 +229,7 @@
 
                             <div class="col-md-4">
                                 <label for="horaInicio" class="form-label">
-                                    Hora de inicio *
+                                    Hora de inicio
                                 </label>
 
                                 <input
@@ -242,7 +242,7 @@
 
                             <div class="col-md-4">
                                 <label for="horaFin" class="form-label">
-                                    Hora de fin *
+                                    Hora de fin
                                 </label>
 
                                 <input
@@ -274,7 +274,7 @@
                         </div>
 
                         <label for="personalSelect" class="form-label">
-                            Personal *
+                            Personal
                         </label>
 
                         <select
@@ -312,7 +312,7 @@
 
                             <div class="col-md-6">
                                 <label for="clienteSelect" class="form-label">
-                                    Cliente *
+                                    Cliente
                                 </label>
 
                                 <select
@@ -357,7 +357,7 @@
                         </div>
 
                         <label for="tipoActividadSelect" class="form-label">
-                            Tipo de actividad *
+                            Tipo de actividad
                         </label>
 
                         <select
@@ -407,7 +407,7 @@
                         <div id="siteCatalogoContainer">
 
                             <label for="siteSelect" class="form-label">
-                                Site *
+                                Site
                             </label>
 
                             <select id="siteSelect" class="form-select" disabled>
@@ -436,7 +436,7 @@
 
                             <div class="col-md-4">
                                 <label for="siteCodigoManual" class="form-label">
-                                    Código *
+                                    Código
                                 </label>
 
                                 <input
@@ -448,7 +448,7 @@
 
                             <div class="col-md-8">
                                 <label for="siteNombreManual" class="form-label">
-                                    Nombre del site *
+                                    Nombre del site
                                 </label>
 
                                 <input
@@ -479,7 +479,7 @@
                         </div>
 
                         <label for="descripcion" class="form-label">
-                            Descripción específica de la actividad *
+                            Descripción específica de la actividad
                         </label>
 
                         <textarea
@@ -511,7 +511,8 @@
 
                         <div class="row g-3 align-items-end">
 
-                            <div class="col-lg-4">
+                            <!-- SELECTOR DEL CATÁLOGO -->
+                            <div class="col-lg-4" id="equipoCatalogoContainer">
                                 <label for="equipoSelect" class="form-label">
                                     Equipo
                                 </label>
@@ -521,6 +522,21 @@
                                 </select>
                             </div>
 
+                            <!-- NOMBRE MANUAL -->
+                            <div class="col-lg-4" id="equipoNombreManualContainer" hidden>
+                                <label for="equipoNombreManual" class="form-label">
+                                    Nombre del equipo
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="equipoNombreManual"
+                                    class="form-control"
+                                    placeholder="Escribe el nombre del equipo"
+                                >
+                            </div>
+
+                            <!-- PART NUMBER -->
                             <div class="col-lg-3">
                                 <label for="equipoPartNumber" class="form-label">
                                     Part Number
@@ -533,6 +549,7 @@
                                 >
                             </div>
 
+                            <!-- NÚMERO DE SERIE Y CHECKBOX -->
                             <div class="col-lg-3">
                                 <label for="equipoSerialNumber" class="form-label">
                                     Número de serie
@@ -540,11 +557,32 @@
 
                                 <input
                                     type="text"
-                                    id="equipoSerialNumber"
                                     class="form-control"
+                                    id="equipoSerialNumber"
+                                    placeholder="Ingrese el número de serie"
                                 >
+
+                                <div
+                                    id="equipoRequiereSerialContainer"
+                                    class="form-check mt-2"
+                                    hidden
+                                >
+                                    <input
+                                        class="form-check-input"
+                                        type="checkbox"
+                                        id="equipoRequiereSerialManual"
+                                    >
+
+                                    <label
+                                        class="form-check-label"
+                                        for="equipoRequiereSerialManual"
+                                    >
+                                        Requiere número de serie
+                                    </label>
+                                </div>
                             </div>
 
+                            <!-- BOTÓN AGREGAR -->
                             <div class="col-lg-2">
                                 <button
                                     type="button"
@@ -558,6 +596,7 @@
 
                         </div>
 
+                        <!-- OPCIONES DE REGISTRO MANUAL -->
                         <div class="form-check mt-3">
                             <input
                                 class="form-check-input"
@@ -568,34 +607,6 @@
                             <label class="form-check-label" for="equipoManual">
                                 Registrar equipo manualmente
                             </label>
-                        </div>
-
-                        <div id="equipoManualContainer" class="mt-3" hidden>
-                            <label for="equipoNombreManual" class="form-label">
-                                Nombre del equipo *
-                            </label>
-
-                            <input
-                                type="text"
-                                id="equipoNombreManual"
-                                class="form-control"
-                                placeholder="Escribe el nombre del equipo"
-                            >
-
-                            <div class="form-check mt-3">
-                                <input
-                                    class="form-check-input"
-                                    type="checkbox"
-                                    id="equipoRequiereSerialManual"
-                                >
-
-                                <label
-                                    class="form-check-label"
-                                    for="equipoRequiereSerialManual"
-                                >
-                                    Este equipo requiere número de serie
-                                </label>
-                            </div>
                         </div>
 
                         <div
@@ -773,7 +784,7 @@
 
                             <div class="col-md-6">
                                 <label for="avance" class="form-label">
-                                    Detallar el avance *
+                                    Detallar el avance
                                 </label>
 
                                 <textarea
@@ -785,7 +796,7 @@
 
                             <div class="col-md-6">
                                 <label for="pendientes" class="form-label">
-                                    Detallar los pendientes y su motivo *
+                                    Detallar los pendientes y su motivo
                                 </label>
 
                                 <textarea
@@ -966,6 +977,7 @@
 <script src="../../shared/js/activities-api.js"></script>
 <script src="../../shared/js/notificaciones.js"></script>
 <script src="../../shared/js/logout.js"></script>
+<script src="../../shared/js/campos-obligatorios.js"></script>
 
 <script src="js/registrar.js"></script>
 

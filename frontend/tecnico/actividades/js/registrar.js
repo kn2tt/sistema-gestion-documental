@@ -642,20 +642,28 @@
         const manual = $("equipoManual").checked;
         const equipoId = $("equipoSelect").value;
 
+        $("equipoRequiereSerialContainer").hidden = !manual;
+
         const equipo = equiposCatalogo.find(
             item => String(item.id) === equipoId
         );
 
+        // Alternar entre catálogo y registro manual.
+        $("equipoCatalogoContainer").hidden = manual;
+        $("equipoNombreManualContainer").hidden = !manual;
+
         $("equipoSelect").disabled = manual;
-        $("equipoManualContainer").hidden = !manual;
 
         $("equipoNombreManual").required = manual;
         $("equipoPartNumber").required = manual;
 
         if (manual) {
+            $("equipoSelect").value = "";
+
             $("equipoPartNumber").readOnly = false;
 
-            const requiereSerie = $("equipoRequiereSerialManual").checked;
+            const requiereSerie =
+                $("equipoRequiereSerialManual").checked;
 
             $("equipoSerialNumber").disabled = !requiereSerie;
             $("equipoSerialNumber").required = requiereSerie;
@@ -667,6 +675,7 @@
             return;
         }
 
+        // Limpiar datos manuales al regresar al catálogo.
         $("equipoNombreManual").value = "";
         $("equipoRequiereSerialManual").checked = false;
 
@@ -682,7 +691,10 @@
             return;
         }
 
-        $("equipoPartNumber").value = equipo.part_number || "";
+        // Completar información desde el catálogo.
+        $("equipoPartNumber").value =
+            equipo.part_number || "";
+
         $("equipoPartNumber").readOnly = true;
         $("equipoPartNumber").required = false;
 
