@@ -1,0 +1,570 @@
+/* =========================================================
+   REGISTRAR ACTIVIDAD
+   Adaptación visual al diseño de MIS ASIGNACIONES
+   ========================================================= */
+
+
+/* =========================================================
+   CONTENEDOR GENERAL
+   ========================================================= */
+
+.assignments-page.activities-page {
+    width: 100%;
+    max-width: 1700px;
+    min-height: calc(100vh - 72px);
+    margin: 0 auto;
+    padding: 30px;
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
+    color: #1e293b;
+}
+
+
+/* =========================================================
+   ENCABEZADO
+   Mismos tamaños y colores que MIS ASIGNACIONES
+   ========================================================= */
+
+.activities-page .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.activities-page .page-header h1 {
+    margin: 0 0 6px;
+    color: #172033;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: normal;
+}
+
+.activities-page .page-header p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   TARJETA PRINCIPAL DEL FORMULARIO
+   ========================================================= */
+
+.activities-page .activities-form-card {
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #e7eaf0;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+
+/* =========================================================
+   SECCIONES DEL FORMULARIO
+   ========================================================= */
+
+.activities-page .activities-section {
+    padding: 22px 24px;
+    border-bottom: 1px solid #eef0f3;
+    background: #ffffff;
+}
+
+.activities-page .activities-section:last-child {
+    border-bottom: 0;
+}
+
+.activities-page .activities-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.activities-page .activities-section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    background: #eaf2ff;
+    color: #2563eb;
+    font-size: 17px;
+}
+
+.activities-page .activities-section-heading h2 {
+    margin: 0 0 4px;
+    color: #172033;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.activities-page .activities-section-heading p {
+    margin: 0;
+    color: #7a8291;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   ETIQUETAS
+   ========================================================= */
+
+.activities-page .activities-section .form-label {
+    display: block;
+    margin-bottom: 7px;
+    color: #374151;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.activities-page .activities-section .form-check-label {
+    color: #596273;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.activities-page .activities-section .form-text {
+    display: block;
+    margin-top: 7px;
+    color: #8a92a0;
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+
+/* =========================================================
+   CAMPOS
+   ========================================================= */
+
+.activities-page .activities-section .form-control,
+.activities-page .activities-section .form-select {
+    min-height: 40px;
+    border: 1px solid #dfe3e8;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #374151;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    box-shadow: none;
+}
+
+.activities-page .activities-section textarea.form-control {
+    min-height: 95px;
+    padding: 11px 13px;
+    line-height: 1.5;
+    resize: vertical;
+}
+
+.activities-page .activities-section .form-control::placeholder {
+    color: #9ca3af;
+    opacity: 1;
+}
+
+.activities-page .activities-section .form-control:focus,
+.activities-page .activities-section .form-select:focus {
+    border-color: #93b4f8;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.07);
+}
+
+
+/* =========================================================
+   SELECTORES MÚLTIPLES
+   ========================================================= */
+
+.activities-page .activities-multiselect {
+    border-color: #dfe3e8;
+    border-radius: 8px;
+    font-family: inherit;
+}
+
+.activities-page .activities-multiselect-header {
+    min-height: 57px;
+    padding: 11px 13px;
+    background: #f8f9fb;
+    border-bottom-color: #eef0f3;
+}
+
+.activities-page .activities-multiselect-header strong {
+    color: #374151;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.activities-page .activities-multiselect-header span {
+    color: #8a92a0;
+    font-size: 11px;
+}
+
+.activities-page .activities-multiselect-clear {
+    color: #64748b;
+    font-family: inherit;
+    font-size: 11px;
+}
+
+.activities-page .activities-multiselect-clear:hover {
+    background: #eaf2ff;
+    color: #2563eb;
+}
+
+.activities-page .activities-multiselect-search {
+    padding: 10px 11px;
+    border-bottom-color: #eef0f3;
+}
+
+.activities-page .activities-multiselect-search .form-control {
+    min-height: 37px;
+    height: 37px;
+    border-color: #dfe3e8;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.activities-page .activities-multiselect-options {
+    max-height: 190px;
+    padding: 5px;
+}
+
+.activities-page .activities-multiselect-option {
+    min-height: 36px;
+    padding: 7px 9px;
+    border-radius: 6px;
+    color: #4b5563;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.activities-page .activities-multiselect-option:hover {
+    background: #f8f9fb;
+}
+
+.activities-page .activities-multiselect-option:has(input:checked) {
+    background: #eaf2ff;
+    color: #1d4ed8;
+}
+
+.activities-page .activities-multiselect-option input {
+    accent-color: #2563eb;
+}
+
+.activities-page .activities-multiselect-empty {
+    color: #8a92a0;
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   ELEMENTOS AGREGADOS
+   ========================================================= */
+
+.activities-page .activities-selected-list {
+    display: grid;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.activities-page .activities-selected-item {
+    padding: 12px 14px;
+    border: 1px solid #e7eaf0;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.activities-page .activities-selected-item strong {
+    color: #374151;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.activities-page .activities-selected-item span {
+    color: #7a8291;
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   OPCIONES DE ESTADO
+   ========================================================= */
+
+.activities-page .activities-radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.activities-page .activities-radio-option span {
+    min-height: 40px;
+    padding: 9px 14px;
+    border: 1px solid #dfe3e8;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #596273;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.activities-page .activities-radio-option input:checked + span {
+    border-color: #93b4f8;
+    background: #eaf2ff;
+    color: #1d4ed8;
+}
+
+
+/* =========================================================
+   EVIDENCIAS
+   ========================================================= */
+
+.activities-page .activities-file-list {
+    display: grid;
+    gap: 7px;
+    margin-top: 12px;
+}
+
+.activities-page .activities-file-item {
+    min-height: 39px;
+    padding: 9px 11px;
+    border: 1px solid #e7eaf0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #4b5563;
+    font-size: 12px;
+}
+
+.activities-page .activities-file-item > i {
+    color: #2563eb;
+}
+
+.activities-page .activities-existing-note {
+    color: #64748b;
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   OBSERVACIONES
+   ========================================================= */
+
+.activities-page .activities-observation {
+    margin-bottom: 20px;
+    padding: 15px 17px;
+    border: 1px solid #fed7aa;
+    border-radius: 9px;
+    background: #fff7ed;
+}
+
+.activities-page .activities-observation strong {
+    color: #9a3412;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.activities-page .activities-observation p {
+    color: #7c2d12;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   BOTONES
+   ========================================================= */
+
+.activities-page .activities-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 17px 24px;
+    border-top: 1px solid #eef0f3;
+    background: #f8f9fb;
+}
+
+.activities-page .activities-form-footer .btn {
+    min-height: 40px;
+    padding: 9px 17px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.activities-page .activities-form-footer .btn-primary {
+    border-color: #2563eb;
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.activities-page .activities-form-footer .btn-primary:hover {
+    border-color: #1d4ed8;
+    background: #1d4ed8;
+}
+
+.activities-page .activities-form-footer .btn-light {
+    border: 1px solid #dfe3e8;
+    background: #ffffff;
+    color: #475569;
+}
+
+.activities-page .activities-form-footer .btn-light:hover {
+    background: #f1f5f9;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 992px) {
+    .assignments-page.activities-page {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 768px) {
+    .assignments-page.activities-page {
+        padding: 22px 18px;
+    }
+
+    .activities-page .page-header {
+        margin-bottom: 21px;
+    }
+
+    .activities-page .activities-section {
+        padding: 19px 17px;
+    }
+
+    .activities-page .activities-form-footer {
+        padding: 15px 17px;
+    }
+}
+
+@media (max-width: 576px) {
+    .assignments-page.activities-page {
+        padding: 18px 13px;
+    }
+
+    .activities-page .page-header h1 {
+        font-size: 23px;
+    }
+
+    .activities-page .page-header p {
+        font-size: 13px;
+    }
+
+    .activities-page .activities-section {
+        padding: 17px 14px;
+    }
+
+    .activities-page .activities-section-heading {
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 17px;
+    }
+
+    .activities-page .activities-section-icon {
+        flex-basis: 34px;
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+    }
+
+    .activities-page .activities-form-footer {
+        flex-direction: column-reverse;
+        padding: 14px;
+    }
+
+    .activities-page .activities-form-footer .btn {
+        width: 100%;
+    }
+
+    .activities-page .activities-multiselect-options {
+        max-height: 165px;
+    }
+}
+
+/* =========================================
+   BOTONES AGREGAR - EQUIPOS Y MATERIALES
+========================================= */
+
+.activities-page #btnAgregarEquipo,
+.activities-page #btnAgregarMaterial {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 16px;
+
+    border: 1px solid #2563eb;
+    border-radius: 7px;
+
+    background-color: #2563eb;
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    white-space: nowrap;
+    box-shadow: none;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.activities-page #btnAgregarEquipo i,
+.activities-page #btnAgregarMaterial i {
+    font-size: 13px;
+    line-height: 1;
+}
+
+.activities-page #btnAgregarEquipo:hover,
+.activities-page #btnAgregarMaterial:hover {
+    background-color: #1d4ed8;
+    border-color: #1d4ed8;
+    color: #ffffff;
+}
+
+.activities-page #btnAgregarEquipo:focus-visible,
+.activities-page #btnAgregarMaterial:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+.activities-page #btnAgregarEquipo:active,
+.activities-page #btnAgregarMaterial:active {
+    background-color: #1e40af;
+    border-color: #1e40af;
+    transform: translateY(1px);
+}
+
+.activities-page #btnAgregarEquipo:disabled,
+.activities-page #btnAgregarMaterial:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}

@@ -3,10 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Registrar actividad | Gestión Documental</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet"
+    >
 
     <link rel="stylesheet" href="../../shared/css/skeleton.css">
     <link rel="stylesheet" href="../../administrador/css/dashboard.css">
@@ -14,15 +22,27 @@
     <link rel="stylesheet" href="../../shared/css/notificaciones.css">
     <link rel="stylesheet" href="../../shared/css/logout.css">
     <link rel="stylesheet" href="css/actividades.css">
+
+    <!-- Ajustes visuales propios de Registrar actividad -->
+    <link rel="stylesheet" href="css/registrar.css">
 </head>
+
 <body>
 
-<div id="notificationContainer" class="notification-container" aria-live="polite"></div>
+<div id="notificationContainer"
+     class="notification-container"
+     aria-live="polite"></div>
 
 <div class="app-layout">
+
+    <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
+
         <div class="sidebar-brand">
-            <div class="sidebar-brand-icon"><i class="bi bi-folder2-open"></i></div>
+            <div class="sidebar-brand-icon">
+                <i class="bi bi-folder2-open"></i>
+            </div>
+
             <div>
                 <strong>Gestión Documental</strong>
                 <span>Plataforma empresarial</span>
@@ -30,14 +50,19 @@
         </div>
 
         <nav class="sidebar-nav">
-            <div class="nav-section-title">PRINCIPAL</div>
+
+            <div class="nav-section-title">
+                PRINCIPAL
+            </div>
 
             <a href="../asignaciones.html" class="nav-item">
                 <i class="bi bi-clipboard-check"></i>
                 <span>Mis asignaciones</span>
             </a>
 
-            <div class="nav-section-title nav-section-space">REGISTRO DE ACTIVIDADES</div>
+            <div class="nav-section-title nav-section-space">
+                REGISTRO DE ACTIVIDADES
+            </div>
 
             <a href="registrar.html" class="nav-item active">
                 <i class="bi bi-plus-circle"></i>
@@ -48,363 +73,786 @@
                 <i class="bi bi-list-check"></i>
                 <span>Mis registros</span>
             </a>
+
         </nav>
 
         <div class="sidebar-footer">
             <div class="sidebar-user">
-                <div class="user-avatar" id="sidebarUserAvatar">T</div>
+
+                <div class="user-avatar" id="sidebarUserAvatar">
+                    T
+                </div>
+
                 <div class="user-info">
                     <strong id="sidebarUserName">Técnico</strong>
                     <span id="sidebarUserEmail">Usuario del sistema</span>
                 </div>
-                <button type="button" class="sidebar-logout-button"
-                        id="logoutButton" title="Cerrar sesión"
-                        data-api-url="http://127.0.0.1:8000"
-                        data-login-url="../../index.html">
+
+                <button
+                    type="button"
+                    class="sidebar-logout-button"
+                    id="logoutButton"
+                    title="Cerrar sesión"
+                    data-api-url="http://127.0.0.1:8000"
+                    data-login-url="../../index.html"
+                >
                     <i class="bi bi-box-arrow-right"></i>
                 </button>
+
             </div>
         </div>
+
     </aside>
 
+
+    <!-- CONTENIDO PRINCIPAL -->
     <main class="main-content">
+
+        <!-- TOPBAR -->
         <header class="topbar">
+
             <div class="topbar-left">
-                <button type="button" class="mobile-menu-button" id="mobileMenuButton">
+
+                <button
+                    type="button"
+                    class="mobile-menu-button"
+                    id="mobileMenuButton"
+                    aria-label="Abrir menú"
+                >
                     <i class="bi bi-list"></i>
                 </button>
+
                 <div class="breadcrumb-area">
-                    <span class="breadcrumb-section">Registro de Actividades</span>
+                    <span class="breadcrumb-section">
+                        Registro de Actividades
+                    </span>
+
                     <i class="bi bi-chevron-right"></i>
-                    <strong id="breadcrumbTitle">Registrar actividad</strong>
+
+                    <strong id="breadcrumbTitle">
+                        Registrar actividad
+                    </strong>
                 </div>
+
             </div>
 
             <div class="topbar-right">
+
                 <div class="topbar-divider"></div>
+
                 <div class="topbar-user">
-                    <div class="topbar-avatar" id="topbarUserAvatar">T</div>
+
+                    <div class="topbar-avatar" id="topbarUserAvatar">
+                        T
+                    </div>
+
                     <div class="topbar-user-info">
                         <strong id="topbarUserName">Técnico</strong>
                         <span>Técnico de campo</span>
                     </div>
+
                 </div>
+
             </div>
+
         </header>
 
-        <section class="admin-page activities-page">
+
+        <!-- PÁGINA -->
+        <section class="assignments-page activities-page">
+
             <div class="page-header">
                 <div>
-                    <h1 id="pageTitle">Registrar actividad</h1>
+                    <h1 id="pageTitle">
+                        Registrar actividad
+                    </h1>
+
                     <p id="pageDescription">
                         Completa la información del trabajo realizado y adjunta sus evidencias fotográficas.
                     </p>
                 </div>
             </div>
 
-            <div id="observacionContainer" class="activities-observation" hidden>
+
+            <!-- OBSERVACIÓN -->
+            <div
+                id="observacionContainer"
+                class="activities-observation"
+                hidden
+            >
                 <div class="activities-observation-icon">
                     <i class="bi bi-exclamation-circle"></i>
                 </div>
+
                 <div>
                     <strong>Este registro requiere correcciones</strong>
                     <p id="observacionTexto"></p>
                 </div>
             </div>
 
-            <form id="actividadForm" novalidate>
-                <div class="configuration-card activities-form-card">
 
+            <!-- FORMULARIO -->
+            <form id="actividadForm" novalidate>
+
+                <div class="activities-form-card">
+
+                    <!-- INFORMACIÓN GENERAL -->
                     <div class="activities-section">
+
                         <div class="activities-section-heading">
-                            <span class="activities-section-icon"><i class="bi bi-calendar3"></i></span>
+                            <span class="activities-section-icon">
+                                <i class="bi bi-calendar3"></i>
+                            </span>
+
                             <div>
                                 <h2>Información general</h2>
-                                <p>Indica la fecha y el horario de ejecución.</p>
+                                <p>
+                                    Indica la fecha y el horario de ejecución.
+                                </p>
                             </div>
                         </div>
 
                         <div class="row g-3">
+
                             <div class="col-md-4">
-                                <label for="fechaActividad" class="form-label">Fecha de la actividad *</label>
-                                <input type="date" id="fechaActividad" class="form-control" required>
+                                <label for="fechaActividad" class="form-label">
+                                    Fecha de la actividad *
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="fechaActividad"
+                                    class="form-control"
+                                    required
+                                >
                             </div>
+
                             <div class="col-md-4">
-                                <label for="horaInicio" class="form-label">Hora de inicio *</label>
-                                <input type="time" id="horaInicio" class="form-control" required>
+                                <label for="horaInicio" class="form-label">
+                                    Hora de inicio *
+                                </label>
+
+                                <input
+                                    type="time"
+                                    id="horaInicio"
+                                    class="form-control"
+                                    required
+                                >
                             </div>
+
                             <div class="col-md-4">
-                                <label for="horaFin" class="form-label">Hora de fin *</label>
-                                <input type="time" id="horaFin" class="form-control" required>
+                                <label for="horaFin" class="form-label">
+                                    Hora de fin *
+                                </label>
+
+                                <input
+                                    type="time"
+                                    id="horaFin"
+                                    class="form-control"
+                                    required
+                                >
                             </div>
+
                         </div>
                     </div>
 
+
+                    <!-- PERSONAL -->
                     <div class="activities-section">
+
                         <div class="activities-section-heading">
-                            <span class="activities-section-icon"><i class="bi bi-people"></i></span>
+                            <span class="activities-section-icon">
+                                <i class="bi bi-people"></i>
+                            </span>
+
                             <div>
                                 <h2>Personal participante</h2>
-                                <p>Selecciona al personal que participó en la actividad.</p>
+                                <p>
+                                    Selecciona al personal que participó en la actividad.
+                                </p>
                             </div>
                         </div>
 
-                        <label for="personalSelect" class="form-label">Personal *</label>
-                        <select id="personalSelect" class="form-select" multiple size="5" required></select>
-                        <small class="form-text">Puedes seleccionar varias personas manteniendo presionada la tecla Ctrl.</small>
+                        <label for="personalSelect" class="form-label">
+                            Personal *
+                        </label>
+
+                        <select
+                            id="personalSelect"
+                            class="form-select"
+                            multiple
+                            size="5"
+                            required
+                        ></select>
+
+                        <small class="form-text">
+                            Puedes buscar y seleccionar a varias personas.
+                        </small>
+
                     </div>
 
+
+                    <!-- CLIENTE Y PROYECTO -->
                     <div class="activities-section">
+
                         <div class="activities-section-heading">
-                            <span class="activities-section-icon"><i class="bi bi-building"></i></span>
+                            <span class="activities-section-icon">
+                                <i class="bi bi-building"></i>
+                            </span>
+
                             <div>
                                 <h2>Cliente y proyecto</h2>
-                                <p>Selecciona el cliente y el proyecto relacionado.</p>
+                                <p>
+                                    Selecciona el cliente y el proyecto relacionado.
+                                </p>
                             </div>
                         </div>
 
                         <div class="row g-3">
+
                             <div class="col-md-6">
-                                <label for="clienteSelect" class="form-label">Cliente *</label>
-                                <select id="clienteSelect" class="form-select" required>
-                                    <option value="">Seleccionar cliente</option>
+                                <label for="clienteSelect" class="form-label">
+                                    Cliente *
+                                </label>
+
+                                <select
+                                    id="clienteSelect"
+                                    class="form-select"
+                                    required
+                                >
+                                    <option value="">
+                                        Seleccionar cliente
+                                    </option>
                                 </select>
                             </div>
+
                             <div class="col-md-6" id="proyectoContainer">
-                                <label for="proyectoSelect" class="form-label">Proyecto</label>
-                                <select id="proyectoSelect" class="form-select">
-                                    <option value="">Seleccionar proyecto</option>
+                                <label for="proyectoSelect" class="form-label">
+                                    Proyecto
+                                </label>
+
+                                <select
+                                    id="proyectoSelect"
+                                    class="form-select"
+                                >
+                                    <option value="">
+                                        Seleccionar proyecto
+                                    </option>
                                 </select>
                             </div>
+
                         </div>
                     </div>
 
+
+                    <!-- ACTIVIDAD -->
                     <div class="activities-section">
+
                         <div class="activities-section-heading">
-                            <span class="activities-section-icon"><i class="bi bi-list-task"></i></span>
+                            <span class="activities-section-icon">
+                                <i class="bi bi-list-task"></i>
+                            </span>
+
                             <div>
                                 <h2>Actividad realizada</h2>
-                                <p>Selecciona uno o más tipos de actividad.</p>
+                                <p>
+                                    Selecciona uno o más tipos de actividad.
+                                </p>
                             </div>
                         </div>
 
-                        <label for="tipoActividadSelect" class="form-label">Tipo de actividad *</label>
-                        <select id="tipoActividadSelect" class="form-select" multiple size="5" required></select>
-                        <small class="form-text">Puedes seleccionar varias opciones con Ctrl.</small>
+                        <label for="tipoActividadSelect" class="form-label">
+                            Tipo de actividad *
+                        </label>
+
+                        <select
+                            id="tipoActividadSelect"
+                            class="form-select"
+                            multiple
+                            size="5"
+                            required
+                        ></select>
+
+                        <small class="form-text">
+                            Puedes buscar y seleccionar varios tipos de actividad.
+                        </small>
 
                         <div class="mt-3">
-                            <label for="actividadOtro" class="form-label">Otra actividad (opcional)</label>
-                            <input type="text" id="actividadOtro" class="form-control"
-                                   placeholder="Especifica otra actividad si corresponde">
+                            <label for="actividadOtro" class="form-label">
+                                Otra actividad (opcional)
+                            </label>
+
+                            <input
+                                type="text"
+                                id="actividadOtro"
+                                class="form-control"
+                                placeholder="Especifica otra actividad si corresponde"
+                            >
                         </div>
+
                     </div>
 
+
+                    <!-- SITE -->
                     <div class="activities-section">
+
                         <div class="activities-section-heading">
-                            <span class="activities-section-icon"><i class="bi bi-geo-alt"></i></span>
+                            <span class="activities-section-icon">
+                                <i class="bi bi-geo-alt"></i>
+                            </span>
+
                             <div>
                                 <h2>Lugar / Site</h2>
-                                <p>Selecciona el site donde se realizó el trabajo.</p>
+                                <p>
+                                    Selecciona el site donde se realizó el trabajo.
+                                </p>
                             </div>
                         </div>
 
                         <div id="siteCatalogoContainer">
-                            <label for="siteSelect" class="form-label">Site *</label>
-                            <select id="siteSelect" class="form-select">
-                                <option value="">Primero selecciona un cliente</option>
+
+                            <label for="siteSelect" class="form-label">
+                                Site *
+                            </label>
+
+                            <select
+                                id="siteSelect"
+                                class="form-select"
+                            >
+                                <option value="">
+                                    Primero selecciona un cliente
+                                </option>
                             </select>
+
                         </div>
 
                         <div class="form-check mt-3">
-                            <input class="form-check-input" type="checkbox" id="siteManual">
+                            <input
+                                class="form-check-input"
+                                type="checkbox"
+                                id="siteManual"
+                            >
+
                             <label class="form-check-label" for="siteManual">
                                 Registrar un site manualmente
                             </label>
                         </div>
 
-                        <div id="siteManualContainer" class="row g-3 mt-1" hidden>
+                        <div
+                            id="siteManualContainer"
+                            class="row g-3 mt-1"
+                            hidden
+                        >
+
                             <div class="col-md-4">
-                                <label for="siteCodigoManual" class="form-label">Código *</label>
-                                <input type="text" id="siteCodigoManual" class="form-control">
+                                <label for="siteCodigoManual" class="form-label">
+                                    Código *
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="siteCodigoManual"
+                                    class="form-control"
+                                >
                             </div>
+
                             <div class="col-md-8">
-                                <label for="siteNombreManual" class="form-label">Nombre del site *</label>
-                                <input type="text" id="siteNombreManual" class="form-control">
+                                <label for="siteNombreManual" class="form-label">
+                                    Nombre del site *
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="siteNombreManual"
+                                    class="form-control"
+                                >
                             </div>
+
                         </div>
                     </div>
 
+
+                    <!-- DESCRIPCIÓN -->
                     <div class="activities-section">
+
                         <div class="activities-section-heading">
-                            <span class="activities-section-icon"><i class="bi bi-card-text"></i></span>
+                            <span class="activities-section-icon">
+                                <i class="bi bi-card-text"></i>
+                            </span>
+
                             <div>
                                 <h2>Descripción del trabajo</h2>
-                                <p>Describe las labores realizadas durante la jornada.</p>
+                                <p>
+                                    Describe las labores realizadas durante la jornada.
+                                </p>
                             </div>
                         </div>
 
-                        <label for="descripcion" class="form-label">Descripción específica de la actividad *</label>
-                        <textarea id="descripcion" class="form-control" rows="4"
-                                  placeholder="Describe detalladamente el trabajo realizado..." required></textarea>
+                        <label for="descripcion" class="form-label">
+                            Descripción específica de la actividad *
+                        </label>
+
+                        <textarea
+                            id="descripcion"
+                            class="form-control"
+                            rows="4"
+                            placeholder="Describe detalladamente el trabajo realizado..."
+                            required
+                        ></textarea>
+
                     </div>
 
+
+                    <!-- EQUIPOS -->
                     <div class="activities-section">
+
                         <div class="activities-section-heading">
-                            <span class="activities-section-icon"><i class="bi bi-tools"></i></span>
+                            <span class="activities-section-icon">
+                                <i class="bi bi-tools"></i>
+                            </span>
+
                             <div>
                                 <h2>Equipos utilizados</h2>
-                                <p>Registra los equipos empleados durante la actividad.</p>
+                                <p>
+                                    Registra los equipos empleados durante la actividad.
+                                </p>
                             </div>
                         </div>
 
                         <div class="row g-3 align-items-end">
+
                             <div class="col-lg-4">
-                                <label for="equipoSelect" class="form-label">Equipo</label>
+                                <label for="equipoSelect" class="form-label">
+                                    Equipo
+                                </label>
+
                                 <select id="equipoSelect" class="form-select">
                                     <option value="">Seleccionar equipo</option>
                                 </select>
                             </div>
+
                             <div class="col-lg-3">
-                                <label for="equipoPartNumber" class="form-label">Part Number</label>
-                                <input type="text" id="equipoPartNumber" class="form-control">
+                                <label for="equipoPartNumber" class="form-label">
+                                    Part Number
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="equipoPartNumber"
+                                    class="form-control"
+                                >
                             </div>
+
                             <div class="col-lg-3">
-                                <label for="equipoSerialNumber" class="form-label">Número de serie</label>
-                                <input type="text" id="equipoSerialNumber" class="form-control">
+                                <label for="equipoSerialNumber" class="form-label">
+                                    Número de serie
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="equipoSerialNumber"
+                                    class="form-control"
+                                >
                             </div>
+
                             <div class="col-lg-2">
-                                <button type="button" id="btnAgregarEquipo" class="btn btn-outline-primary w-100">
-                                    <i class="bi bi-plus-lg"></i> Agregar
+                                <button
+                                    type="button"
+                                    id="btnAgregarEquipo"
+                                    class="btn btn-outline-primary w-100"
+                                >
+                                    <i class="bi bi-plus-lg"></i>
+                                    Agregar
                                 </button>
                             </div>
+
                         </div>
 
                         <div class="form-check mt-3">
-                            <input class="form-check-input" type="checkbox" id="equipoManual">
+                            <input
+                                class="form-check-input"
+                                type="checkbox"
+                                id="equipoManual"
+                            >
+
                             <label class="form-check-label" for="equipoManual">
                                 Registrar equipo manualmente
                             </label>
                         </div>
 
                         <div id="equipoManualContainer" class="mt-3" hidden>
-                            <label for="equipoNombreManual" class="form-label">Nombre del equipo *</label>
-                            <input type="text" id="equipoNombreManual" class="form-control"
-                                placeholder="Escribe el nombre del equipo">
+                            <label for="equipoNombreManual" class="form-label">
+                                Nombre del equipo *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="equipoNombreManual"
+                                class="form-control"
+                                placeholder="Escribe el nombre del equipo"
+                            >
                         </div>
 
-                        <div id="equiposLista" class="activities-selected-list"></div>
+                        <div
+                            id="equiposLista"
+                            class="activities-selected-list"
+                        ></div>
+
                     </div>
 
+
+                    <!-- MATERIALES -->
                     <div class="activities-section">
+
                         <div class="activities-section-heading">
-                            <span class="activities-section-icon"><i class="bi bi-box-seam"></i></span>
+                            <span class="activities-section-icon">
+                                <i class="bi bi-box-seam"></i>
+                            </span>
+
                             <div>
                                 <h2>Materiales utilizados</h2>
-                                <p>Agrega los materiales empleados y sus cantidades.</p>
+                                <p>
+                                    Agrega los materiales empleados y sus cantidades.
+                                </p>
                             </div>
                         </div>
 
                         <div class="row g-3 align-items-end">
+
                             <div class="col-lg-4">
-                                <label for="materialSelect" class="form-label">Material</label>
+                                <label for="materialSelect" class="form-label">
+                                    Material
+                                </label>
+
                                 <select id="materialSelect" class="form-select">
                                     <option value="">Seleccionar material</option>
                                 </select>
                             </div>
+
                             <div class="col-lg-2">
-                                <label for="materialTipo" class="form-label">Tipo / especificación</label>
-                                <input type="text" id="materialTipo" class="form-control">
+                                <label for="materialTipo" class="form-label">
+                                    Tipo / especificación
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="materialTipo"
+                                    class="form-control"
+                                >
                             </div>
+
                             <div class="col-lg-2">
-                                <label for="materialMedida" class="form-label">Unidad</label>
-                                <input type="text" id="materialMedida" class="form-control">
+                                <label for="materialMedida" class="form-label">
+                                    Unidad
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="materialMedida"
+                                    class="form-control"
+                                >
                             </div>
+
                             <div class="col-lg-2">
-                                <label for="materialCantidad" class="form-label">Cantidad</label>
-                                <input type="number" id="materialCantidad" class="form-control" min="0.01" step="0.01">
+                                <label for="materialCantidad" class="form-label">
+                                    Cantidad
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="materialCantidad"
+                                    class="form-control"
+                                    min="0.01"
+                                    step="0.01"
+                                >
                             </div>
+
                             <div class="col-lg-2">
-                                <button type="button" id="btnAgregarMaterial" class="btn btn-outline-primary w-100">
-                                    <i class="bi bi-plus-lg"></i> Agregar
+                                <button
+                                    type="button"
+                                    id="btnAgregarMaterial"
+                                    class="btn btn-outline-primary w-100"
+                                >
+                                    <i class="bi bi-plus-lg"></i>
+                                    Agregar
                                 </button>
                             </div>
+
                         </div>
 
-                        <div class="activities-selected-list" id="materialesLista"></div>
+                        <div
+                            class="activities-selected-list"
+                            id="materialesLista"
+                        ></div>
+
                     </div>
 
+
+                    <!-- ESTADO -->
                     <div class="activities-section">
+
                         <div class="activities-section-heading">
-                            <span class="activities-section-icon"><i class="bi bi-check2-circle"></i></span>
+                            <span class="activities-section-icon">
+                                <i class="bi bi-check2-circle"></i>
+                            </span>
+
                             <div>
                                 <h2>Estado de la actividad</h2>
-                                <p>Indica si el trabajo quedó culminado.</p>
+                                <p>
+                                    Indica si el trabajo quedó culminado.
+                                </p>
                             </div>
                         </div>
 
                         <div class="activities-radio-group">
+
                             <label class="activities-radio-option">
-                                <input type="radio" name="culminado" value="si">
-                                <span><i class="bi bi-check-circle"></i> Sí, culminada</span>
+                                <input
+                                    type="radio"
+                                    name="culminado"
+                                    value="si"
+                                >
+
+                                <span>
+                                    <i class="bi bi-check-circle"></i>
+                                    Sí, culminada
+                                </span>
                             </label>
+
                             <label class="activities-radio-option">
-                                <input type="radio" name="culminado" value="no">
-                                <span><i class="bi bi-clock-history"></i> No, pendiente</span>
+                                <input
+                                    type="radio"
+                                    name="culminado"
+                                    value="no"
+                                >
+
+                                <span>
+                                    <i class="bi bi-clock-history"></i>
+                                    No, pendiente
+                                </span>
                             </label>
+
                         </div>
 
                         <div id="avanceSection" class="row g-3 mt-2" hidden>
+
                             <div class="col-md-6">
-                                <label for="avance" class="form-label">Detallar el avance *</label>
-                                <textarea id="avance" class="form-control" rows="3"></textarea>
+                                <label for="avance" class="form-label">
+                                    Detallar el avance *
+                                </label>
+
+                                <textarea
+                                    id="avance"
+                                    class="form-control"
+                                    rows="3"
+                                ></textarea>
                             </div>
+
                             <div class="col-md-6">
-                                <label for="pendientes" class="form-label">Detallar los pendientes y su motivo *</label>
-                                <textarea id="pendientes" class="form-control" rows="3"></textarea>
+                                <label for="pendientes" class="form-label">
+                                    Detallar los pendientes y su motivo *
+                                </label>
+
+                                <textarea
+                                    id="pendientes"
+                                    class="form-control"
+                                    rows="3"
+                                ></textarea>
                             </div>
+
                         </div>
+
                     </div>
 
+
+                    <!-- EVIDENCIAS -->
                     <div class="activities-section">
+
                         <div class="activities-section-heading">
-                            <span class="activities-section-icon"><i class="bi bi-camera"></i></span>
+                            <span class="activities-section-icon">
+                                <i class="bi bi-camera"></i>
+                            </span>
+
                             <div>
                                 <h2>Evidencias fotográficas</h2>
-                                <p>Adjunta fotografías JPG, PNG o WEBP. Máximo 20 archivos de 10 MB cada uno.</p>
+                                <p>
+                                    Adjunta fotografías JPG, PNG o WEBP.
+                                    Máximo 20 archivos de 10 MB cada uno.
+                                </p>
                             </div>
                         </div>
 
-                        <label for="evidencias" class="form-label">Fotografías</label>
-                        <input type="file" id="evidencias" class="form-control"
-                               accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
-                               multiple>
-                        <div id="evidenciasExistentes" class="activities-existing-evidence"></div>
-                        <div id="evidenciasSeleccionadas" class="activities-file-list"></div>
+                        <label for="evidencias" class="form-label">
+                            Fotografías
+                        </label>
+
+                        <input
+                            type="file"
+                            id="evidencias"
+                            class="form-control"
+                            accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                            multiple
+                        >
+
+                        <div
+                            id="evidenciasExistentes"
+                            class="activities-existing-evidence"
+                        ></div>
+
+                        <div
+                            id="evidenciasSeleccionadas"
+                            class="activities-file-list"
+                        ></div>
+
                     </div>
 
+
+                    <!-- BOTONES -->
                     <div class="activities-form-footer">
-                        <a href="mis-registros.html" class="btn btn-light">Cancelar</a>
-                        <button type="submit" id="btnGuardarActividad" class="btn btn-primary">
+
+                        <a href="mis-registros.html" class="btn btn-light">
+                            Cancelar
+                        </a>
+
+                        <button
+                            type="submit"
+                            id="btnGuardarActividad"
+                            class="btn btn-primary"
+                        >
                             <i class="bi bi-send"></i>
-                            <span id="btnGuardarTexto">Enviar actividad</span>
+
+                            <span id="btnGuardarTexto">
+                                Enviar actividad
+                            </span>
                         </button>
+
                     </div>
+
                 </div>
             </form>
+
         </section>
+
     </main>
+
 </div>
 
+
+<!-- SCRIPTS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
 <script src="../../shared/js/activities-api.js"></script>
 <script src="../../shared/js/notificaciones.js"></script>
 <script src="../../shared/js/logout.js"></script>
+
 <script src="js/registrar.js"></script>
 
 <script>
     const sidebar = document.getElementById("sidebar");
     const overlay = document.createElement("div");
+
     overlay.className = "sidebar-overlay";
+
     document.querySelector(".app-layout").appendChild(overlay);
 
     document.getElementById("mobileMenuButton").addEventListener("click", () => {
@@ -417,5 +865,6 @@
         overlay.classList.remove("show");
     });
 </script>
+
 </body>
 </html>
