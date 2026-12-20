@@ -624,7 +624,7 @@
 
                         <div class="row g-3 align-items-end">
 
-                            <div class="col-lg-4">
+                            <div class="col-lg-4" id="materialCatalogoContainer">
                                 <label for="materialSelect" class="form-label">
                                     Material
                                 </label>
@@ -632,6 +632,19 @@
                                 <select id="materialSelect" class="form-select">
                                     <option value="">Seleccionar material</option>
                                 </select>
+                            </div>
+
+                            <div class="col-lg-4" id="materialNombreManualContainer" hidden>
+                                <label for="materialNombreManual" class="form-label">
+                                    Nombre del material
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="materialNombreManual"
+                                    class="form-control"
+                                    placeholder="Escribe el nombre del material"
+                                >
                             </div>
 
                             <div class="col-lg-2">
@@ -643,6 +656,7 @@
                                     type="text"
                                     id="materialTipo"
                                     class="form-control"
+                                    readonly
                                 >
                             </div>
 
@@ -655,6 +669,7 @@
                                     type="text"
                                     id="materialMedida"
                                     class="form-control"
+                                    readonly
                                 >
                             </div>
 
@@ -684,6 +699,21 @@
                             </div>
 
                         </div>
+
+                        <div class="form-check mt-3">
+                            <input
+                                class="form-check-input"
+                                type="checkbox"
+                                id="materialManual"
+                            >
+
+                            <label class="form-check-label" for="materialManual">
+                                Registrar material manualmente
+                            </label>
+                        </div>
+
+                        </div>
+
 
                         <div
                             class="activities-selected-list"

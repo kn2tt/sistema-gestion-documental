@@ -794,19 +794,84 @@
         `).join("");
     }
 
+    function actualizarCamposMaterial() {
+        const manual = $("materialManual").checked;
+
+        const materialId = $("materialSelect").value;
+
+        const material = materialesCatalogo.find(
+            item => String(item.id) === materialId
+        );
+
+        $("materialCatalogoContainer").hidden = manual;
+        $("materialNombreManualContainer").hidden = !manual;
+
+        $("materialSelect").disabled = manual;
+
+        $("materialNombreManual").required = manual;
+
+        $("materialTipo").readOnly = !manual;
+        $("materialMedida").readOnly = !manual;
+
+        if (manual) {
+            $("materialSelect").value = "";
+            $("materialTipo").readOnly = false;
+            $("materialMedida").readOnly = false;
+            return;
+        }
+
+        $("materialNombreManual").value = "";
+
+        $("materialTipo").value =
+            material?.tipo_especificacion || "";
+
+        $("materialMedida").value =
+            material?.unidad_medida || "";
+
+        $("materialTipo").readOnly = true;
+        $("materialMedida").readOnly = true;
+    }
+
+    function limpiarCamposMaterial() {
+        $("materialSelect").value = "";
+        $("materialNombreManual").value = "";
+        $("materialTipo").value = "";
+        $("materialMedida").value = "";
+        $("materialCantidad").value = "";
+
+        $("materialManual").checked = false;
+
+        actualizarCamposMaterial();
+    }
+
     function agregarMaterial() {
+        const manual = $("materialManual").checked;
+
         const id = $("materialSelect").value;
 
         const material = materialesCatalogo.find(
             item => String(item.id) === id
         );
 
-        if (!material) {
+        if (!manual && !material) {
             notificar("Selecciona un material.", "warning");
             return;
         }
 
+        const nombre = manual
+            ? $("materialNombreManual").value.trim()
+            : material.nombre;
+
+        const tipo = $("materialTipo").value.trim();
+
+        const medida = $("materialMedida").value.trim();
+
         const cantidad = Number($("materialCantidad").value);
+
+        if (!nombre) {
+            notificar("Ingresa el nombre del material.", "warning");
+            return;
+        }
 
         if (!Number.isFinite(cantidad) || cantidad <= 0) {
             notificar(
@@ -817,23 +882,16 @@
         }
 
         materialesSeleccionados.push({
-            nombre: material.nombre,
-            tipo: $("materialTipo").value.trim()
-                || material.tipo_especificacion
-                || "",
-            medida: $("materialMedida").value.trim()
-                || material.unidad_medida
-                || "",
+            nombre,
+            tipo,
+            medida,
             cantidad
         });
 
-        $("materialSelect").value = "";
-        $("materialTipo").value = "";
-        $("materialMedida").value = "";
-        $("materialCantidad").value = "";
-
+        limpiarCamposMaterial();
         renderizarMateriales();
     }
+
 
     // =====================================================
     // DATOS DEL FORMULARIO
@@ -1422,19 +1480,15 @@
         actualizarCamposEquipo
     );
 
-    $("materialSelect").addEventListener("change", () => {
-        const material = materialesCatalogo.find(
-            item => String(item.id) === $("materialSelect").value
-        );
+    $("materialSelect").addEventListener(
+        "change",
+        actualizarCamposMaterial
+    );
 
-        if (material) {
-            $("materialTipo").value =
-                material.tipo_especificacion || "";
-
-            $("materialMedida").value =
-                material.unidad_medida || "";
-        }
-    });
+    $("materialManual").addEventListener(
+        "change",
+        actualizarCamposMaterial
+    );
 
     $("btnAgregarEquipo").addEventListener("click", agregarEquipo);
 
@@ -1551,6 +1605,7 @@
             }
 
             actualizarCamposEquipo();
+            actualizarCamposMaterial();
             actualizarVistaSiteManual();
             actualizarVistaAvance();
             actualizarTodosLosSelectoresMultiples();
