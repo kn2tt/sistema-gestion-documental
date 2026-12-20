@@ -19,6 +19,7 @@
     let materialesSeleccionados = [];
     let registroActual = null;
     let evidenciasActivasActuales = 0;
+    let evidenciasSeleccionadas = [];
 
     const selectoresMultiples = new Map();
 
@@ -88,6 +89,80 @@
         } else {
             alert(mensaje);
         }
+    }
+
+    function solicitarConfirmacion(
+        mensaje,
+        titulo = "Confirmar acción",
+        tipo = "delete"
+    ) {
+        return new Promise(resolve => {
+            const modalElemento = $("confirmacionModal");
+            const modal = bootstrap.Modal.getOrCreateInstance(modalElemento);
+
+            const botonAceptar = $("confirmacionModalAceptar");
+            const icono = $("confirmacionModalIcono");
+
+            const esEliminacion = tipo === "delete";
+
+            $("confirmacionModalTitulo").textContent = titulo;
+            $("confirmacionModalMensaje").textContent = mensaje;
+
+            $("confirmacionModalDescripcion").textContent = esEliminacion
+                ? "Esta acción no se puede deshacer."
+                : "La actividad será enviada al administrador para su revisión.";
+
+            // ICONO
+            icono.className = esEliminacion
+                ? "bi bi-trash3"
+                : "bi bi-send";
+
+            icono.style.fontSize = "32px";
+            icono.style.color = esEliminacion
+                ? "#dc2626"
+                : "#2563eb";
+
+            // BOTÓN DE CONFIRMACIÓN
+            botonAceptar.className = esEliminacion
+                ? "btn btn-danger"
+                : "btn btn-primary";
+
+            botonAceptar.innerHTML = esEliminacion
+                ? '<i class="bi bi-trash3"></i> Eliminar'
+                : '<i class="bi bi-send"></i> Confirmar envío';
+
+            let resuelto = false;
+
+            const finalizar = resultado => {
+                if (resuelto) return;
+
+                resuelto = true;
+
+                botonAceptar.removeEventListener("click", aceptar);
+                modalElemento.removeEventListener("hidden.bs.modal", cancelar);
+
+                resolve(resultado);
+            };
+
+            const aceptar = () => {
+                finalizar(true);
+                modal.hide();
+            };
+
+            const cancelar = () => {
+                finalizar(false);
+            };
+
+            botonAceptar.addEventListener("click", aceptar);
+
+            modalElemento.addEventListener(
+                "hidden.bs.modal",
+                cancelar,
+                { once: true }
+            );
+
+            modal.show();
+        });
     }
 
     function llenarSelect(elemento, registros, textoVacio, obtenerValor, obtenerTexto) {
@@ -404,18 +479,30 @@
         proyectosCatalogo = [];
         sitesCatalogo = [];
 
-        $("proyectoSelect").innerHTML =
-            '<option value="">Sin proyecto específico</option>';
+        const proyectoSelect = $("proyectoSelect");
+        const siteSelect = $("siteSelect");
 
-        $("siteSelect").innerHTML =
-            '<option value="">Seleccionar site</option>';
+        proyectoSelect.innerHTML = "";
+        siteSelect.innerHTML = "";
 
-        $("proyectoSelect").disabled = true;
-        $("siteSelect").disabled = true;
+        proyectoSelect.disabled = true;
+        siteSelect.disabled = true;
 
         if (!clienteId) {
+            proyectoSelect.innerHTML =
+                '<option value="">Seleccionar un cliente primero</option>';
+
+            siteSelect.innerHTML =
+                '<option value="">Seleccionar un cliente primero</option>';
+
             return;
         }
+
+        proyectoSelect.innerHTML =
+            '<option value="">Cargando proyectos...</option>';
+
+        siteSelect.innerHTML =
+            '<option value="">Cargando sites...</option>';
 
         const [proyectos, sites] = await Promise.all([
             obtenerJSON(`${BASE}/proyectos/cliente/${clienteId}/activos`),
@@ -425,24 +512,59 @@
         proyectosCatalogo = proyectos;
         sitesCatalogo = sites;
 
-        llenarSelect(
-            $("proyectoSelect"),
-            proyectosCatalogo,
-            "Sin proyecto específico",
-            item => item.id,
-            item => item.nombre
-        );
+        // PROYECTOS
+        proyectoSelect.innerHTML = "";
 
-        llenarSelect(
-            $("siteSelect"),
-            sitesCatalogo,
-            "Seleccionar site",
-            item => item.id,
-            item => `${item.codigo ? item.codigo + " - " : ""}${item.nombre}`
-        );
+        if (proyectosCatalogo.length) {
+            proyectosCatalogo.forEach(proyecto => {
+                const option = document.createElement("option");
 
-        $("proyectoSelect").disabled = false;
-        $("siteSelect").disabled = false;
+                option.value = proyecto.id;
+                option.textContent = proyecto.nombre;
+
+                proyectoSelect.appendChild(option);
+            });
+
+            // Seleccionar automáticamente el primer proyecto.
+            proyectoSelect.selectedIndex = 0;
+            proyectoSelect.disabled = false;
+
+        } else {
+            proyectoSelect.innerHTML =
+                '<option value="">Este cliente no tiene proyectos disponibles</option>';
+
+            proyectoSelect.disabled = true;
+        }
+
+        // SITES
+        siteSelect.innerHTML = "";
+
+        if (sitesCatalogo.length) {
+            const opcionInicial = document.createElement("option");
+
+            opcionInicial.value = "";
+            opcionInicial.textContent = "Seleccionar site";
+
+            siteSelect.appendChild(opcionInicial);
+
+            sitesCatalogo.forEach(site => {
+                const option = document.createElement("option");
+
+                option.value = site.id;
+                option.textContent =
+                    `${site.codigo ? site.codigo + " - " : ""}${site.nombre}`;
+
+                siteSelect.appendChild(option);
+            });
+
+            siteSelect.disabled = false;
+
+        } else {
+            siteSelect.innerHTML =
+                '<option value="">Este cliente no tiene sites disponibles</option>';
+
+            siteSelect.disabled = true;
+        }
     }
 
     // =====================================================
@@ -450,12 +572,23 @@
     // =====================================================
 
     function actualizarVistaSiteManual() {
-        const manual = $("siteManual").checked;
+        const clienteSeleccionado = Boolean($("clienteSelect").value);
+
+        const checkbox = $("siteManual");
+
+        // No permitir registrar un site sin seleccionar cliente.
+        checkbox.disabled = !clienteSeleccionado;
+
+        if (!clienteSeleccionado) {
+            checkbox.checked = false;
+        }
+
+        const manual = clienteSeleccionado && checkbox.checked;
 
         $("siteManualContainer").hidden = !manual;
         $("siteCatalogoContainer").hidden = manual;
 
-        $("siteSelect").required = !manual;
+        $("siteSelect").required = clienteSeleccionado && !manual;
         $("siteCodigoManual").required = manual;
         $("siteNombreManual").required = manual;
     }
@@ -505,6 +638,73 @@
         `).join("");
     }
 
+    function actualizarCamposEquipo() {
+        const manual = $("equipoManual").checked;
+        const equipoId = $("equipoSelect").value;
+
+        const equipo = equiposCatalogo.find(
+            item => String(item.id) === equipoId
+        );
+
+        $("equipoSelect").disabled = manual;
+        $("equipoManualContainer").hidden = !manual;
+
+        $("equipoNombreManual").required = manual;
+        $("equipoPartNumber").required = manual;
+
+        if (manual) {
+            $("equipoPartNumber").readOnly = false;
+
+            const requiereSerie = $("equipoRequiereSerialManual").checked;
+
+            $("equipoSerialNumber").disabled = !requiereSerie;
+            $("equipoSerialNumber").required = requiereSerie;
+
+            if (!requiereSerie) {
+                $("equipoSerialNumber").value = "";
+            }
+
+            return;
+        }
+
+        $("equipoNombreManual").value = "";
+        $("equipoRequiereSerialManual").checked = false;
+
+        if (!equipo) {
+            $("equipoPartNumber").value = "";
+            $("equipoPartNumber").readOnly = true;
+            $("equipoPartNumber").required = false;
+
+            $("equipoSerialNumber").value = "";
+            $("equipoSerialNumber").disabled = true;
+            $("equipoSerialNumber").required = false;
+
+            return;
+        }
+
+        $("equipoPartNumber").value = equipo.part_number || "";
+        $("equipoPartNumber").readOnly = true;
+        $("equipoPartNumber").required = false;
+
+        const requiereSerie = Boolean(equipo.tiene_serial);
+
+        $("equipoSerialNumber").value = "";
+        $("equipoSerialNumber").disabled = !requiereSerie;
+        $("equipoSerialNumber").required = requiereSerie;
+    }
+
+    function limpiarCamposEquipo() {
+        $("equipoSelect").value = "";
+        $("equipoPartNumber").value = "";
+        $("equipoSerialNumber").value = "";
+        $("equipoNombreManual").value = "";
+
+        $("equipoManual").checked = false;
+        $("equipoRequiereSerialManual").checked = false;
+
+        actualizarCamposEquipo();
+    }
+
     function agregarEquipo() {
         const id = $("equipoSelect").value;
         const manual = $("equipoManual").checked;
@@ -525,18 +725,24 @@
             ? $("equipoNombreManual").value.trim()
             : catalogo.nombre;
 
+        const partNumber = $("equipoPartNumber").value.trim();
+        const serialNumber = $("equipoSerialNumber").value.trim();
+
+        const requiereSerial = manual
+            ? $("equipoRequiereSerialManual").checked
+            : Boolean(catalogo.tiene_serial);
+
         if (!nombre) {
             notificar("Ingresa el nombre del equipo.", "warning");
             return;
         }
 
-        const partNumber = $("equipoPartNumber").value.trim()
-            || catalogo?.part_number
-            || "";
+        if (!partNumber) {
+            notificar("Ingresa el Part Number del equipo.", "warning");
+            return;
+        }
 
-        const serialNumber = $("equipoSerialNumber").value.trim();
-
-        if (catalogo?.tiene_serial && !serialNumber) {
+        if (requiereSerial && !serialNumber) {
             notificar(
                 "Debes ingresar el número de serie de este equipo.",
                 "warning"
@@ -547,20 +753,12 @@
         equiposSeleccionados.push({
             nombre,
             partNumber,
-            serialNumber,
+            serialNumber: requiereSerial ? serialNumber : "",
             equipoManual: manual,
-            requiereSerialNumber: Boolean(catalogo?.tiene_serial)
+            requiereSerialNumber: requiereSerial
         });
 
-        $("equipoSelect").value = "";
-        $("equipoPartNumber").value = "";
-        $("equipoSerialNumber").value = "";
-        $("equipoNombreManual").value = "";
-
-        $("equipoManual").checked = false;
-        $("equipoSelect").disabled = false;
-        $("equipoManualContainer").hidden = true;
-
+        limpiarCamposEquipo();
         renderizarEquipos();
     }
 
@@ -819,20 +1017,60 @@
     // EVIDENCIAS
     // =====================================================
 
+    function sincronizarInputEvidencias() {
+        const transferencia = new DataTransfer();
+
+        evidenciasSeleccionadas.forEach(archivo => {
+            transferencia.items.add(archivo);
+        });
+
+        $("evidencias").files = transferencia.files;
+    }
+
     function mostrarArchivosSeleccionados() {
-        const archivos = Array.from($("evidencias").files || []);
+        $("evidenciasSeleccionadas").innerHTML =
+            evidenciasSeleccionadas.map((archivo, index) => `
+                <div class="activities-file-item">
+                    <i class="bi bi-image"></i>
 
-        $("evidenciasSeleccionadas").innerHTML = archivos.map(archivo => `
-            <div class="activities-file-item">
-                <i class="bi bi-image"></i>
+                    <span>${escaparHTML(archivo.name)}</span>
 
-                <span>${escaparHTML(archivo.name)}</span>
+                    <small>
+                        ${(archivo.size / 1024 / 1024).toFixed(2)} MB
+                    </small>
 
-                <small>
-                    ${(archivo.size / 1024 / 1024).toFixed(2)} MB
-                </small>
-            </div>
-        `).join("");
+                    <button
+                        type="button"
+                        class="table-action delete"
+                        data-quitar-evidencia="${index}"
+                        title="Eliminar fotografía"
+                        aria-label="Eliminar fotografía"
+                    >
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
+            `).join("");
+    }
+
+    function agregarArchivosSeleccionados() {
+        const nuevosArchivos = Array.from($("evidencias").files || []);
+
+        nuevosArchivos.forEach(archivo => {
+            // Evitar agregar dos veces el mismo archivo.
+            const yaExiste = evidenciasSeleccionadas.some(item =>
+                item.name === archivo.name &&
+                item.size === archivo.size &&
+                item.lastModified === archivo.lastModified &&
+                item.type === archivo.type
+            );
+
+            if (!yaExiste) {
+                evidenciasSeleccionadas.push(archivo);
+            }
+        });
+
+        sincronizarInputEvidencias();
+        mostrarArchivosSeleccionados();
     }
 
     async function subirEvidenciasNuevas(id, archivos) {
@@ -1012,8 +1250,14 @@
     // GUARDAR Y ENVIAR
     // =====================================================
 
+    let procesandoEnvio = false;
+
     async function guardarActividad(evento) {
         evento.preventDefault();
+
+        if (procesandoEnvio) {
+            return;
+        }
 
         const archivos = Array.from($("evidencias").files || []);
         const datos = obtenerDatosFormulario();
@@ -1025,6 +1269,19 @@
             return;
         }
 
+        const confirmado = await solicitarConfirmacion(
+            recordId
+                ? "¿Confirmas que deseas guardar las correcciones y reenviar esta actividad para revisión?"
+                : "¿Confirmas que deseas registrar y enviar esta actividad para revisión?",
+            recordId ? "Confirmar reenvío" : "Confirmar registro",
+            "primary"
+        );
+
+        if (!confirmado || procesandoEnvio) {
+            return;
+        }
+
+        procesandoEnvio = true;
         botonGuardar.disabled = true;
 
         botonGuardar.innerHTML = `
@@ -1115,6 +1372,7 @@
             );
 
         } finally {
+            procesandoEnvio = false;
             botonGuardar.disabled = false;
 
             botonGuardar.innerHTML = `
@@ -1131,6 +1389,8 @@
     // =====================================================
 
     $("clienteSelect").addEventListener("change", async () => {
+        actualizarVistaSiteManual();
+
         try {
             await cargarProyectosYSites($("clienteSelect").value);
         } catch (error) {
@@ -1148,28 +1408,19 @@
     });
 
     $("equipoManual").addEventListener("change", () => {
-        const manual = $("equipoManual").checked;
-
-        $("equipoSelect").disabled = manual;
-        $("equipoManualContainer").hidden = !manual;
-
-        if (manual) {
+        if ($("equipoManual").checked) {
             $("equipoSelect").value = "";
-        } else {
-            $("equipoNombreManual").value = "";
         }
+
+        actualizarCamposEquipo();
     });
 
-    $("equipoSelect").addEventListener("change", () => {
-        const equipo = equiposCatalogo.find(
-            item => String(item.id) === $("equipoSelect").value
-        );
+    $("equipoSelect").addEventListener("change", actualizarCamposEquipo);
 
-        if (equipo) {
-            $("equipoPartNumber").value = equipo.part_number || "";
-            $("equipoSerialNumber").value = "";
-        }
-    });
+    $("equipoRequiereSerialManual").addEventListener(
+        "change",
+        actualizarCamposEquipo
+    );
 
     $("materialSelect").addEventListener("change", () => {
         const material = materialesCatalogo.find(
@@ -1185,49 +1436,82 @@
         }
     });
 
-    $("btnAgregarEquipo").addEventListener(
-        "click",
-        agregarEquipo
-    );
+    $("btnAgregarEquipo").addEventListener("click", agregarEquipo);
 
-    $("btnAgregarMaterial").addEventListener(
-        "click",
-        agregarMaterial
-    );
+    $("btnAgregarMaterial").addEventListener("click", agregarMaterial);
 
-    $("equiposLista").addEventListener("click", evento => {
+    // ELIMINAR EQUIPOS
+    $("equiposLista").addEventListener("click", async evento => {
         const boton = evento.target.closest("[data-quitar-equipo]");
 
-        if (!boton) {
-            return;
-        }
+        if (!boton) return;
 
-        equiposSeleccionados.splice(
-            Number(boton.dataset.quitarEquipo),
-            1
+        const indice = Number(boton.dataset.quitarEquipo);
+        const equipo = equiposSeleccionados[indice];
+
+        if (!equipo) return;
+
+        const confirmado = await solicitarConfirmacion(
+            `¿Deseas retirar el equipo "${equipo.nombre}" de esta actividad?`,
+            "Eliminar equipo"
         );
 
+        if (!confirmado) return;
+
+        equiposSeleccionados.splice(indice, 1);
         renderizarEquipos();
     });
 
-    $("materialesLista").addEventListener("click", evento => {
+    // ELIMINAR MATERIALES
+    $("materialesLista").addEventListener("click", async evento => {
         const boton = evento.target.closest("[data-quitar-material]");
 
-        if (!boton) {
-            return;
-        }
+        if (!boton) return;
 
-        materialesSeleccionados.splice(
-            Number(boton.dataset.quitarMaterial),
-            1
+        const indice = Number(boton.dataset.quitarMaterial);
+        const material = materialesSeleccionados[indice];
+
+        if (!material) return;
+
+        const confirmado = await solicitarConfirmacion(
+            `¿Deseas retirar el material "${material.nombre}" de esta actividad?`,
+            "Eliminar material"
         );
 
+        if (!confirmado) return;
+
+        materialesSeleccionados.splice(indice, 1);
         renderizarMateriales();
     });
 
+    // ELIMINAR FOTOGRAFÍAS SELECCIONADAS
+    $("evidenciasSeleccionadas").addEventListener("click", async evento => {
+        const boton = evento.target.closest("[data-quitar-evidencia]");
+
+        if (!boton) return;
+
+        const indice = Number(boton.dataset.quitarEvidencia);
+        const archivo = evidenciasSeleccionadas[indice];
+
+        if (!archivo) return;
+
+        const confirmado = await solicitarConfirmacion(
+            `¿Deseas quitar la fotografía "${archivo.name}" de los archivos seleccionados?`,
+            "Eliminar fotografía"
+        );
+
+        if (!confirmado) return;
+
+        evidenciasSeleccionadas.splice(indice, 1);
+
+        sincronizarInputEvidencias();
+        mostrarArchivosSeleccionados();
+    });
+
+    // ACUMULAR FOTOGRAFÍAS SELECCIONADAS
     $("evidencias").addEventListener(
         "change",
-        mostrarArchivosSeleccionados
+        agregarArchivosSeleccionados
     );
 
     form.addEventListener("submit", guardarActividad);
@@ -1266,6 +1550,7 @@
                 $("fechaActividad").value = obtenerFechaLocal();
             }
 
+            actualizarCamposEquipo();
             actualizarVistaSiteManual();
             actualizarVistaAvance();
             actualizarTodosLosSelectoresMultiples();
