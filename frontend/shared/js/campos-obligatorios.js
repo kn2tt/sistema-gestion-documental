@@ -1,4 +1,25 @@
 function marcarCamposObligatorios() {
+
+    // Retirar los asteriscos de campos que dejaron de ser obligatorios.
+    document.querySelectorAll(
+        "label .required-field-indicator"
+    ).forEach(indicador => {
+
+        const etiqueta = indicador.closest("label");
+
+        if (!etiqueta) return;
+
+        const campo = etiqueta.htmlFor
+            ? document.getElementById(etiqueta.htmlFor)
+            : etiqueta.querySelector(
+                'input, select, textarea'
+            );
+
+        if (campo && !campo.required) {
+            indicador.remove();
+        }
+    });
+
     const campos = document.querySelectorAll(
         'input[required]:not([type="hidden"]), select[required], textarea[required]'
     );

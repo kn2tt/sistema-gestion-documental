@@ -509,9 +509,10 @@
                             </div>
                         </div>
 
+                        <!-- FILA 1: CAMPOS Y BOTÓN AGREGAR -->
                         <div class="row g-3 align-items-end">
 
-                            <!-- SELECTOR DEL CATÁLOGO -->
+                            <!-- EQUIPO / NOMBRE MANUAL -->
                             <div class="col-lg-4" id="equipoCatalogoContainer">
                                 <label for="equipoSelect" class="form-label">
                                     Equipo
@@ -522,7 +523,6 @@
                                 </select>
                             </div>
 
-                            <!-- NOMBRE MANUAL -->
                             <div class="col-lg-4" id="equipoNombreManualContainer" hidden>
                                 <label for="equipoNombreManual" class="form-label">
                                     Nombre del equipo
@@ -549,7 +549,7 @@
                                 >
                             </div>
 
-                            <!-- NÚMERO DE SERIE Y CHECKBOX -->
+                            <!-- NÚMERO DE SERIE -->
                             <div class="col-lg-3">
                                 <label for="equipoSerialNumber" class="form-label">
                                     Número de serie
@@ -561,10 +561,45 @@
                                     id="equipoSerialNumber"
                                     placeholder="Ingrese el número de serie"
                                 >
+                            </div>
 
+                            <!-- BOTÓN AGREGAR -->
+                            <div class="col-lg-2">
+                                <button
+                                    type="button"
+                                    id="btnAgregarEquipo"
+                                    class="btn btn-outline-primary w-100"
+                                >
+                                    <i class="bi bi-plus-lg"></i>
+                                    Agregar
+                                </button>
+                            </div>
+
+                        </div>
+
+                        <!-- FILA 2: CHECKBOXES -->
+                        <div class="row g-3 mt-1">
+
+                            <div class="col-lg-4">
+                                <div class="form-check">
+                                    <input
+                                        class="form-check-input"
+                                        type="checkbox"
+                                        id="equipoManual"
+                                    >
+
+                                    <label class="form-check-label" for="equipoManual">
+                                        Registrar equipo manualmente
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3"></div>
+
+                            <div class="col-lg-3">
                                 <div
                                     id="equipoRequiereSerialContainer"
-                                    class="form-check mt-2"
+                                    class="form-check"
                                     hidden
                                 >
                                     <input
@@ -582,32 +617,10 @@
                                 </div>
                             </div>
 
-                            <!-- BOTÓN AGREGAR -->
-                            <div class="col-lg-2">
-                                <button
-                                    type="button"
-                                    id="btnAgregarEquipo"
-                                    class="btn btn-outline-primary w-100"
-                                >
-                                    <i class="bi bi-plus-lg"></i>
-                                    Agregar
-                                </button>
-                            </div>
+                            <div class="col-lg-2"></div>
 
                         </div>
 
-                        <!-- OPCIONES DE REGISTRO MANUAL -->
-                        <div class="form-check mt-3">
-                            <input
-                                class="form-check-input"
-                                type="checkbox"
-                                id="equipoManual"
-                            >
-
-                            <label class="form-check-label" for="equipoManual">
-                                Registrar equipo manualmente
-                            </label>
-                        </div>
 
                         <div
                             id="equiposLista"
