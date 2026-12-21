@@ -10,6 +10,7 @@
 
     <link rel="stylesheet" href="../../administrador/css/dashboard.css">
     <link rel="stylesheet" href="../../administrador/css/asignaciones.css">
+    <link rel="stylesheet" href="../../administrador/css/administracion.css">
     <link rel="stylesheet" href="../../shared/css/notificaciones.css">
     <link rel="stylesheet" href="../../shared/css/logout.css">
     <link rel="stylesheet" href="css/actividades.css">
@@ -79,15 +80,21 @@
             </div>
         </header>
 
-        <section class="admin-page activities-page">
-            <div class="page-header">
+        <section class="admin-page activities-page activities-detail-page">
+            <div class="page-header activities-detail-page-header">
                 <div>
-                    <h1>Detalle de actividad</h1>
-                    <p>Consulta la información, las evidencias y el estado de revisión.</p>
+                    <a href="mis-registros.html" class="back-link">
+                        <i class="bi bi-arrow-left"></i>
+                        Volver a mis registros
+                    </a>
+
+                    <div class="title-row">
+                        <div>
+                            <h1>Detalle de actividad</h1>
+                            <p>Consulta la información, las evidencias y el estado de revisión.</p>
+                        </div>
+                    </div>
                 </div>
-                <a href="mis-registros.html" class="btn btn-light">
-                    <i class="bi bi-arrow-left"></i> Volver a mis registros
-                </a>
             </div>
 
             <div id="detalleEstado" class="activities-detail-status" hidden></div>

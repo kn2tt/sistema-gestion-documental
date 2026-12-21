@@ -91,6 +91,23 @@
 
         $("detalleActividad").innerHTML = `
             <div class="configuration-card activities-detail-card">
+
+                ${estado === "observado" ? `
+                    <div class="activities-observation activities-detail-observation">
+                        <div class="activities-observation-icon">
+                            <i class="bi bi-exclamation-triangle-fill"></i>
+                        </div>
+
+                        <div>
+                            <strong>Motivo de observación</strong>
+                            <p>${escaparHTML(
+                                registro.observacion ||
+                                "No se recibió el motivo de observación."
+                            )}</p>
+                        </div>
+                    </div>
+                ` : ""}
+
                 <div class="activities-detail-header">
                     <div>
                         <h2>Información general</h2>
