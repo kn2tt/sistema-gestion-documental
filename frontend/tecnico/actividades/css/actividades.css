@@ -1040,3 +1040,74 @@
         max-height: 165px;
     }
 }
+
+/* =========================================================
+   ENCABEZADO DE MIS REGISTROS
+   ========================================================= */
+
+.activities-page .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.activities-page .page-header .primary-button {
+    flex-shrink: 0;
+    text-decoration: none;
+    font-family: inherit;
+}
+
+
+/* =========================================================
+   TARJETAS DE FILTRO
+   ========================================================= */
+
+.activities-status-views {
+    margin-top: 4px;
+    margin-bottom: 20px;
+}
+
+.activities-status-views .assignment-view-card {
+    font-family: inherit;
+}
+
+.activities-status-views .assignment-view-content small:last-child {
+    color: #64748b;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   BUSCADOR
+   ========================================================= */
+
+.activities-page .activities-list-toolbar {
+    padding: 14px 18px;
+}
+
+.activities-page .activities-search {
+    width: min(360px, 100%);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+    .activities-status-views {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .activities-page .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .activities-page .page-header .primary-button {
+        width: 100%;
+    }
+}

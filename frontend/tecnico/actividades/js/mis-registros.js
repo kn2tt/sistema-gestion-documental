@@ -5,7 +5,7 @@
     const ENDPOINT = `${API_URL}/actividades/registros/tecnico/mis-registros`;
 
     let registros = [];
-    let estadoActual = "todos";
+    let estadoActual = "pendiente";
 
     const $ = id => document.getElementById(id);
     const tbody = $("registrosTablaBody");
@@ -74,17 +74,22 @@
     }
 
     function actualizarResumen() {
-        const cantidad = estado => registros.filter(item => item.estado === estado).length;
+        const cantidad = estado =>
+            registros.filter(item => item.estado === estado).length;
 
         $("totalRegistros").textContent = registros.length;
         $("totalPendientes").textContent = cantidad("pendiente");
         $("totalObservadas").textContent = cantidad("observado");
         $("totalAprobadas").textContent = cantidad("aprobado");
 
-        $("contadorTodos").textContent = registros.length;
-        $("contadorPendientes").textContent = cantidad("pendiente");
-        $("contadorObservadas").textContent = cantidad("observado");
-        $("contadorAprobadas").textContent = cantidad("aprobado");
+        $("contadorActivas").textContent =
+            `${cantidad("pendiente")} registros`;
+
+        $("contadorObservadas").textContent =
+            `${cantidad("observado")} registros`;
+
+        $("contadorCompletadas").textContent =
+            `${cantidad("aprobado")} registros`;
     }
 
     function renderizar() {
@@ -180,15 +185,23 @@
         }
     }
 
-    document.querySelectorAll("[data-estado]").forEach(boton => {
-        boton.addEventListener("click", () => {
-            estadoActual = boton.dataset.estado;
-            document.querySelectorAll("[data-estado]").forEach(item => {
-                item.classList.toggle("active", item === boton);
+    document.querySelectorAll(".activities-status-views [data-estado]")
+        .forEach(boton => {
+            boton.addEventListener("click", () => {
+                estadoActual = boton.dataset.estado;
+
+                document.querySelectorAll(
+                    ".activities-status-views [data-estado]"
+                ).forEach(item => {
+                    const activo = item === boton;
+
+                    item.classList.toggle("active", activo);
+                    item.setAttribute("aria-pressed", String(activo));
+                });
+
+                renderizar();
             });
-            renderizar();
         });
-    });
 
     $("buscarRegistro").addEventListener("input", renderizar);
 
