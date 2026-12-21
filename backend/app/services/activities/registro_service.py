@@ -29,6 +29,7 @@ from app.schemas.activities.registro import (
     ActivitiesRecordReviewCreate,
 )
 
+from app.services.notification_service import NotificationService
 
 MAX_EVIDENCE_SIZE = 10 * 1024 * 1024
 MAX_EVIDENCE_FILES = 20
@@ -469,6 +470,23 @@ class ActivitiesRecordService:
 
             self.repository.commit()
 
+            # Notificar a los administradores.
+            NotificationService.crear_para_rol(
+                db=self.db,
+                rol="administrador",
+                tipo="actividad_enviada",
+                titulo="Nueva actividad pendiente",
+                mensaje=(
+                    f"{record.usuario_nombre} envió un registro "
+                    "de actividad para su revisión."
+                ),
+                actor_id=usuario.id,
+                entidad_tipo="actividad",
+                entidad_id=record.id,
+            )
+
+            NotificationService.persistir(self.db)
+
             return record
 
         except Exception:
@@ -616,6 +634,23 @@ class ActivitiesRecordService:
             )
 
             self.repository.commit()
+
+            # Notificar a los administradores.
+            NotificationService.crear_para_rol(
+                db=self.db,
+                rol="administrador",
+                tipo="actividad_reenviada",
+                titulo="Actividad corregida y reenviada",
+                mensaje=(
+                    f"{record.usuario_nombre} corrigió y reenvió "
+                    "un registro de actividad para su revisión."
+                ),
+                actor_id=usuario_id,
+                entidad_tipo="actividad",
+                entidad_id=record.id,
+            )
+
+            NotificationService.persistir(self.db)
 
             return record
 
@@ -900,6 +935,42 @@ class ActivitiesRecordService:
             )
 
             self.repository.commit()
+
+            # Notificar al técnico responsable.
+            if data.accion == "aprobar":
+
+                NotificationService.crear_para_usuario(
+                    db=self.db,
+                    usuario_id=record.usuario_id,
+                    tipo="actividad_aprobada",
+                    titulo="Actividad aprobada",
+                    mensaje=(
+                        f"Tu registro de actividad #{record.id} "
+                        "fue aprobado por el administrador."
+                    ),
+                    actor_id=administrador_id,
+                    entidad_tipo="actividad",
+                    entidad_id=record.id,
+                )
+
+            elif data.accion == "observar":
+
+                NotificationService.crear_para_usuario(
+                    db=self.db,
+                    usuario_id=record.usuario_id,
+                    tipo="actividad_observada",
+                    titulo="Actividad observada",
+                    mensaje=(
+                        f"Tu registro de actividad #{record.id} "
+                        "fue observado. Revisa las observaciones "
+                        "y realiza las correcciones correspondientes."
+                    ),
+                    actor_id=administrador_id,
+                    entidad_tipo="actividad",
+                    entidad_id=record.id,
+                )
+
+            NotificationService.persistir(self.db)
 
             return record
 

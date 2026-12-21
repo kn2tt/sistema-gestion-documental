@@ -84,6 +84,20 @@
                 document.baseURI
             ).href;
 
+            logoutScript.onload = function () {
+
+                // Cargar el centro de notificaciones después
+                // de que exista el botón de cerrar sesión.
+                const notificationsScript = document.createElement("script");
+
+                notificationsScript.src = new URL(
+                    "centro-notificaciones.js",
+                    logoutScript.src
+                ).href;
+
+                document.body.appendChild(notificationsScript);
+            };
+
             document.body.appendChild(logoutScript);
 
         } catch (error) {

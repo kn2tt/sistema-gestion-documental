@@ -3,7 +3,14 @@
 
     const logoutButton = document.getElementById("logoutButton");
 
-    if (!logoutButton) return;
+    if (
+        !logoutButton ||
+        window.__centroNotificacionesInicializado
+    ) {
+        return;
+    }
+
+    window.__centroNotificacionesInicializado = true;
 
     const API_URL = (
         logoutButton.dataset.apiUrl ||
@@ -18,13 +25,27 @@
             ? "documentador"
             : "tecnico";
 
+    const coincidenciaRol = rutaActual.match(
+        /\/(administrador|tecnico|documentador)\//
+    );
+
+    const baseRol = coincidenciaRol
+        ? rutaActual.substring(
+            0,
+            coincidenciaRol.index + coincidenciaRol[0].length
+        )
+        : "";
+
     // =========================================
     // CARGAR ESTILOS
     // =========================================
 
     const enlaceCSS = document.createElement("link");
     enlaceCSS.rel = "stylesheet";
-    enlaceCSS.href = "../shared/css/centro-notificaciones.css";
+    enlaceCSS.href = new URL(
+        "../css/centro-notificaciones.css",
+        document.currentScript.src
+    ).href;
 
     document.head.appendChild(enlaceCSS);
 
@@ -204,31 +225,62 @@
     function obtenerDestino(notificacion) {
         const id = notificacion.entidad_id;
 
-        if (!id || notificacion.entidad_tipo !== "asignacion") {
-            if (rol === "administrador") {
-                return "dashboard.html";
-            }
+        // =========================================
+        // REGISTRO DE ACTIVIDADES
+        // =========================================
 
-            return "asignaciones.html";
+        if (
+            id &&
+            notificacion.entidad_tipo === "actividad"
+        ) {
+            return (
+                `${baseRol}actividades/detalle.html` +
+                `?id=${encodeURIComponent(id)}`
+            );
+        }
+
+        // =========================================
+        // NOTIFICACIONES GENERALES
+        // =========================================
+
+        if (
+            !id ||
+            notificacion.entidad_tipo !== "asignacion"
+        ) {
+            return rol === "administrador"
+                ? `${baseRol}dashboard.html`
+                : `${baseRol}asignaciones.html`;
         }
 
         const parametro = `?id=${encodeURIComponent(id)}`;
+
+        // =========================================
+        // CHECKLIST
+        // =========================================
 
         if (
             rol === "administrador" &&
             notificacion.tipo === "checklist_enviado"
         ) {
-            return `detalle-evidencias.html${parametro}`;
+            return `${baseRol}detalle-evidencias.html${parametro}`;
         }
+
+        // =========================================
+        // DOCUMENTOS
+        // =========================================
 
         if (
             rol === "administrador" &&
             notificacion.tipo === "documento_cargado"
         ) {
-            return `detalle-documentos.html${parametro}`;
+            return `${baseRol}detalle-documentos.html${parametro}`;
         }
 
-        return `detalle-asignacion.html${parametro}`;
+        // =========================================
+        // ASIGNACIONES
+        // =========================================
+
+        return `${baseRol}detalle-asignacion.html${parametro}`;
     }
 
     async function solicitar(url, opciones = {}) {
