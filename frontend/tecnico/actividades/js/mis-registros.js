@@ -81,15 +81,6 @@
         $("totalPendientes").textContent = cantidad("pendiente");
         $("totalObservadas").textContent = cantidad("observado");
         $("totalAprobadas").textContent = cantidad("aprobado");
-
-        $("contadorActivas").textContent =
-            `${cantidad("pendiente")} registros`;
-
-        $("contadorObservadas").textContent =
-            `${cantidad("observado")} registros`;
-
-        $("contadorCompletadas").textContent =
-            `${cantidad("aprobado")} registros`;
     }
 
     function renderizar() {
