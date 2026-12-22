@@ -13,6 +13,10 @@
         $("modalObservar")
     );
 
+    const modalAprobar = bootstrap.Modal.getOrCreateInstance(
+        $("modalAprobar")
+    );
+
     function escaparHTML(valor) {
         return String(valor ?? "").replace(/[&<>"']/g, caracter => ({
             "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
@@ -44,14 +48,6 @@
         })[estado] || estado || "Sin estado";
     }
 
-    function notificar(mensaje, tipo = "info") {
-        if (typeof window.mostrarNotificacion === "function") {
-            window.mostrarNotificacion(mensaje, tipo);
-        } else {
-            alert(mensaje);
-        }
-    }
-
     async function apiFetch(url, opciones = {}) {
         return window.activitiesApiFetch(API_URL, url, opciones);
     }
@@ -78,6 +74,21 @@
     function renderizarRegistro(registro) {
         registroActual = registro;
 
+        const botonVolver = $("btnVolverBandeja");
+
+        if (botonVolver) {
+            const estaAprobada = registro.estado === "aprobado";
+
+            botonVolver.href = estaAprobada
+                ? "aprobadas.html"
+                : "pendientes.html";
+
+            botonVolver.innerHTML = `
+                <i class="bi bi-arrow-left"></i>
+                Volver a ${estaAprobada ? "aprobadas" : "pendientes"}
+            `;
+        }
+
         const estado = registro.estado;
         const evidencias = (registro.evidencias || []).filter(item => item.activa);
         const personal = registro.personal?.seleccionados || [];
@@ -102,8 +113,9 @@
                     <button type="button" class="btn btn-outline-warning" id="btnObservar">
                         <i class="bi bi-exclamation-circle"></i> Observar
                     </button>
-                    <button type="button" class="btn btn-primary" id="btnAprobar">
-                        <i class="bi bi-check-lg"></i> Aprobar
+                    <button type="button" class="btn btn-activity-approve" id="btnAprobar">
+                        <i class="bi bi-check-lg"></i>
+                        Aprobar
                     </button>
                 </div>
             ` : ""}
@@ -161,7 +173,7 @@
                                 </tbody>
                             </table>
                         </div>
-                    ` : '<span class="text-muted">No se registraron equipos.</span>'}
+                    ` : '<span class="activities-detail-empty">No se registraron equipos.</span>'}
                 </div>
 
                 <div class="activities-detail-block">
@@ -182,7 +194,7 @@
                                 </tbody>
                             </table>
                         </div>
-                    ` : '<span class="text-muted">No se registraron materiales.</span>'}
+                    ` : '<span class="activities-detail-empty">No se registraron materiales.</span>'}
                 </div>
 
                 <div class="activities-detail-block">
@@ -251,11 +263,7 @@
     async function aprobarRegistro() {
         if (!registroActual || registroActual.estado !== "pendiente") return;
 
-        if (!confirm("¿Confirmas que deseas aprobar esta actividad?")) return;
-
-        await revisarRegistro({
-            accion: "aprobar"
-        });
+        modalAprobar.show();
     }
 
     async function observarRegistro() {
@@ -275,35 +283,121 @@
         });
     }
 
+    function iniciarCargaBoton(boton, texto = "Procesando...") {
+        if (!boton) return null;
+
+        const estadoOriginal = {
+            contenido: boton.innerHTML,
+            deshabilitado: boton.disabled
+        };
+
+        boton.disabled = true;
+
+        boton.innerHTML = `
+            <span
+                class="spinner-border spinner-border-sm me-2"
+                role="status"
+                aria-hidden="true">
+            </span>
+            ${texto}
+        `;
+
+        return estadoOriginal;
+    }
+
+    function finalizarCargaBoton(boton, estadoOriginal) {
+        if (!boton || !estadoOriginal) return;
+
+        boton.innerHTML = estadoOriginal.contenido;
+        boton.disabled = estadoOriginal.deshabilitado;
+    }
+
     async function revisarRegistro(datos) {
-        const botones = document.querySelectorAll(".activities-review-actions button, #btnConfirmarObservacion");
-        botones.forEach(boton => boton.disabled = true);
+        const botonConfirmacion = datos.accion === "aprobar"
+            ? $("btnConfirmarAprobacion")
+            : $("btnConfirmarObservacion");
+
+        const textoCarga = datos.accion === "aprobar"
+            ? "Aprobando..."
+            : "Devolviendo...";
+
+        const estadoOriginal = iniciarCargaBoton(
+            botonConfirmacion,
+            textoCarga
+        );
+
+        const botones = document.querySelectorAll(
+            ".activities-review-actions button, #btnConfirmarObservacion, #btnConfirmarAprobacion"
+        );
+
+        botones.forEach(boton => {
+            if (boton !== botonConfirmacion) {
+                boton.disabled = true;
+            }
+        });
 
         try {
-            const respuesta = await apiFetch(`${BASE}/admin/${recordId}/revisar`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(datos)
-            });
+            const respuesta = await apiFetch(
+                `${BASE}/admin/${recordId}/revisar`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(datos)
+                }
+            );
 
             const resultado = await respuesta.json().catch(() => ({}));
 
             if (!respuesta.ok) {
-                throw new Error(resultado.detail || "No se pudo registrar la revisión.");
+                throw new Error(
+                    resultado.detail || "No se pudo registrar la revisión."
+                );
             }
-
-            modalObservar.hide();
 
             if (datos.accion === "aprobar") {
-                notificar("La actividad fue aprobada correctamente.", "success");
-                window.location.href = "aprobadas.html";
+                modalAprobar.hide();
+
+                notificar(
+                    "La actividad fue aprobada correctamente.",
+                    "success"
+                );
+
+                window.setTimeout(() => {
+                    window.location.href = "aprobadas.html";
+                }, 700);
+
             } else {
-                notificar("La actividad fue devuelta al técnico para su corrección.", "success");
-                window.location.href = "pendientes.html";
+                modalObservar.hide();
+
+                notificar(
+                    "La actividad fue devuelta al técnico para su corrección.",
+                    "success"
+                );
+
+                window.setTimeout(() => {
+                    window.location.href = "pendientes.html";
+                }, 700);
             }
+
         } catch (error) {
-            notificar(error.message || "No se pudo completar la revisión.", "error");
-            botones.forEach(boton => boton.disabled = false);
+            notificar(
+                error.message || "No se pudo completar la revisión.",
+                "error"
+            );
+
+        } finally {
+            finalizarCargaBoton(
+                botonConfirmacion,
+                estadoOriginal
+            );
+
+            botones.forEach(boton => {
+                if (boton !== botonConfirmacion) {
+                    boton.disabled = false;
+                }
+            });
         }
     }
 
@@ -374,7 +468,17 @@
         }
     }
 
-    $("btnConfirmarObservacion").addEventListener("click", observarRegistro);
+    $("btnConfirmarObservacion").addEventListener(
+        "click",
+        observarRegistro
+    );
+
+    $("btnConfirmarAprobacion").addEventListener(
+        "click",
+        () => revisarRegistro({
+            accion: "aprobar"
+        })
+    );
 
     iniciar();
 })();

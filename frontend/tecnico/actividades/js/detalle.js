@@ -158,7 +158,7 @@
                                 </tbody>
                             </table>
                         </div>
-                    ` : '<span class="text-muted">No se registraron equipos.</span>'}
+                    ` : '<span class="activities-detail-empty">No se registraron equipos.</span>'}
                 </div>
 
                 <div class="activities-detail-block">
@@ -179,7 +179,7 @@
                                 </tbody>
                             </table>
                         </div>
-                    ` : '<span class="text-muted">No se registraron materiales.</span>'}
+                    ` : '<span class="activities-detail-empty">No se registraron materiales.</span>'}
                 </div>
 
                 <div class="activities-detail-block">

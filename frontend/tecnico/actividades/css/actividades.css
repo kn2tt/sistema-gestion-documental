@@ -1324,6 +1324,101 @@
 
 
 /* =========================================================
+   RESUMEN ADMINISTRATIVO DE ACTIVIDADES
+========================================================= */
+
+.activities-page .activities-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Textos cuando no existen equipos o materiales */
+.activities-detail-empty {
+    display: inline-block;
+    color: #8a92a0;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Botón de aprobación */
+.btn-activity-approve {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 37px;
+    padding: 8px 14px;
+    border: 1px solid #059669;
+    border-radius: 7px;
+    background: #059669;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+.btn-activity-approve:hover {
+    border-color: #047857;
+    background: #047857;
+    color: #ffffff;
+}
+
+.btn-activity-approve:disabled {
+    opacity: .7;
+    cursor: wait;
+}
+
+/* Confirmación de aprobación */
+.activities-approve-confirmation {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 15px;
+    border: 1px solid #a7f3d0;
+    border-radius: 10px;
+    background: #ecfdf5;
+}
+
+.activities-approve-confirmation-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    background: #d1fae5;
+    color: #047857;
+    font-size: 18px;
+}
+
+.activities-approve-confirmation strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #172033;
+    font-size: 14px;
+}
+
+.activities-approve-confirmation p {
+    margin: 0;
+    color: #596273;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+@media (max-width: 992px) {
+    .activities-page .activities-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .activities-page .activities-summary {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================================
    RESPONSIVE
    ========================================================= */
 

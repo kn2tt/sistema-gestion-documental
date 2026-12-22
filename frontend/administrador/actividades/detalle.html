@@ -50,15 +50,21 @@
             </div>
         </header>
 
-        <section class="admin-page activities-page">
-            <div class="page-header">
+        <section class="admin-page activities-page activities-detail-page">
+            <div class="page-header activities-detail-page-header">
                 <div>
-                    <h1>Detalle de actividad</h1>
-                    <p>Revisa la información enviada, las evidencias y el historial de revisión.</p>
+                    <a href="pendientes.html" id="btnVolverBandeja" class="back-link">
+                        <i class="bi bi-arrow-left"></i>
+                        Volver a pendientes
+                    </a>
+
+                    <div class="title-row">
+                        <div>
+                            <h1>Detalle de actividad</h1>
+                            <p>Revisa la información enviada, las evidencias y el historial de revisión.</p>
+                        </div>
+                    </div>
                 </div>
-                <a href="pendientes.html" id="btnVolverBandeja" class="btn btn-light">
-                    <i class="bi bi-arrow-left"></i> Volver a pendientes
-                </a>
             </div>
 
             <div id="detalleEstado" class="activities-detail-status" hidden></div>
@@ -82,6 +88,63 @@
             </div>
         </section>
     </main>
+</div>
+
+<!-- MODAL APROBAR -->
+<div class="modal fade" id="modalAprobar" tabindex="-1"
+     aria-labelledby="modalAprobarLabel" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <h5 class="modal-title" id="modalAprobarLabel">
+                        Aprobar actividad
+                    </h5>
+                    <p>Confirma la aprobación del registro enviado por el técnico.</p>
+                </div>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar">
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="activities-approve-confirmation">
+                    <div class="activities-approve-confirmation-icon">
+                        <i class="bi bi-check-circle-fill"></i>
+                    </div>
+
+                    <div>
+                        <strong>¿Confirmas que deseas aprobar esta actividad?</strong>
+                        <p>
+                            El registro pasará a la sección de actividades
+                            aprobadas y se notificará al técnico responsable.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button"
+                        class="btn btn-light"
+                        data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+
+                <button type="button"
+                        class="btn btn-activity-approve"
+                        id="btnConfirmarAprobacion">
+                    <i class="bi bi-check-lg"></i>
+                    Confirmar aprobación
+                </button>
+            </div>
+
+        </div>
+    </div>
 </div>
 
 <!-- MODAL OBSERVAR -->
