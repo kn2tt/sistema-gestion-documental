@@ -159,9 +159,10 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
             </div>
             <div class="modal-body">
-                <label for="motivoObservacion" class="form-label">Motivo de la observación *</label>
+                <label for="motivoObservacion" class="form-label">Motivo de la observación</label>
                 <textarea id="motivoObservacion" class="form-control" rows="5"
-                          placeholder="Describe claramente las correcciones solicitadas..."></textarea>
+                        required
+                        placeholder="Describe claramente las correcciones solicitadas..."></textarea>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancelar</button>
@@ -177,6 +178,7 @@
 <script src="../../shared/js/activities-api.js"></script>
 <script src="../../shared/js/notificaciones.js"></script>
 <script src="../../shared/js/sidebar.js"></script>
+<script src="../../shared/js/campos-obligatorios.js"></script>
 <script src="js/detalle.js"></script>
 </body>
 </html>

@@ -622,9 +622,7 @@
         );
 
         boton.addEventListener("click", async function () {
-            if (
-                elemento.classList.contains("is-removing")
-            ) {
+            if (elemento.classList.contains("is-removing")) {
                 return;
             }
 
@@ -637,14 +635,45 @@
                         }
                     );
                 }
+
+                // El administrador no debe abrir actividades
+                // que ya fueron observadas y devueltas al técnico.
+                if (
+                    rol === "administrador" &&
+                    item.entidad_tipo === "actividad" &&
+                    item.entidad_id
+                ) {
+                    const registro = await solicitar(
+                        `/actividades/registros/admin/${encodeURIComponent(item.entidad_id)}`
+                    );
+
+                    if (!registro) {
+                        return;
+                    }
+
+                    if (registro.estado === "observado") {
+                        window.mostrarNotificacion(
+                            "Esta actividad fue observada y devuelta al técnico para su corrección. Ya no se encuentra pendiente de revisión.",
+                            "warning"
+                        );
+
+                        return;
+                    }
+                }
+
+                window.location.href = obtenerDestino(item);
+
             } catch (error) {
                 console.error(
-                    "No se pudo marcar la notificación como leída:",
+                    "No se pudo validar el destino de la notificación:",
                     error
                 );
-            }
 
-            window.location.href = obtenerDestino(item);
+                window.mostrarNotificacion(
+                    error.message || "No se pudo verificar el estado de la actividad.",
+                    "error"
+                );
+            }
         });
 
         elemento.append(

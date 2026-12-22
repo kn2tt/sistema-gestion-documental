@@ -1477,6 +1477,84 @@
 
 
 /* =========================================================
+   EVIDENCIAS EXISTENTES DURANTE LA CORRECCIÓN
+   ========================================================= */
+
+.activities-existing-list {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.activities-existing-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid #e7eaf0;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.activities-existing-information {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    color: #475569;
+    font-size: 12px;
+}
+
+.activities-existing-information i {
+    flex-shrink: 0;
+    color: #2563eb;
+}
+
+.activities-existing-information span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.activities-existing-item .btn {
+    flex-shrink: 0;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   SCROLLBAR DEL MENÚ LATERAL
+   ========================================================= */
+
+.sidebar,
+.sidebar-nav {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.38) transparent;
+}
+
+.sidebar::-webkit-scrollbar,
+.sidebar-nav::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track,
+.sidebar-nav::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb,
+.sidebar-nav::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: rgba(148, 163, 184, 0.38);
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover,
+.sidebar-nav::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.58);
+}
+
+
+/* =========================================================
    RESPONSIVE
    ========================================================= */
 

@@ -94,7 +94,8 @@
     function solicitarConfirmacion(
         mensaje,
         titulo = "Confirmar acción",
-        tipo = "delete"
+        tipo = "delete",
+        mantenerAbierto = false
     ) {
         return new Promise(resolve => {
             const modalElemento = $("confirmacionModal");
@@ -146,7 +147,10 @@
 
             const aceptar = () => {
                 finalizar(true);
-                modal.hide();
+
+                if (!mantenerAbierto) {
+                    modal.hide();
+                }
             };
 
             const cancelar = () => {
@@ -163,6 +167,39 @@
 
             modal.show();
         });
+    }
+
+    function iniciarCargaConfirmacion(texto) {
+        const boton = $("confirmacionModalAceptar");
+
+        const estadoOriginal = {
+            contenido: boton.innerHTML,
+            deshabilitado: boton.disabled
+        };
+
+        boton.disabled = true;
+        boton.setAttribute("aria-busy", "true");
+
+        boton.innerHTML = `
+            <span
+                class="spinner-border spinner-border-sm me-2"
+                role="status"
+                aria-hidden="true">
+            </span>
+            ${texto}
+        `;
+
+        return estadoOriginal;
+    }
+
+    function finalizarCargaConfirmacion(estadoOriginal) {
+        const boton = $("confirmacionModalAceptar");
+
+        if (!estadoOriginal) return;
+
+        boton.innerHTML = estadoOriginal.contenido;
+        boton.disabled = estadoOriginal.deshabilitado;
+        boton.removeAttribute("aria-busy");
     }
 
     function llenarSelect(elemento, registros, textoVacio, obtenerValor, obtenerTexto) {
@@ -1177,6 +1214,111 @@
             .filter(id => id !== undefined && id !== null);
     }
 
+    function renderizarEvidenciasExistentes() {
+        const activas = (registroActual.evidencias || [])
+            .filter(item => item.activa);
+
+        evidenciasActivasActuales = activas.length;
+
+        $("evidenciasExistentes").innerHTML = activas.length
+            ? `
+                <div class="activities-existing-list">
+                    ${activas.map(item => `
+                        <div class="activities-existing-item">
+                            <div class="activities-existing-information">
+                                <i class="bi bi-image"></i>
+                                <span>${escaparHTML(item.nombre_archivo)}</span>
+                            </div>
+
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-outline-danger"
+                                data-retirar-evidencia="${item.id}"
+                            >
+                                <i class="bi bi-trash3"></i>
+                                Retirar
+                            </button>
+                        </div>
+                    `).join("")}
+                </div>
+
+                <p class="activities-existing-note">
+                    El registro conserva ${activas.length} evidencia(s).
+                    Puedes retirar las que estén equivocadas o adjuntar otras.
+                </p>
+            `
+            : `
+                <p class="activities-existing-note">
+                    No hay evidencias activas.
+                    Adjunta al menos una antes de reenviar.
+                </p>
+            `;
+
+        $("evidencias").required = activas.length === 0;
+    }
+
+    async function retirarEvidencia(evidenceId) {
+        if (!recordId || !evidenceId) return;
+
+        const confirmado = await solicitarConfirmacion(
+            "¿Deseas retirar esta fotografía del registro? También se eliminará del almacenamiento.",
+            "Retirar evidencia",
+            "delete",
+            true
+        );
+
+        if (!confirmado) return;
+
+        const modal = bootstrap.Modal.getOrCreateInstance(
+            $("confirmacionModal")
+        );
+
+        const estadoOriginal = iniciarCargaConfirmacion(
+            "Retirando..."
+        );
+
+        try {
+            const respuesta = await apiFetch(
+                `${BASE}/registros/tecnico/${recordId}/evidencias/${evidenceId}`,
+                {
+                    method: "DELETE"
+                }
+            );
+
+            const resultado = await respuesta.json().catch(() => ({}));
+
+            if (!respuesta.ok) {
+                throw new Error(
+                    resultado.detail || "No se pudo retirar la evidencia."
+                );
+            }
+
+            const evidencia = (registroActual.evidencias || [])
+                .find(item => String(item.id) === String(evidenceId));
+
+            if (evidencia) {
+                evidencia.activa = false;
+            }
+
+            renderizarEvidenciasExistentes();
+
+            notificar(
+                resultado.mensaje || "La evidencia fue retirada correctamente.",
+                "success"
+            );
+
+        } catch (error) {
+            notificar(
+                error.message || "No se pudo retirar la evidencia.",
+                "error"
+            );
+
+        } finally {
+            modal.hide();
+            finalizarCargaConfirmacion(estadoOriginal);
+        }
+    }
+
     async function cargarRegistroExistente() {
         registroActual = await obtenerJSON(
             `${BASE}/registros/tecnico/${recordId}`
@@ -1291,27 +1433,7 @@
         renderizarEquipos();
         renderizarMateriales();
 
-        const activas = (registroActual.evidencias || [])
-            .filter(item => item.activa);
-
-        evidenciasActivasActuales = activas.length;
-
-        $("evidenciasExistentes").innerHTML = activas.length
-            ? `
-                <p class="activities-existing-note">
-                    <i class="bi bi-paperclip"></i>
-                    El registro conserva ${activas.length} evidencia(s) cargada(s).
-                    Puedes adjuntar fotografías adicionales.
-                </p>
-            `
-            : `
-                <p class="activities-existing-note">
-                    Este registro no tiene evidencias activas.
-                    Adjunta al menos una antes de reenviar.
-                </p>
-            `;
-
-        $("evidencias").required = !activas.length;
+        renderizarEvidenciasExistentes();
 
         return true;
     }
@@ -1325,9 +1447,7 @@
     async function guardarActividad(evento) {
         evento.preventDefault();
 
-        if (procesandoEnvio) {
-            return;
-        }
+        if (procesandoEnvio) return;
 
         const archivos = Array.from($("evidencias").files || []);
         const datos = obtenerDatosFormulario();
@@ -1344,20 +1464,23 @@
                 ? "¿Confirmas que deseas guardar las correcciones y reenviar esta actividad para revisión?"
                 : "¿Confirmas que deseas registrar y enviar esta actividad para revisión?",
             recordId ? "Confirmar reenvío" : "Confirmar registro",
-            "primary"
+            "primary",
+            true
         );
 
-        if (!confirmado || procesandoEnvio) {
-            return;
-        }
+        if (!confirmado || procesandoEnvio) return;
 
         procesandoEnvio = true;
-        botonGuardar.disabled = true;
 
-        botonGuardar.innerHTML = `
-            <span class="spinner-border spinner-border-sm me-2"></span>
-            Procesando...
-        `;
+        const modal = bootstrap.Modal.getOrCreateInstance(
+            $("confirmacionModal")
+        );
+
+        const estadoOriginal = iniciarCargaConfirmacion(
+            recordId ? "Reenviando..." : "Enviando..."
+        );
+
+        botonGuardar.disabled = true;
 
         try {
             // NUEVO REGISTRO
@@ -1396,7 +1519,6 @@
                 );
 
                 window.location.href = `detalle.html?id=${resultado.id}`;
-
                 return;
             }
 
@@ -1445,12 +1567,8 @@
             procesandoEnvio = false;
             botonGuardar.disabled = false;
 
-            botonGuardar.innerHTML = `
-                <i class="bi bi-send"></i>
-                <span id="btnGuardarTexto">
-                    ${recordId ? "Guardar y reenviar" : "Enviar actividad"}
-                </span>
-            `;
+            modal.hide();
+            finalizarCargaConfirmacion(estadoOriginal);
         }
     }
 
@@ -1579,6 +1697,14 @@
         "change",
         agregarArchivosSeleccionados
     );
+
+    $("evidenciasExistentes").addEventListener("click", evento => {
+        const boton = evento.target.closest("[data-retirar-evidencia]");
+
+        if (!boton) return;
+
+        retirarEvidencia(boton.dataset.retirarEvidencia);
+    });
 
     form.addEventListener("submit", guardarActividad);
 

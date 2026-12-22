@@ -297,6 +297,7 @@
         };
 
         boton.disabled = true;
+        boton.setAttribute("aria-busy", "true");
 
         boton.innerHTML = `
             <span
@@ -315,6 +316,7 @@
 
         boton.innerHTML = estadoOriginal.contenido;
         boton.disabled = estadoOriginal.deshabilitado;
+        boton.removeAttribute("aria-busy");
     }
 
     async function revisarRegistro(datos) {
@@ -371,7 +373,7 @@
 
                 window.setTimeout(() => {
                     window.location.href = "aprobadas.html";
-                }, 700);
+                }, 2900);
 
             } else {
                 modalObservar.hide();
@@ -383,7 +385,7 @@
 
                 window.setTimeout(() => {
                     window.location.href = "pendientes.html";
-                }, 700);
+                }, 2900);
             }
 
         } catch (error) {

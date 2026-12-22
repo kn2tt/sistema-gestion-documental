@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from app.core.storage import (
     subir_evidencia,
     eliminar_evidencia,
+    descargar_evidencia_contenido,
     generar_url_evidencia,
 )
 
@@ -772,9 +773,7 @@ class ActivitiesRecordService:
         evidence_id,
         usuario_id,
     ):
-        record = self._obtener_registro_bloqueado(
-            record_id
-        )
+        record = self._obtener_registro_bloqueado(record_id)
 
         self._validar_propietario(
             record,
@@ -783,27 +782,30 @@ class ActivitiesRecordService:
 
         if record.estado != "observado":
             raise ValueError(
-                "Solo puedes retirar evidencias "
-                "de registros observados."
+                "Solo puedes retirar evidencias de registros observados."
             )
 
-        evidencia = self.repository.get_evidence_by_id(
-            evidence_id
-        )
+        evidencia = self.repository.get_evidence_by_id(evidence_id)
 
         if (
             evidencia is None
             or evidencia.actividad_id != record.id
             or not evidencia.activa
         ):
-            raise ValueError(
-                "La evidencia no existe."
-            )
+            raise ValueError("La evidencia no existe.")
+
+        storage_key = evidencia.storage_key
+        tipo_contenido = evidencia.tipo_contenido
+
+        # Conservar temporalmente el archivo para poder restaurarlo
+        # si falla la actualización de la base de datos.
+        contenido_respaldo = descargar_evidencia_contenido(storage_key)
+
+        # Retirar físicamente el objeto de Cloudflare R2.
+        eliminar_evidencia(storage_key)
 
         try:
-            self.repository.deactivate_evidence(
-                evidencia
-            )
+            self.repository.deactivate_evidence(evidencia)
 
             record.version += 1
             record.updated_at = datetime.utcnow()
@@ -825,13 +827,27 @@ class ActivitiesRecordService:
             self.repository.commit()
 
             return {
-                "mensaje": (
-                    "La evidencia fue retirada del registro."
-                )
+                "mensaje": "La evidencia fue retirada correctamente."
             }
 
         except Exception:
             self.repository.rollback()
+
+            # Si falla la base de datos, restaurar el archivo en R2
+            # para no dejar una evidencia activa sin su archivo.
+            try:
+                subir_evidencia(
+                    BytesIO(contenido_respaldo),
+                    storage_key,
+                    tipo_contenido,
+                )
+            except Exception as error:
+                raise RuntimeError(
+                    "No se pudo completar la operación ni restaurar "
+                    "la evidencia en Cloudflare R2. Es necesario revisar "
+                    "el almacenamiento."
+                ) from error
+
             raise
 
     # =====================================================
