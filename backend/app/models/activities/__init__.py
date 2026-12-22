@@ -10,3 +10,6 @@ from app.models.activities.registro import (
     ActivitiesRecordEvidence,
     ActivitiesRecordReview,
 )
+from app.models.activities.normalizacion import (
+    ActivitiesRecordNormalization,
+)

@@ -934,7 +934,8 @@
             nombre,
             tipo,
             medida,
-            cantidad
+            cantidad,
+            materialManual: manual
         });
 
         limpiarCamposMaterial();

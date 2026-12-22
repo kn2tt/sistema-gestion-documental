@@ -40,3 +40,4 @@ from app.models.activities import ActivitiesMaterial
 from app.models.activities import ActivitiesRecord
 from app.models.activities import ActivitiesRecordEvidence
 from app.models.activities import ActivitiesRecordReview
+from app.models.activities import ActivitiesRecordNormalization

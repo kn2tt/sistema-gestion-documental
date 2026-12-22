@@ -30,6 +30,10 @@ from app.schemas.activities.registro import (
     ActivitiesRecordReviewCreate,
 )
 
+from app.models.activities.normalizacion import (
+    ActivitiesRecordNormalization,
+)
+
 from app.services.notification_service import NotificationService
 
 MAX_EVIDENCE_SIZE = 10 * 1024 * 1024
@@ -212,6 +216,84 @@ class ActivitiesRecordService:
             raise ValueError(
                 "El estado indicado no es válido."
             )
+
+    # =====================================================
+    # NORMALIZACIONES PENDIENTES
+    # =====================================================
+
+    def _registrar_normalizaciones_pendientes(self, record):
+        """
+        Registra los datos manuales del técnico para que
+        el administrador pueda vincularlos con los catálogos.
+
+        Los valores originales del registro nunca se modifican.
+        """
+
+        normalizaciones = []
+
+        # SITE MANUAL
+        if record.site_manual and record.site:
+            normalizaciones.append(
+                ActivitiesRecordNormalization(
+                    actividad_id=record.id,
+                    tipo="site",
+                    indice=0,
+                    valor_original=dict(record.site),
+                    estado="pendiente",
+                )
+            )
+
+        # EQUIPOS MANUALES
+        for indice, equipo in enumerate(record.equipos or []):
+            if not isinstance(equipo, dict):
+                continue
+
+            if equipo.get("equipoManual"):
+                normalizaciones.append(
+                    ActivitiesRecordNormalization(
+                        actividad_id=record.id,
+                        tipo="equipo",
+                        indice=indice,
+                        valor_original=dict(equipo),
+                        estado="pendiente",
+                    )
+                )
+
+        # MATERIALES MANUALES
+        for indice, material in enumerate(record.materiales or []):
+            if not isinstance(material, dict):
+                continue
+
+            if material.get("materialManual"):
+                normalizaciones.append(
+                    ActivitiesRecordNormalization(
+                        actividad_id=record.id,
+                        tipo="material",
+                        indice=indice,
+                        valor_original=dict(material),
+                        estado="pendiente",
+                    )
+                )
+
+        # ACTIVIDAD INGRESADA COMO TEXTO LIBRE
+        if record.actividad_otro and record.actividad_otro.strip():
+            normalizaciones.append(
+                ActivitiesRecordNormalization(
+                    actividad_id=record.id,
+                    tipo="tipo_actividad",
+                    indice=0,
+                    valor_original={
+                        "nombre": record.actividad_otro.strip()
+                    },
+                    estado="pendiente",
+                )
+            )
+
+        if normalizaciones:
+            self.db.add_all(normalizaciones)
+            self.db.flush()
+
+        return normalizaciones
 
     # =====================================================
     # VALIDACIÓN DE EVIDENCIAS
@@ -463,6 +545,8 @@ class ActivitiesRecordService:
         try:
             self.repository.create(record)
 
+            self._registrar_normalizaciones_pendientes(record)
+
             for archivo in evidencias_preparadas:
                 storage_key = (
                     f"actividades/registros/{record.id}/"
@@ -652,6 +736,22 @@ class ActivitiesRecordService:
             record.revisado_por = None
             record.fecha_revision = None
             record.updated_at = datetime.utcnow()
+
+            # Recalcular las normalizaciones según los datos corregidos.
+            normalizaciones_anteriores = (
+                self.db.query(ActivitiesRecordNormalization)
+                .filter(
+                    ActivitiesRecordNormalization.actividad_id == record.id
+                )
+                .all()
+            )
+
+            for normalizacion in normalizaciones_anteriores:
+                self.db.delete(normalizacion)
+
+            self.db.flush()
+
+            self._registrar_normalizaciones_pendientes(record)
 
             self.repository.update(record)
 
