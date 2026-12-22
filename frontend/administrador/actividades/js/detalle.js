@@ -75,6 +75,451 @@
         return data;
     }
 
+    const NORMALIZACIONES_URL = `${API_URL}/actividades/normalizaciones`;
+
+    const CATALOGOS_NORMALIZACION = {
+        site: {
+            url: "/actividades/sites/activos",
+            nombre: item => `${item.codigo} - ${item.nombre}`
+        },
+        equipo: {
+            url: "/actividades/equipos/activos",
+            nombre: item => `${item.nombre} - ${item.part_number}`
+        },
+        material: {
+            url: "/actividades/materiales/activos",
+            nombre: item => `${item.nombre} - ${item.tipo_especificacion} - ${item.unidad_medida}`
+        },
+        tipo_actividad: {
+            url: "/actividades/tipos/activos",
+            nombre: item => item.nombre
+        }
+    };
+
+    function nombreTipoNormalizacion(tipo) {
+        return ({
+            site: "Site",
+            equipo: "Equipo",
+            material: "Material",
+            tipo_actividad: "Tipo de actividad"
+        })[tipo] || tipo;
+    }
+
+    function valorOriginalTexto(valor) {
+        if (!valor || typeof valor !== "object") {
+            return escaparHTML(valor || "Sin información");
+        }
+
+        return Object.entries(valor)
+            .map(([clave, contenido]) =>
+                `<div><strong>${escaparHTML(clave)}:</strong> ${escaparHTML(contenido ?? "—")}</div>`
+            )
+            .join("");
+    }
+
+    async function cargarNormalizaciones() {
+        const contenedor = $("normalizacionesActividad");
+
+        try {
+            const normalizaciones = await obtenerJSON(
+                `${NORMALIZACIONES_URL}/actividad/${recordId}`
+            );
+
+            if (!normalizaciones.length) {
+                contenedor.innerHTML = `
+                    <div class="configuration-card activities-normalization-card">
+                        <div class="activities-detail-header">
+                            <div>
+                                <h2>Normalización de datos</h2>
+                                <p>No se encontraron datos manuales que requieran normalización.</p>
+                            </div>
+                            <span class="activity-status activity-status-aprobado">
+                                Sin pendientes
+                            </span>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const pendientes = normalizaciones.filter(
+                item => item.estado !== "normalizado"
+            );
+
+            contenedor.innerHTML = `
+                <div class="configuration-card activities-normalization-card">
+                    <div class="activities-detail-header">
+                        <div>
+                            <h2>Normalización de datos</h2>
+                            <p>Datos manuales detectados en el registro original.</p>
+                        </div>
+                        <span class="activity-status ${pendientes.length ? "activity-status-pendiente" : "activity-status-aprobado"}">
+                            ${pendientes.length
+                                ? `${pendientes.length} pendiente${pendientes.length === 1 ? "" : "s"}`
+                                : "Todo normalizado"}
+                        </span>
+                    </div>
+
+                    <div class="activities-normalization-list">
+                        ${normalizaciones.map(item => `
+                            <article class="activities-normalization-item" data-normalizacion-id="${item.id}">
+                                <div class="activities-normalization-item-header">
+                                    <div>
+                                        <strong>${escaparHTML(nombreTipoNormalizacion(item.tipo))}</strong>
+                                        <span>Dato original del técnico</span>
+                                    </div>
+                                    <span class="activity-status ${item.estado === "normalizado" ? "activity-status-aprobado" : "activity-status-pendiente"}">
+                                        ${item.estado === "normalizado" ? "Normalizado" : "Pendiente"}
+                                    </span>
+                                </div>
+
+                                <div class="activities-normalization-original">
+                                    ${valorOriginalTexto(item.valor_original)}
+                                </div>
+
+                                ${item.estado === "normalizado" ? `
+                                    <div class="activities-normalization-resolved">
+                                        <i class="bi bi-check-circle-fill"></i>
+                                        Este dato ya está vinculado al catálogo.
+                                    </div>
+                                ` : `
+                                    <div class="activities-normalization-controls">
+                                        <div class="activities-loading">
+                                            Preparando opciones del catálogo...
+                                        </div>
+                                    </div>
+                                `}
+                            </article>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+
+            await Promise.all(
+                normalizaciones
+                    .filter(item => item.estado !== "normalizado")
+                    .map(cargarOpcionesNormalizacion)
+            );
+
+        } catch (error) {
+            console.error(error);
+            contenedor.innerHTML = `
+                <div class="configuration-card p-4">
+                    <strong>No se pudieron cargar las normalizaciones.</strong>
+                    <p class="mb-0 mt-2 text-danger">${escaparHTML(error.message)}</p>
+                </div>
+            `;
+        }
+    }
+
+    function camposCrearNormalizacion(tipo, original = {}) {
+        const campos = {
+            site: `
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Código del site</label>
+                        <input class="form-control" data-campo="codigo"
+                            maxlength="100"
+                            value="${escaparHTML(original.codigo || "")}"
+                            placeholder="Código del site">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Nombre del site</label>
+                        <input class="form-control" data-campo="nombre"
+                            maxlength="150"
+                            value="${escaparHTML(original.nombre || "")}"
+                            placeholder="Nombre del site">
+                    </div>
+                </div>
+            `,
+            equipo: `
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Nombre del equipo</label>
+                        <input class="form-control" data-campo="nombre"
+                            maxlength="150"
+                            value="${escaparHTML(original.nombre || original.nombreEquipo || "")}">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Part Number</label>
+                        <input class="form-control" data-campo="part_number"
+                            maxlength="100"
+                            value="${escaparHTML(original.partNumber || "")}">
+                    </div>
+                    <div class="col-12">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox"
+                                data-campo="tiene_serial"
+                                ${original.requiereSerialNumber ? "checked" : ""}>
+                            <label class="form-check-label">
+                                El equipo requiere número de serie
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            `,
+            material: `
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Nombre del material</label>
+                        <input class="form-control" data-campo="nombre"
+                            maxlength="150"
+                            value="${escaparHTML(original.nombre || "")}">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Tipo / especificación</label>
+                        <input class="form-control" data-campo="tipo_especificacion"
+                            maxlength="200"
+                            value="${escaparHTML(original.tipo || "")}">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Unidad de medida</label>
+                        <input class="form-control" data-campo="unidad_medida"
+                            maxlength="50"
+                            value="${escaparHTML(original.medida || "")}">
+                    </div>
+                </div>
+            `,
+            tipo_actividad: `
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Nombre del tipo de actividad</label>
+                        <input class="form-control" data-campo="nombre"
+                            maxlength="150"
+                            value="${escaparHTML(original.nombre || "")}">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Descripción (opcional)</label>
+                        <input class="form-control" data-campo="descripcion"
+                            value=""
+                            placeholder="Descripción del tipo de actividad">
+                    </div>
+                </div>
+            `
+        };
+
+        return campos[tipo] || "";
+    }
+
+    async function cargarOpcionesNormalizacion(item) {
+        const configuracion = CATALOGOS_NORMALIZACION[item.tipo];
+
+        const tarjeta = document.querySelector(
+            `[data-normalizacion-id="${item.id}"]`
+        );
+
+        if (!configuracion || !tarjeta) return;
+
+        try {
+            const catalogo = await obtenerJSON(
+                `${API_URL}${configuracion.url}`
+            );
+
+            const controles = tarjeta.querySelector(
+                ".activities-normalization-controls"
+            );
+
+            controles.innerHTML = `
+                <label class="form-label">¿Cómo deseas normalizar este dato?</label>
+
+                <select class="form-select" data-normalizacion-mode>
+                    <option value="existente">Vincular con un elemento existente</option>
+                    <option value="crear">Crear un elemento nuevo en el catálogo</option>
+                </select>
+
+                <div data-normalizacion-existente>
+                    <label class="form-label">Elemento del catálogo</label>
+                    <select class="form-select" data-normalizacion-catalogo>
+                        <option value="">Selecciona un elemento</option>
+                        ${catalogo.map(elemento => `
+                            <option value="${elemento.id}">
+                                ${escaparHTML(configuracion.nombre(elemento))}
+                            </option>
+                        `).join("")}
+                    </select>
+                </div>
+
+                <div data-normalizacion-crear hidden>
+                    ${camposCrearNormalizacion(item.tipo, item.valor_original || {})}
+                </div>
+
+                <div class="activities-normalization-actions">
+                    <button type="button"
+                            class="btn btn-primary btn-sm"
+                            data-normalizacion-resolver
+                            data-id="${item.id}">
+                        <i class="bi bi-check-lg"></i>
+                        Confirmar normalización
+                    </button>
+                </div>
+            `;
+
+            tarjeta.dataset.tipo = item.tipo;
+
+        } catch (error) {
+            console.error(error);
+
+            const controles = tarjeta.querySelector(
+                ".activities-normalization-controls"
+            );
+
+            if (controles) {
+                controles.innerHTML = `
+                    <span class="text-danger">
+                        No se pudo cargar el catálogo:
+                        ${escaparHTML(error.message)}
+                    </span>
+                `;
+            }
+        }
+    }
+
+    async function resolverNormalizacion(boton) {
+        const id = boton.dataset.id;
+
+        const tarjeta = document.querySelector(
+            `[data-normalizacion-id="${id}"]`
+        );
+
+        if (!tarjeta) return;
+
+        const modo = tarjeta.querySelector(
+            "[data-normalizacion-mode]"
+        ).value;
+
+        const datos = {
+            crear: modo === "crear"
+        };
+
+        if (modo === "existente") {
+            const catalogoId = tarjeta.querySelector(
+                "[data-normalizacion-catalogo]"
+            ).value;
+
+            if (!catalogoId) {
+                notificar(
+                    "Selecciona un elemento del catálogo.",
+                    "error"
+                );
+                return;
+            }
+
+            datos.catalogo_id = Number(catalogoId);
+
+        } else {
+            const campos = tarjeta.querySelectorAll("[data-campo]");
+
+            campos.forEach(campo => {
+                const nombre = campo.dataset.campo;
+
+                datos[nombre] = campo.type === "checkbox"
+                    ? campo.checked
+                    : campo.value.trim();
+            });
+
+            const obligatorios = {
+                site: ["codigo", "nombre"],
+                equipo: ["nombre", "part_number"],
+                material: [
+                    "nombre",
+                    "tipo_especificacion",
+                    "unidad_medida"
+                ],
+                tipo_actividad: ["nombre"]
+            };
+
+            const faltantes = (obligatorios[tarjeta.dataset.tipo] || [])
+                .filter(campo => !datos[campo]);
+
+            if (faltantes.length) {
+                notificar(
+                    "Completa todos los campos obligatorios.",
+                    "error"
+                );
+                return;
+            }
+        }
+
+        const estadoOriginal = iniciarCargaBoton(
+            boton,
+            "Normalizando..."
+        );
+
+        try {
+            const respuesta = await apiFetch(
+                `${NORMALIZACIONES_URL}/${id}/resolver`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(datos)
+                }
+            );
+
+            const resultado = await respuesta.json().catch(() => ({}));
+
+            if (!respuesta.ok) {
+                throw new Error(
+                    resultado.detail || "No se pudo normalizar el dato."
+                );
+            }
+
+            notificar(
+                "El dato fue normalizado correctamente.",
+                "success"
+            );
+
+            await cargarNormalizaciones();
+
+        } catch (error) {
+            notificar(
+                error.message || "No se pudo completar la normalización.",
+                "error"
+            );
+
+            finalizarCargaBoton(boton, estadoOriginal);
+        }
+    }
+
+
+    $("normalizacionesActividad").addEventListener("change", evento => {
+        const selector = evento.target.closest(
+            "[data-normalizacion-mode]"
+        );
+
+        if (!selector) return;
+
+        const tarjeta = selector.closest(
+            "[data-normalizacion-id]"
+        );
+
+        const existente = tarjeta.querySelector(
+            "[data-normalizacion-existente]"
+        );
+
+        const crear = tarjeta.querySelector(
+            "[data-normalizacion-crear]"
+        );
+
+        const modoCrear = selector.value === "crear";
+
+        existente.hidden = modoCrear;
+        crear.hidden = !modoCrear;
+    });
+
+    $("normalizacionesActividad").addEventListener("click", evento => {
+        const boton = evento.target.closest(
+            "[data-normalizacion-resolver]"
+        );
+
+        if (!boton || boton.disabled) return;
+
+        resolverNormalizacion(boton);
+    });
+
+
+
     function listaTexto(items) {
         if (!Array.isArray(items) || !items.length) {
             return '<span class="text-muted">No especificado</span>';
@@ -470,6 +915,7 @@
 
             renderizarRegistro(registro);
             renderizarHistorial(historial);
+            await cargarNormalizaciones();
 
             if (registro.estado === "aprobado") {
                 $("btnVolverBandeja").href = "aprobadas.html";

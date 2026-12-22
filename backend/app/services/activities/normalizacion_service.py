@@ -337,47 +337,141 @@ class ActivitiesRecordNormalizationService:
     # RESOLVER NORMALIZACIÓN
     # =====================================================
 
+    def _obtener_catalogo_vinculado(self, item):
+        modelos = {
+            "site": (ActivitiesSite, item.site_id),
+            "equipo": (ActivitiesEquipment, item.equipo_id),
+            "material": (ActivitiesMaterial, item.material_id),
+            "tipo_actividad": (
+                ActivitiesType,
+                item.tipo_actividad_id,
+            ),
+        }
+
+        modelo, catalogo_id = modelos[item.tipo]
+
+        catalogo = self.db.get(modelo, catalogo_id)
+
+        if not catalogo:
+            raise ValueError(
+                "No se pudo recuperar el elemento del catálogo."
+            )
+
+        return catalogo
+
+    def _actualizar_dato_registro(self, item, catalogo):
+        registro = self._obtener_registro(item.actividad_id)
+        original = item.valor_original or {}
+
+        if item.tipo == "site":
+            registro.site = {
+                "id": catalogo.id,
+                "codigo": catalogo.codigo,
+                "nombre": catalogo.nombre,
+                "clienteNombre": original.get("clienteNombre", ""),
+            }
+            registro.site_manual = False
+
+        elif item.tipo == "equipo":
+            equipos = [
+                dict(equipo)
+                for equipo in (registro.equipos or [])
+            ]
+
+            if item.indice >= len(equipos):
+                raise ValueError(
+                    "No se encontró el equipo que debe normalizarse."
+                )
+
+            equipo = equipos[item.indice]
+
+            equipo.update({
+                "id": catalogo.id,
+                "nombre": catalogo.nombre,
+                "partNumber": catalogo.part_number,
+                "equipoManual": False,
+                "requiereSerialNumber": catalogo.tiene_serial,
+            })
+
+            equipos[item.indice] = equipo
+            registro.equipos = equipos
+
+        elif item.tipo == "material":
+            materiales = [
+                dict(material)
+                for material in (registro.materiales or [])
+            ]
+
+            if item.indice >= len(materiales):
+                raise ValueError(
+                    "No se encontró el material que debe normalizarse."
+                )
+
+            material = materiales[item.indice]
+
+            material.update({
+                "id": catalogo.id,
+                "nombre": catalogo.nombre,
+                "tipo": catalogo.tipo_especificacion,
+                "medida": catalogo.unidad_medida,
+                "materialManual": False,
+            })
+
+            materiales[item.indice] = material
+            registro.materiales = materiales
+
+        elif item.tipo == "tipo_actividad":
+            registro.actividad_otro = catalogo.nombre
+
+        registro.updated_at = datetime.utcnow()
+
     def resolver(
         self,
         normalizacion_id: int,
         usuario_id: int,
         datos,
     ):
-
         item = self._obtener_normalizacion(
             normalizacion_id
         )
 
-        if datos.crear and datos.catalogo_id:
-            raise ValueError(
-                "Selecciona vincular un elemento existente "
-                "o crear uno nuevo, no ambas opciones."
-            )
-
-        if datos.crear:
-            self._crear_en_catalogo(
-                item,
-                datos,
-            )
-
-        elif datos.catalogo_id:
-            self._vincular_existente(
-                item,
-                datos.catalogo_id,
-            )
-
-        else:
-            raise ValueError(
-                "Debes seleccionar un elemento del catálogo "
-                "o indicar que deseas crear uno nuevo."
-            )
-
-        item.estado = "normalizado"
-        item.normalizado_por = usuario_id
-        item.fecha_normalizacion = datetime.utcnow()
-        item.updated_at = datetime.utcnow()
-
         try:
+            if datos.crear and datos.catalogo_id:
+                raise ValueError(
+                    "Selecciona vincular un elemento existente "
+                    "o crear uno nuevo, no ambas opciones."
+                )
+
+            if datos.crear:
+                self._crear_en_catalogo(
+                    item,
+                    datos,
+                )
+
+            elif datos.catalogo_id:
+                self._vincular_existente(
+                    item,
+                    datos.catalogo_id,
+                )
+
+            else:
+                raise ValueError(
+                    "Debes seleccionar un elemento del catálogo "
+                    "o indicar que deseas crear uno nuevo."
+                )
+
+            catalogo = self._obtener_catalogo_vinculado(item)
+
+            self._actualizar_dato_registro(
+                item,
+                catalogo,
+            )
+
+            item.estado = "normalizado"
+            item.normalizado_por = usuario_id
+            item.fecha_normalizacion = datetime.utcnow()
+            item.updated_at = datetime.utcnow()
+
             self.db.commit()
             self.db.refresh(item)
 

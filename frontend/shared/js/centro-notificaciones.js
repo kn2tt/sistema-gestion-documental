@@ -204,23 +204,37 @@
         );
     }
 
+
     function formatearFecha(fecha) {
         if (!fecha) return "";
 
-        const valor = new Date(fecha);
+        // El backend almacena las fechas sin zona horaria,
+        // pero sus valores representan UTC.
+        let fechaUTC = String(fecha).trim();
+
+        const tieneZonaHoraria = /(?:Z|[+-]\d{2}:\d{2})$/i.test(fechaUTC);
+
+        if (!tieneZonaHoraria) {
+            fechaUTC += "Z";
+        }
+
+        const valor = new Date(fechaUTC);
 
         if (Number.isNaN(valor.getTime())) {
             return "";
         }
 
         return valor.toLocaleString("es-PE", {
+            timeZone: "America/Lima",
             day: "2-digit",
             month: "short",
             year: "numeric",
             hour: "2-digit",
-            minute: "2-digit"
+            minute: "2-digit",
+            hour12: true
         });
     }
+
 
     function obtenerDestino(notificacion) {
         const id = notificacion.entidad_id;

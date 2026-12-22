@@ -1544,6 +1544,128 @@
 
 
 /* =========================================================
+   NORMALIZACIÓN DE DATOS MANUALES
+========================================================= */
+
+.activities-normalization-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.activities-normalization-list {
+    display: grid;
+    gap: 15px;
+    padding: 22px 25px;
+}
+
+.activities-normalization-item {
+    padding: 17px;
+    border: 1px solid #e7eaf0;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.activities-normalization-item-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.activities-normalization-item-header strong,
+.activities-normalization-item-header span {
+    display: block;
+}
+
+.activities-normalization-item-header strong {
+    color: #374151;
+    font-size: 13px;
+}
+
+.activities-normalization-item-header div > span {
+    margin-top: 4px;
+    color: #8a92a0;
+    font-size: 11px;
+}
+
+.activities-normalization-original {
+    display: grid;
+    gap: 5px;
+    padding: 12px;
+    border-radius: 7px;
+    background: #f8fafc;
+    color: #596273;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.activities-normalization-controls {
+    display: grid;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.activities-normalization-controls .form-label {
+    margin-bottom: -4px;
+    color: #374151;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.activities-normalization-controls .form-select {
+    font-size: 12px;
+}
+
+.activities-normalization-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.activities-normalization-resolved {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 13px;
+    color: #047857;
+    font-size: 12px;
+}
+
+@media (max-width: 576px) {
+    .activities-normalization-list {
+        padding: 15px;
+    }
+
+    .activities-normalization-item {
+        padding: 13px;
+    }
+
+    .activities-normalization-item-header {
+        align-items: flex-start;
+    }
+}
+
+
+.activities-normalization-controls [hidden] {
+    display: none !important;
+}
+
+.activities-normalization-controls .form-control {
+    font-size: 12px;
+}
+
+.activities-normalization-controls .form-check-label {
+    font-size: 12px;
+    color: #596273;
+}
+
+.activities-normalization-controls .form-check-input {
+    cursor: pointer;
+}
+
+
+/* =========================================================
    RESPONSIVE
    ========================================================= */
 
