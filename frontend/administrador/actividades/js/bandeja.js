@@ -118,7 +118,9 @@
                         <td>${registro.fecha_revision ? new Date(registro.fecha_revision).toLocaleString("es-PE") : "—"}</td>
                     `}
                     <td class="text-end">
-                        <a class="table-action view" href="detalle.html?id=${registro.id}" title="Revisar detalle">
+                        <a class="table-action view"
+                        href="detalle.html?id=${registro.id}&origen=${ESTADO === "aprobado" ? "aprobadas" : "pendientes"}"
+                        title="Revisar detalle">
                             <i class="bi bi-eye"></i>
                         </a>
                     </td>

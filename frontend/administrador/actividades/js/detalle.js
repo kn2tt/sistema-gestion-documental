@@ -3,9 +3,21 @@
 
     const API_URL = "http://127.0.0.1:8000";
     const BASE = `${API_URL}/actividades/registros`;
-    const recordId = new URLSearchParams(window.location.search).get("id");
+
+    const parametros = new URLSearchParams(window.location.search);
+    const recordId = parametros.get("id");
+    const origenBandeja = parametros.get("origen");
 
     const $ = id => document.getElementById(id);
+
+    // Establecer el módulo activo antes de que sidebar.js cargue el menú.
+    const sidebarMount = $("sidebarMount");
+
+    if (sidebarMount) {
+        sidebarMount.dataset.active = origenBandeja === "aprobadas"
+            ? "activities-approved"
+            : "activities-pending";
+    }
 
     function notificar(mensaje, tipo = "info") {
         window.mostrarNotificacion(mensaje, tipo);
@@ -77,49 +89,6 @@
 
     function renderizarRegistro(registro) {
         registroActual = registro;
-
-        // Mantener seleccionado el módulo correspondiente al estado.
-        const claveMenu = registro.estado === "aprobado"
-            ? "activities-approved"
-            : "activities-pending";
-
-        function actualizarSidebar() {
-            const sidebar = $("sidebar");
-
-            if (!sidebar) return false;
-
-            const elementoActivo = sidebar.querySelector(
-                `[data-menu-key="${claveMenu}"]`
-            );
-
-            if (!elementoActivo) return false;
-
-            sidebar.querySelectorAll("[data-menu-key]").forEach(item => {
-                item.classList.remove("active");
-            });
-
-            elementoActivo.classList.add("active");
-
-            return true;
-        }
-
-        // Si el sidebar todavía no terminó de cargarse,
-        // esperar hasta que aparezca en el documento.
-        if (!actualizarSidebar()) {
-            const observer = new MutationObserver(() => {
-                if (actualizarSidebar()) {
-                    observer.disconnect();
-                }
-            });
-
-            observer.observe(document.body, {
-                childList: true,
-                subtree: true
-            });
-
-            // Evitar mantener el observador indefinidamente.
-            window.setTimeout(() => observer.disconnect(), 5000);
-        }
 
         const botonVolver = $("btnVolverBandeja");
 
