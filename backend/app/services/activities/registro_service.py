@@ -140,6 +140,34 @@ class ActivitiesRecordService:
 
         self.repository.create_review(review)
 
+    def _incrementar_version_correccion_si_corresponde(
+        self,
+        record,
+    ):
+        """
+        Incrementa la versión una sola vez por cada ciclo
+        de corrección posterior a una observación.
+        """
+
+        historial = self.repository.get_reviews(record.id)
+
+        ultima_observacion = next(
+            (
+                item
+                for item in reversed(historial)
+                if item.accion == "observar"
+            ),
+            None,
+        )
+
+        if (
+            ultima_observacion
+            and record.version == ultima_observacion.version
+        ):
+            record.version += 1
+
+        record.updated_at = datetime.utcnow()
+
     def _validar_propietario(
         self,
         record,
@@ -562,8 +590,9 @@ class ActivitiesRecordService:
                 else None
             )
 
-            record.version += 1
-            record.updated_at = datetime.utcnow()
+            self._incrementar_version_correccion_si_corresponde(
+                record
+            )
 
             self.repository.update(record)
 
@@ -732,8 +761,9 @@ class ActivitiesRecordService:
 
             self.repository.create_evidence(evidencia)
 
-            record.version += 1
-            record.updated_at = datetime.utcnow()
+            self._incrementar_version_correccion_si_corresponde(
+                record
+            )
 
             self.repository.update(record)
 
@@ -807,8 +837,9 @@ class ActivitiesRecordService:
         try:
             self.repository.deactivate_evidence(evidencia)
 
-            record.version += 1
-            record.updated_at = datetime.utcnow()
+            self._incrementar_version_correccion_si_corresponde(
+                record
+            )
 
             self.repository.update(record)
 

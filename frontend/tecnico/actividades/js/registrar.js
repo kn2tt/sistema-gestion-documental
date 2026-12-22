@@ -1232,11 +1232,12 @@
 
                             <button
                                 type="button"
-                                class="btn btn-sm btn-outline-danger"
+                                class="table-action delete"
                                 data-retirar-evidencia="${item.id}"
+                                title="Retirar evidencia"
+                                aria-label="Retirar evidencia"
                             >
-                                <i class="bi bi-trash3"></i>
-                                Retirar
+                                <i class="bi bi-trash"></i>
                             </button>
                         </div>
                     `).join("")}
@@ -1518,7 +1519,10 @@
                     "success"
                 );
 
-                window.location.href = `detalle.html?id=${resultado.id}`;
+                window.setTimeout(() => {
+                    window.location.href = `detalle.html?id=${resultado.id}`;
+                }, 2900);
+
                 return;
             }
 
@@ -1553,7 +1557,9 @@
                 "success"
             );
 
-            window.location.href = `detalle.html?id=${recordId}`;
+            window.setTimeout(() => {
+                window.location.href = `detalle.html?id=${recordId}`;
+            }, 2900);
 
         } catch (error) {
             console.error("Error al guardar la actividad:", error);

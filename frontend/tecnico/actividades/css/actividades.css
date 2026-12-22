@@ -1522,35 +1522,24 @@
     white-space: nowrap;
 }
 
-/* =========================================================
-   SCROLLBAR DEL MENÚ LATERAL
-   ========================================================= */
+/* Mantener los colores originales durante el procesamiento */
 
-.sidebar,
-.sidebar-nav {
-    scrollbar-width: thin;
-    scrollbar-color: rgba(148, 163, 184, 0.38) transparent;
+.btn.btn-activity-approve:disabled,
+.btn.btn-activity-approve[aria-busy="true"],
+.btn.btn-activity-return:disabled,
+.btn.btn-activity-return[aria-busy="true"] {
+    border-color: #2563eb;
+    background-color: #2563eb;
+    color: #ffffff;
+    opacity: .7;
+    cursor: wait;
 }
 
-.sidebar::-webkit-scrollbar,
-.sidebar-nav::-webkit-scrollbar {
-    width: 6px;
-}
-
-.sidebar::-webkit-scrollbar-track,
-.sidebar-nav::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.sidebar::-webkit-scrollbar-thumb,
-.sidebar-nav::-webkit-scrollbar-thumb {
-    border-radius: 10px;
-    background: rgba(148, 163, 184, 0.38);
-}
-
-.sidebar::-webkit-scrollbar-thumb:hover,
-.sidebar-nav::-webkit-scrollbar-thumb:hover {
-    background: rgba(148, 163, 184, 0.58);
+.btn.btn-activity-approve:disabled:hover,
+.btn.btn-activity-return:disabled:hover {
+    border-color: #2563eb;
+    background-color: #2563eb;
+    color: #ffffff;
 }
 
 
