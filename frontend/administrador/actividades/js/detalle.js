@@ -110,7 +110,7 @@
             </div>
             ${estado === "pendiente" ? `
                 <div class="activities-review-actions">
-                    <button type="button" class="btn btn-outline-warning" id="btnObservar">
+                    <button type="button" class="btn btn-activity-observe" id="btnObservar">
                         <i class="bi bi-exclamation-circle"></i> Observar
                     </button>
                     <button type="button" class="btn btn-activity-approve" id="btnAprobar">

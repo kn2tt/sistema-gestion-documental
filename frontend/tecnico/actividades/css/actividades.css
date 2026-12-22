@@ -1339,30 +1339,66 @@
     line-height: 1.7;
 }
 
-/* Botón de aprobación */
-.btn-activity-approve {
+/* =========================================================
+   BOTONES DE REVISIÓN
+   Identidad visual de Gestión Documental
+========================================================= */
+
+/* Aprobar y devolver: azul principal */
+.btn-activity-approve,
+.btn-activity-return {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 7px;
     min-height: 37px;
     padding: 8px 14px;
-    border: 1px solid #059669;
+    border: 1px solid #2563eb;
     border-radius: 7px;
-    background: #059669;
+    background: #2563eb;
     color: #ffffff;
     font-size: 12px;
     font-weight: 600;
     transition: background .2s ease, border-color .2s ease;
 }
 
-.btn-activity-approve:hover {
-    border-color: #047857;
-    background: #047857;
+.btn-activity-approve:hover,
+.btn-activity-return:hover {
+    border-color: #1d4ed8;
+    background: #1d4ed8;
     color: #ffffff;
 }
 
-.btn-activity-approve:disabled {
+.btn-activity-approve:disabled,
+.btn-activity-return:disabled {
+    opacity: .7;
+    cursor: wait;
+}
+
+/* Observar: azul delineado */
+.btn-activity-observe {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 37px;
+    padding: 8px 14px;
+    border: 1px solid #2563eb;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background .2s ease, color .2s ease;
+}
+
+.btn-activity-observe:hover {
+    background: #eff6ff;
+    border-color: #2563eb;
+    color: #1d4ed8;
+}
+
+.btn-activity-observe:disabled {
     opacity: .7;
     cursor: wait;
 }
@@ -1413,6 +1449,27 @@
 
 @media (max-width: 576px) {
     .activities-page .activities-summary {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================================
+   RESUMEN EXCLUSIVO DE MIS REGISTROS - TÉCNICO
+========================================================= */
+
+.activities-page .activities-my-records-summary {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 992px) {
+    .activities-page .activities-my-records-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .activities-page .activities-my-records-summary {
         grid-template-columns: 1fr;
     }
 }
