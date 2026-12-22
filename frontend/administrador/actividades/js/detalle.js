@@ -7,6 +7,10 @@
 
     const $ = id => document.getElementById(id);
 
+    function notificar(mensaje, tipo = "info") {
+        window.mostrarNotificacion(mensaje, tipo);
+    }
+
     let registroActual = null;
 
     const modalObservar = bootstrap.Modal.getOrCreateInstance(
@@ -231,7 +235,6 @@
         if (estado === "pendiente") {
             $("btnObservar")?.addEventListener("click", () => {
                 $("motivoObservacion").value = "";
-                $("motivoObservacion").classList.remove("is-invalid");
                 modalObservar.show();
             });
 
@@ -270,12 +273,14 @@
         const observacion = $("motivoObservacion").value.trim();
 
         if (!observacion) {
-            $("motivoObservacion").classList.add("is-invalid");
+            notificar(
+                "Debes indicar el motivo de la observación.",
+                "error"
+            );
+
             $("motivoObservacion").focus();
             return;
         }
-
-        $("motivoObservacion").classList.remove("is-invalid");
 
         await revisarRegistro({
             accion: "observar",

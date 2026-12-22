@@ -1404,14 +1404,15 @@
 }
 
 /* Confirmación de aprobación */
+/* Confirmación de aprobación */
 .activities-approve-confirmation {
     display: flex;
     align-items: flex-start;
     gap: 14px;
     padding: 15px;
-    border: 1px solid #a7f3d0;
+    border: 1px solid #bfdbfe;
     border-radius: 10px;
-    background: #ecfdf5;
+    background: #eff6ff;
 }
 
 .activities-approve-confirmation-icon {
@@ -1422,8 +1423,8 @@
     width: 38px;
     height: 38px;
     border-radius: 9px;
-    background: #d1fae5;
-    color: #047857;
+    background: #dbeafe;
+    color: #1d4ed8;
     font-size: 18px;
 }
 
