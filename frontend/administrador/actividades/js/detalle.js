@@ -78,6 +78,49 @@
     function renderizarRegistro(registro) {
         registroActual = registro;
 
+        // Mantener seleccionado el módulo correspondiente al estado.
+        const claveMenu = registro.estado === "aprobado"
+            ? "activities-approved"
+            : "activities-pending";
+
+        function actualizarSidebar() {
+            const sidebar = $("sidebar");
+
+            if (!sidebar) return false;
+
+            const elementoActivo = sidebar.querySelector(
+                `[data-menu-key="${claveMenu}"]`
+            );
+
+            if (!elementoActivo) return false;
+
+            sidebar.querySelectorAll("[data-menu-key]").forEach(item => {
+                item.classList.remove("active");
+            });
+
+            elementoActivo.classList.add("active");
+
+            return true;
+        }
+
+        // Si el sidebar todavía no terminó de cargarse,
+        // esperar hasta que aparezca en el documento.
+        if (!actualizarSidebar()) {
+            const observer = new MutationObserver(() => {
+                if (actualizarSidebar()) {
+                    observer.disconnect();
+                }
+            });
+
+            observer.observe(document.body, {
+                childList: true,
+                subtree: true
+            });
+
+            // Evitar mantener el observador indefinidamente.
+            window.setTimeout(() => observer.disconnect(), 5000);
+        }
+
         const botonVolver = $("btnVolverBandeja");
 
         if (botonVolver) {
