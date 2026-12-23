@@ -289,11 +289,29 @@ class ActivitiesRecordService:
                 )
             )
 
-        if normalizaciones:
-            self.db.add_all(normalizaciones)
+        # Evitar duplicar normalizaciones que ya existen.
+        existentes = {
+            (item.tipo, item.indice)
+            for item in (
+                self.db.query(ActivitiesRecordNormalization)
+                .filter(
+                    ActivitiesRecordNormalization.actividad_id == record.id
+                )
+                .all()
+            )
+        }
+
+        normalizaciones_nuevas = [
+            item
+            for item in normalizaciones
+            if (item.tipo, item.indice) not in existentes
+        ]
+
+        if normalizaciones_nuevas:
+            self.db.add_all(normalizaciones_nuevas)
             self.db.flush()
 
-        return normalizaciones
+        return normalizaciones_nuevas
 
     # =====================================================
     # VALIDACIÓN DE EVIDENCIAS
@@ -737,20 +755,17 @@ class ActivitiesRecordService:
             record.fecha_revision = None
             record.updated_at = datetime.utcnow()
 
-            # Recalcular las normalizaciones según los datos corregidos.
-            normalizaciones_anteriores = (
-                self.db.query(ActivitiesRecordNormalization)
-                .filter(
-                    ActivitiesRecordNormalization.actividad_id == record.id
-                )
-                .all()
-            )
-
-            for normalizacion in normalizaciones_anteriores:
-                self.db.delete(normalizacion)
+            # Eliminar únicamente las normalizaciones que siguen pendientes.
+            # Las que ya fueron resueltas deben conservar sus vínculos al catálogo.
+            self.db.query(ActivitiesRecordNormalization).filter(
+                ActivitiesRecordNormalization.actividad_id == record.id,
+                ActivitiesRecordNormalization.estado != "normalizado",
+            ).delete(synchronize_session=False)
 
             self.db.flush()
 
+            # Registrar nuevamente los datos manuales que todavía requieren
+            # normalización, evitando duplicar los elementos ya resueltos.
             self._registrar_normalizaciones_pendientes(record)
 
             self.repository.update(record)
