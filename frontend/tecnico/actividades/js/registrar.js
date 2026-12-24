@@ -800,6 +800,7 @@
         }
 
         equiposSeleccionados.push({
+            id: manual ? null : catalogo.id,
             nombre,
             partNumber,
             serialNumber: requiereSerial ? serialNumber : "",
@@ -931,6 +932,7 @@
         }
 
         materialesSeleccionados.push({
+            id: manual ? null : material.id,
             nombre,
             tipo,
             medida,
