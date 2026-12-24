@@ -13,3 +13,6 @@ from app.models.activities.registro import (
 from app.models.activities.normalizacion import (
     ActivitiesRecordNormalization,
 )
+from app.models.activities.registro_tipo import ActivitiesRecordType
+from app.models.activities.registro_equipo import ActivitiesRecordEquipment
+from app.models.activities.registro_material import ActivitiesRecordMaterial

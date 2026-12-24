@@ -41,3 +41,6 @@ from app.models.activities import ActivitiesRecord
 from app.models.activities import ActivitiesRecordEvidence
 from app.models.activities import ActivitiesRecordReview
 from app.models.activities import ActivitiesRecordNormalization
+from app.models.activities import ActivitiesRecordType
+from app.models.activities import ActivitiesRecordEquipment
+from app.models.activities import ActivitiesRecordMaterial

@@ -86,6 +86,17 @@ class ActivitiesRecord(Base):
         nullable=False,
     )
 
+    site_id: Mapped[int | None] = mapped_column(
+        ForeignKey("activities_sites.id", ondelete="RESTRICT"),
+        nullable=True,
+        index=True,
+    )
+
+    site_catalogo: Mapped["ActivitiesSite | None"] = relationship(
+        "ActivitiesSite",
+        foreign_keys=[site_id],
+    )
+
     descripcion: Mapped[str] = mapped_column(
         Text,
         nullable=False,
@@ -170,6 +181,25 @@ class ActivitiesRecord(Base):
         cascade="all, delete-orphan",
         order_by="ActivitiesRecordReview.id",
     )
+
+    tipos_relacionados: Mapped[list["ActivitiesRecordType"]] = relationship(
+        back_populates="registro",
+        cascade="all, delete-orphan",
+        order_by="ActivitiesRecordType.orden",
+    )
+
+    equipos_relacionados: Mapped[list["ActivitiesRecordEquipment"]] = relationship(
+        back_populates="registro",
+        cascade="all, delete-orphan",
+        order_by="ActivitiesRecordEquipment.orden",
+    )
+
+    materiales_relacionados: Mapped[list["ActivitiesRecordMaterial"]] = relationship(
+        back_populates="registro",
+        cascade="all, delete-orphan",
+        order_by="ActivitiesRecordMaterial.orden",
+    )
+
 
 
 class ActivitiesRecordEvidence(Base):
