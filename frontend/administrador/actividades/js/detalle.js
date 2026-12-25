@@ -106,87 +106,76 @@
         );
     }
 
-    function obtenerPendientesNormalizacion() {
-        return normalizacionesActividad.filter(
-            item => item.estado !== "normalizado"
-        );
-    }
-
-    function alertaNormalizaciones() {
-        const pendientes = obtenerPendientesNormalizacion();
-
-        if (!pendientes.length) return "";
-
-        return `
-            <div class="alert alert-warning mb-3">
-                <div class="d-flex align-items-start gap-2">
-                    <i class="bi bi-exclamation-triangle-fill mt-1"></i>
-                    <div>
-                        <strong>Hay ${pendientes.length} dato${pendientes.length === 1 ? "" : "s"} pendiente${pendientes.length === 1 ? "" : "s"} de normalizar.</strong>
-                        <div class="small mt-1">
-                            Puedes vincularlos con un elemento existente o crear uno nuevo
-                            directamente desde el campo correspondiente.
-                            Esto no impide aprobar la actividad.
-                        </div>
-                    </div>
-                </div>
-            </div>
-        `;
-    }
-
     function indicadorNormalizacion(item) {
         if (!item || item.estado === "normalizado") return "";
 
         return `
-            <div class="mt-2" data-normalizacion-inline="${item.id}">
-                <div class="d-flex align-items-center flex-wrap gap-2">
-                    <span class="text-warning small">
-                        <i class="bi bi-exclamation-circle"></i>
-                        Pendiente de normalizar
-                    </span>
-                    <button type="button"
-                        class="btn btn-outline-primary btn-sm"
-                        data-normalizacion-abrir="${item.id}">
-                        <i class="bi bi-link-45deg"></i>
-                        Normalizar
-                    </button>
-                </div>
-                <div class="mt-2" data-normalizacion-panel="${item.id}" hidden>
-                    <div class="border rounded p-3 bg-light">
-                        <div class="mb-3">
+            <div class="activities-normalization" data-normalizacion-inline="${item.id}">
+                <button
+                    type="button"
+                    class="activities-normalization-trigger"
+                    data-normalizacion-abrir="${item.id}">
+                    <i class="bi bi-link-45deg"></i>
+                    Normalizar dato
+                </button>
+
+                <div
+                    class="activities-normalization-panel"
+                    data-normalizacion-panel="${item.id}"
+                    hidden>
+
+                    <div class="activities-normalization-content">
+
+                        <div class="activities-normalization-field">
                             <label class="form-label">Acción</label>
                             <select class="form-select" data-normalizacion-mode>
                                 <option value="existente">Vincular con un elemento existente</option>
                                 <option value="crear">Crear un elemento nuevo</option>
                             </select>
                         </div>
-                        <div data-normalizacion-existente>
+
+                        <div
+                            class="activities-normalization-field"
+                            data-normalizacion-existente>
+
                             <label class="form-label">Elemento del catálogo</label>
+
                             <select class="form-select" data-normalizacion-catalogo>
                                 <option value="">Cargando catálogo...</option>
                             </select>
                         </div>
-                        <div data-normalizacion-crear hidden>
+
+                        <div
+                            class="activities-normalization-field"
+                            data-normalizacion-crear
+                            hidden>
+
                             ${camposCrearNormalizacion(item.tipo, item.valor_original || {})}
                         </div>
-                        <div class="d-flex flex-wrap gap-2 mt-3">
-                            <button type="button"
+
+                        <div class="activities-normalization-actions">
+                            <button
+                                type="button"
                                 class="btn btn-primary btn-sm"
                                 data-normalizacion-resolver="${item.id}">
                                 <i class="bi bi-check-lg"></i>
-                                Guardar normalización
+                                Guardar
                             </button>
-                            <button type="button"
-                                class="btn btn-outline-secondary btn-sm"
+
+                            <button
+                                type="button"
+                                class="btn btn-light btn-sm"
                                 data-normalizacion-cancelar="${item.id}">
                                 Cancelar
                             </button>
                         </div>
+
                     </div>
                 </div>
             </div>
         `;
     }
+
 
     function camposCrearNormalizacion(tipo, original = {}) {
         const campos = {
@@ -523,7 +512,6 @@
             <div>
                 <strong>${estadoTexto(estado)}</strong>
                 <span>Actividad #${registro.id} · Versión ${registro.version} · Enviada por ${escaparHTML(registro.usuario_nombre)}</span>
-                ${alertaNormalizaciones()}
             </div>
             ${estado === "pendiente" ? `
                 <div class="activities-review-actions">
