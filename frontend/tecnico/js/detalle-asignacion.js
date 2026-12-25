@@ -1430,33 +1430,12 @@ async function enviarChecklistTecnico() {
             "success"
         );
 
-        if (datos.estado) {
-            const asignacionesRespuesta = await apiFetch(
-                `${API_URL}/asignaciones/tecnico/mis-asignaciones`
-            );
+        // Redirigir al registro de actividades después del envío exitoso.
+        window.setTimeout(() => {
+            window.location.href = "actividades/registrar.html";
+        }, 1800);
 
-            if (asignacionesRespuesta.ok) {
-                const asignaciones = await asignacionesRespuesta.json();
-
-                const asignacionActual = asignaciones.find(
-                    item => Number(item.id) === Number(assignmentId)
-                );
-
-                if (asignacionActual) {
-                    actualizarEncabezado(asignacionActual);
-                }
-            }
-        }
-
-        for (const itemId of evidenciasPorItem.keys()) {
-            const lista = document.getElementById(
-                `evidencias-item-${itemId}`
-            );
-
-            if (lista && !lista.hidden) {
-                await cargarEvidenciasItem(itemId);
-            }
-        }
+        return;
 
     } catch (error) {
         console.error("Error al enviar el checklist:", error);
