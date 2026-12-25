@@ -1,6 +1,8 @@
 from sqlalchemy.orm import Session
 
 from app.models.activities.tipo_actividad import ActivitiesType
+from app.models.activities.registro_tipo import ActivitiesRecordType
+from app.models.activities.normalizacion import ActivitiesRecordNormalization
 
 from app.repositories.activities.tipo_actividad_repository import (
     ActivitiesTypeRepository,
@@ -15,6 +17,7 @@ from app.schemas.activities.tipo_actividad import (
 class ActivitiesTypeService:
 
     def __init__(self, db: Session):
+        self.db = db
         self.repository = ActivitiesTypeRepository(db)
 
     def get_by_id(self, tipo_id: int) -> ActivitiesType | None:
@@ -87,10 +90,25 @@ class ActivitiesTypeService:
         return self.repository.update(tipo)
 
     def delete(self, tipo_id: int) -> None:
-
         tipo = self.repository.get_by_id(tipo_id)
 
         if not tipo:
             raise ValueError("El tipo de actividad no existe.")
+
+        utilizado = self.db.query(ActivitiesRecordType.id).filter(
+            ActivitiesRecordType.tipo_actividad_id == tipo_id
+        ).first()
+
+        normalizado = self.db.query(
+            ActivitiesRecordNormalization.id
+        ).filter(
+            ActivitiesRecordNormalization.tipo_actividad_id == tipo_id
+        ).first()
+
+        if utilizado or normalizado:
+            raise ValueError(
+                "No se puede eliminar este tipo de actividad porque "
+                "está vinculado a uno o más registros."
+            )
 
         self.repository.delete(tipo)

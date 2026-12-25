@@ -1,5 +1,6 @@
 import re
 import uuid
+from decimal import Decimal
 
 from datetime import datetime
 from io import BytesIO
@@ -33,6 +34,15 @@ from app.schemas.activities.registro import (
 from app.models.activities.normalizacion import (
     ActivitiesRecordNormalization,
 )
+
+from app.models.activities.registro_tipo import ActivitiesRecordType
+from app.models.activities.registro_equipo import ActivitiesRecordEquipment
+from app.models.activities.registro_material import ActivitiesRecordMaterial
+
+from app.models.activities.site import ActivitiesSite
+from app.models.activities.equipo import ActivitiesEquipment
+from app.models.activities.material import ActivitiesMaterial
+from app.models.activities.tipo_actividad import ActivitiesType
 
 from app.services.notification_service import NotificationService
 
@@ -314,6 +324,190 @@ class ActivitiesRecordService:
         return normalizaciones_nuevas
 
     # =====================================================
+    # SINCRONIZACIÓN DE RELACIONES CON CATÁLOGOS
+    # =====================================================
+
+    def _sincronizar_relaciones_catalogos(self, record):
+        """
+        Sincroniza los datos JSON del registro con las relaciones
+        oficiales de Sites, tipos, equipos y materiales.
+
+        Los elementos manuales sin ID permanecen sin relación
+        hasta que sean normalizados.
+        """
+
+        # -------------------------------------------------
+        # SITE
+        # -------------------------------------------------
+
+        site_id = None
+
+        if not record.site_manual and isinstance(record.site, dict):
+            site_id = record.site.get("id")
+
+        if site_id:
+            site = self.db.get(ActivitiesSite, int(site_id))
+
+            if not site:
+                raise ValueError(
+                    "El Site seleccionado ya no existe en el catálogo."
+                )
+
+            cliente_id = (record.cliente or {}).get("id")
+
+            if cliente_id and site.cliente_id != int(cliente_id):
+                raise ValueError(
+                    "El Site seleccionado no pertenece al cliente."
+                )
+
+            record.site_id = site.id
+        else:
+            record.site_id = None
+
+        # -------------------------------------------------
+        # EQUIPOS
+        # -------------------------------------------------
+
+        self.db.query(ActivitiesRecordEquipment).filter(
+            ActivitiesRecordEquipment.actividad_id == record.id
+        ).delete(synchronize_session=False)
+
+        for indice, equipo_data in enumerate(record.equipos or []):
+            if not isinstance(equipo_data, dict):
+                continue
+
+            equipo_id = equipo_data.get("id")
+
+            if not equipo_id:
+                continue
+
+            equipo = self.db.get(
+                ActivitiesEquipment,
+                int(equipo_id),
+            )
+
+            if not equipo:
+                raise ValueError(
+                    f"El equipo de la posición {indice + 1} "
+                    "ya no existe en el catálogo."
+                )
+
+            serial = (
+                equipo_data.get("serialNumber")
+                or equipo_data.get("serial_number")
+                or None
+            )
+
+            if equipo.tiene_serial and not serial:
+                raise ValueError(
+                    f"El equipo {equipo.nombre} requiere número de serie."
+                )
+
+            self.db.add(
+                ActivitiesRecordEquipment(
+                    actividad_id=record.id,
+                    equipo_id=equipo.id,
+                    orden=indice,
+                    serial_number=serial,
+                )
+            )
+
+        # -------------------------------------------------
+        # MATERIALES
+        # -------------------------------------------------
+
+        self.db.query(ActivitiesRecordMaterial).filter(
+            ActivitiesRecordMaterial.actividad_id == record.id
+        ).delete(synchronize_session=False)
+
+        for indice, material_data in enumerate(record.materiales or []):
+            if not isinstance(material_data, dict):
+                continue
+
+            material_id = material_data.get("id")
+
+            if not material_id:
+                continue
+
+            material = self.db.get(
+                ActivitiesMaterial,
+                int(material_id),
+            )
+
+            if not material:
+                raise ValueError(
+                    f"El material de la posición {indice + 1} "
+                    "ya no existe en el catálogo."
+                )
+
+            cantidad = Decimal(
+                str(material_data.get("cantidad") or 0)
+            )
+
+            if cantidad <= 0:
+                raise ValueError(
+                    f"La cantidad del material {material.nombre} "
+                    "debe ser mayor que cero."
+                )
+
+            self.db.add(
+                ActivitiesRecordMaterial(
+                    actividad_id=record.id,
+                    material_id=material.id,
+                    orden=indice,
+                    cantidad=cantidad,
+                )
+            )
+
+        # -------------------------------------------------
+        # TIPOS DE ACTIVIDAD
+        # -------------------------------------------------
+
+        self.db.query(ActivitiesRecordType).filter(
+            ActivitiesRecordType.actividad_id == record.id
+        ).delete(synchronize_session=False)
+
+        tipos_vinculados = set()
+
+        for indice, actividad_data in enumerate(record.actividades or []):
+            if isinstance(actividad_data, dict):
+                tipo_id = actividad_data.get("id")
+                nombre = actividad_data.get("nombre")
+            else:
+                valor = str(actividad_data).strip()
+                tipo_id = int(valor) if valor.isdigit() else None
+                nombre = None if tipo_id else valor
+
+            tipo = None
+
+            if tipo_id:
+                tipo = self.db.get(ActivitiesType, tipo_id)
+            elif nombre:
+                tipo = self.db.query(ActivitiesType).filter(
+                    ActivitiesType.nombre == nombre
+                ).first()
+
+            if not tipo:
+                # Un texto sin correspondencia con el catálogo
+                # no debe convertirse en un ID inventado.
+                continue
+
+            if tipo.id in tipos_vinculados:
+                continue
+
+            tipos_vinculados.add(tipo.id)
+
+            self.db.add(
+                ActivitiesRecordType(
+                    actividad_id=record.id,
+                    tipo_actividad_id=tipo.id,
+                    orden=indice,
+                )
+            )
+
+        self.db.flush()
+
+    # =====================================================
     # VALIDACIÓN DE EVIDENCIAS
     # =====================================================
 
@@ -563,6 +757,8 @@ class ActivitiesRecordService:
         try:
             self.repository.create(record)
 
+            self._sincronizar_relaciones_catalogos(record)
+
             self._registrar_normalizaciones_pendientes(record)
 
             for archivo in evidencias_preparadas:
@@ -696,6 +892,8 @@ class ActivitiesRecordService:
                 record
             )
 
+            self._sincronizar_relaciones_catalogos(record)
+            self._registrar_normalizaciones_pendientes(record)
             self.repository.update(record)
 
             self._registrar_historial(
@@ -767,7 +965,7 @@ class ActivitiesRecordService:
             # Registrar nuevamente los datos manuales que todavía requieren
             # normalización, evitando duplicar los elementos ya resueltos.
             self._registrar_normalizaciones_pendientes(record)
-
+            self._sincronizar_relaciones_catalogos(record)
             self.repository.update(record)
 
             self._registrar_historial(

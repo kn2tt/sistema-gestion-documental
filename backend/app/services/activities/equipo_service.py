@@ -1,6 +1,8 @@
 from sqlalchemy.orm import Session
 
 from app.models.activities.equipo import ActivitiesEquipment
+from app.models.activities.registro_equipo import ActivitiesRecordEquipment
+from app.models.activities.normalizacion import ActivitiesRecordNormalization
 
 from app.repositories.activities.equipo_repository import (
     ActivitiesEquipmentRepository,
@@ -15,6 +17,7 @@ from app.schemas.activities.equipo import (
 class ActivitiesEquipmentService:
 
     def __init__(self, db: Session):
+        self.db = db
         self.repository = ActivitiesEquipmentRepository(db)
 
     def get_by_id(
@@ -95,10 +98,27 @@ class ActivitiesEquipmentService:
         return self.repository.update(equipo)
 
     def delete(self, equipo_id: int) -> None:
-
         equipo = self.repository.get_by_id(equipo_id)
 
         if not equipo:
             raise ValueError("El equipo no existe.")
+
+        utilizado = self.db.query(
+            ActivitiesRecordEquipment.id
+        ).filter(
+            ActivitiesRecordEquipment.equipo_id == equipo_id
+        ).first()
+
+        normalizado = self.db.query(
+            ActivitiesRecordNormalization.id
+        ).filter(
+            ActivitiesRecordNormalization.equipo_id == equipo_id
+        ).first()
+
+        if utilizado or normalizado:
+            raise ValueError(
+                "No se puede eliminar este equipo porque "
+                "está vinculado a uno o más registros."
+            )
 
         self.repository.delete(equipo)

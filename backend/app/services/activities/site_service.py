@@ -2,6 +2,8 @@ from sqlalchemy.orm import Session
 
 from app.models.activities.site import ActivitiesSite
 from app.models.activities.cliente import ActivitiesClient
+from app.models.activities.registro import ActivitiesRecord
+from app.models.activities.normalizacion import ActivitiesRecordNormalization
 
 from app.repositories.activities.site_repository import (
     ActivitiesSiteRepository,
@@ -20,6 +22,7 @@ from app.schemas.activities.site import (
 class ActivitiesSiteService:
 
     def __init__(self, db: Session):
+        self.db = db
         self.repository = ActivitiesSiteRepository(db)
         self.client_repository = ActivitiesClientRepository(db)
 
@@ -109,10 +112,27 @@ class ActivitiesSiteService:
         return self.repository.update(site)
 
     def delete(self, site_id: int) -> None:
-
         site = self.repository.get_by_id(site_id)
 
         if not site:
             raise ValueError("El site no existe.")
+
+        utilizado = self.db.query(
+            ActivitiesRecord.id
+        ).filter(
+            ActivitiesRecord.site_id == site_id
+        ).first()
+
+        normalizado = self.db.query(
+            ActivitiesRecordNormalization.id
+        ).filter(
+            ActivitiesRecordNormalization.site_id == site_id
+        ).first()
+
+        if utilizado or normalizado:
+            raise ValueError(
+                "No se puede eliminar este site porque "
+                "está vinculado a uno o más registros."
+            )
 
         self.repository.delete(site)

@@ -138,7 +138,12 @@ class ActivitiesRecordNormalizationService:
             registro = self._obtener_registro(item.actividad_id)
             cliente_id = self._obtener_cliente_id(registro)
 
-            if catalogo.cliente_id != cliente_id:
+            if not cliente_id:
+                raise ValueError(
+                    "No se pudo identificar el cliente de la actividad."
+                )
+
+            if catalogo.cliente_id != int(cliente_id):
                 raise ValueError(
                     "El site seleccionado no pertenece al cliente "
                     "de la actividad."
@@ -201,6 +206,17 @@ class ActivitiesRecordNormalizationService:
                 if datos.tiene_serial is not None
                 else bool(original.get("requiereSerialNumber"))
             )
+
+            serial = (
+                original.get("serialNumber")
+                or original.get("serial_number")
+            )
+
+            if tiene_serial and not serial:
+                raise ValueError(
+                    "No puedes crear un equipo que requiere número "
+                    "de serie si el registro original no tiene uno."
+                )
 
             catalogo = ActivitiesEquipment(
                 nombre=nombre,

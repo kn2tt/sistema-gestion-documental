@@ -1,6 +1,8 @@
 from sqlalchemy.orm import Session
 
 from app.models.activities.material import ActivitiesMaterial
+from app.models.activities.registro_material import ActivitiesRecordMaterial
+from app.models.activities.normalizacion import ActivitiesRecordNormalization
 
 from app.repositories.activities.material_repository import (
     ActivitiesMaterialRepository,
@@ -15,6 +17,7 @@ from app.schemas.activities.material import (
 class ActivitiesMaterialService:
 
     def __init__(self, db: Session):
+        self.db = db
         self.repository = ActivitiesMaterialRepository(db)
 
     def get_by_id(
@@ -96,10 +99,27 @@ class ActivitiesMaterialService:
         return self.repository.update(material)
 
     def delete(self, material_id: int) -> None:
-
         material = self.repository.get_by_id(material_id)
 
         if not material:
             raise ValueError("El material no existe.")
+
+        utilizado = self.db.query(
+            ActivitiesRecordMaterial.id
+        ).filter(
+            ActivitiesRecordMaterial.material_id == material_id
+        ).first()
+
+        normalizado = self.db.query(
+            ActivitiesRecordNormalization.id
+        ).filter(
+            ActivitiesRecordNormalization.material_id == material_id
+        ).first()
+
+        if utilizado or normalizado:
+            raise ValueError(
+                "No se puede eliminar este material porque "
+                "está vinculado a uno o más registros."
+            )
 
         self.repository.delete(material)
