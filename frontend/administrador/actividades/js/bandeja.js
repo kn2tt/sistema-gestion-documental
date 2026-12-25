@@ -96,10 +96,32 @@
             `;
         } else {
             tbody.innerHTML = filtrados.map(registro => `
-                <tr>
+                <tr class="${registro.normalizacion_pendiente ? "requires-normalization" : ""}">
                     <td>
                         <div class="activities-record-name">
-                            <strong>Actividad #${registro.id}</strong>
+                            <div class="activities-record-title">
+                                <strong>Actividad #${registro.id}</strong>
+
+                                ${registro.normalizacion_pendiente ? `
+                                    <span
+                                        class="activities-normalization-indicator"
+                                        title="Esta actividad requiere normalización"
+                                        aria-label="Requiere normalización"
+                                    >
+                                        <svg
+                                            viewBox="0 0 24 24"
+                                            aria-hidden="true"
+                                        >
+                                            <path
+                                                d="M10.35 3.85a1.9 1.9 0 0 1 3.3 0l7.1 12.3a1.9 1.9 0 0 1-1.65 2.85H4.9a1.9 1.9 0 0 1-1.65-2.85z"
+                                            />
+                                            <path d="M12 8v4.8"/>
+                                            <circle cx="12" cy="16.1" r=".75"/>
+                                        </svg>
+                                    </span>
+                                ` : ""}
+                            </div>
+
                             <span>Versión ${registro.version}</span>
                         </div>
                     </td>

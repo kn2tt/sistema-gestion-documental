@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.models.notification import Notification
 from app.models.user import User
+from app.models.activities.normalizacion import ActivitiesRecordNormalization
 
 
 logger = logging.getLogger(__name__)
@@ -185,6 +186,34 @@ class NotificationService:
             )
         ) or 0
 
+        # Identificar las actividades notificadas que todavía
+        # tienen elementos pendientes de normalización.
+
+        actividades_ids = {
+            item.entidad_id
+            for item in notificaciones
+            if item.entidad_tipo == "actividad"
+            and item.entidad_id is not None
+        }
+
+        actividades_con_normalizacion = set()
+
+        if actividades_ids:
+            actividades_con_normalizacion = set(
+                db.execute(
+                    select(
+                        ActivitiesRecordNormalization.actividad_id
+                    )
+                    .where(
+                        ActivitiesRecordNormalization.actividad_id.in_(
+                            actividades_ids
+                        ),
+                        ActivitiesRecordNormalization.estado == "pendiente",
+                    )
+                    .distinct()
+                ).scalars().all()
+            )
+
         return {
             "items": [
                 {
@@ -196,6 +225,11 @@ class NotificationService:
                     "entidad_id": item.entidad_id,
                     "fecha_creacion": item.fecha_creacion,
                     "leida": item.fecha_lectura is not None,
+
+                    "normalizacion_pendiente": (
+                        item.entidad_tipo == "actividad"
+                        and item.entidad_id in actividades_con_normalizacion
+                    ),
                 }
                 for item in notificaciones
             ],

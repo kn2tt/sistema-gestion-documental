@@ -90,6 +90,56 @@
     </main>
 </div>
 
+
+<!-- MODAL NORMALIZAR -->
+<div class="modal fade activities-normalization-modal"
+     id="modalNormalizacion"
+     tabindex="-1"
+     aria-labelledby="normalizacionModalTitulo"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <h5 class="modal-title" id="normalizacionModalTitulo">
+                        Normalizar dato
+                    </h5>
+                    <p class="mb-0 text-muted small">
+                        Vincula el dato con un elemento del catálogo o registra uno nuevo.
+                    </p>
+                </div>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar">
+                </button>
+            </div>
+
+            <div class="modal-body" id="normalizacionModalBody">
+            </div>
+
+            <div class="modal-footer">
+                <button type="button"
+                        class="btn btn-light"
+                        data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+
+                <button type="button"
+                        class="btn btn-activity-approve"
+                        id="btnGuardarNormalizacion">
+                    <i class="bi bi-check-lg"></i>
+                    Guardar normalización
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
 <!-- MODAL APROBAR -->
 <div class="modal fade" id="modalAprobar" tabindex="-1"
      aria-labelledby="modalAprobarLabel" aria-hidden="true">

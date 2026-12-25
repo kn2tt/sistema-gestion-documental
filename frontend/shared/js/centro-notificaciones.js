@@ -618,7 +618,29 @@
             item.fecha_creacion
         );
 
-        contenido.append(titulo, mensaje, fecha);
+        contenido.appendChild(titulo);
+
+        if (item.normalizacion_pendiente) {
+            const advertencia = document.createElement("span");
+
+            advertencia.className = "notification-normalization-warning";
+
+            advertencia.innerHTML = `
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                        d="M10.35 3.85a1.9 1.9 0 0 1 3.3 0l7.1 12.3a1.9 1.9 0 0 1-1.65 2.85H4.9a1.9 1.9 0 0 1-1.65-2.85z"
+                    />
+                    <path d="M12 8v4.8"/>
+                    <circle cx="12" cy="16.1" r=".75"/>
+                </svg>
+
+                <span>Requiere normalización</span>
+            `;
+
+            contenido.appendChild(advertencia);
+        }
+
+        contenido.append(mensaje, fecha);
 
         const indicador = document.createElement("span");
         indicador.className = "notification-center-unread-dot";

@@ -80,6 +80,17 @@ class ActivitiesRecordService:
             f"{usuario.nombre} {usuario.apellido}"
         ).strip()
 
+    def _tiene_normalizacion_pendiente(self, actividad_id):
+        return (
+            self.db.query(ActivitiesRecordNormalization.id)
+            .filter(
+                ActivitiesRecordNormalization.actividad_id == actividad_id,
+                ActivitiesRecordNormalization.estado == "pendiente",
+            )
+            .first()
+            is not None
+        )
+
     def _datos_registro(self, record):
         return {
             "id": record.id,
@@ -105,6 +116,9 @@ class ActivitiesRecordService:
             "avance": record.avance,
             "pendientes": record.pendientes,
             "estado": record.estado,
+            "normalizacion_pendiente": (
+                self._tiene_normalizacion_pendiente(record.id)
+            ),
             "observacion": record.observacion,
             "revisado_por": record.revisado_por,
             "fecha_revision": (
@@ -112,6 +126,14 @@ class ActivitiesRecordService:
                 if record.fecha_revision else None
             ),
             "version": record.version,
+            "created_at": (
+                record.created_at.isoformat()
+                if record.created_at else None
+            ),
+            "updated_at": (
+                record.updated_at.isoformat()
+                if record.updated_at else None
+            ),
             "evidencias": [
                 {
                     "id": evidencia.id,
@@ -695,7 +717,12 @@ class ActivitiesRecordService:
     def listar_registros(self, estado=None):
         self._validar_estado(estado)
 
-        return self.repository.get_all(estado)
+        registros = self.repository.get_all(estado)
+
+        return [
+            self._datos_registro(registro)
+            for registro in registros
+        ]
 
     def obtener_mi_registro(
         self,
@@ -712,7 +739,9 @@ class ActivitiesRecordService:
         return record
 
     def obtener_registro_admin(self, record_id):
-        return self._obtener_registro(record_id)
+        record = self._obtener_registro(record_id)
+
+        return self._datos_registro(record)
 
     def obtener_historial(self, record_id):
         self._obtener_registro(record_id)

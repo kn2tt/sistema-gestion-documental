@@ -471,3 +471,39 @@
         transition: none;
     }
 }
+
+/* =========================================
+   ADVERTENCIA DE NORMALIZACIÓN
+   ========================================= */
+
+.notification-normalization-warning {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 6px;
+    width: fit-content;
+    margin: 3px 0;
+    padding: 5px 8px;
+    border: 1px solid #fed7aa;
+    border-radius: 6px;
+    background: #fff7ed;
+    color: #c2410c;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.notification-normalization-warning svg {
+    flex: 0 0 15px;
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.notification-normalization-warning svg circle {
+    fill: currentColor;
+    stroke: none;
+}

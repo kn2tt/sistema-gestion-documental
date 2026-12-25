@@ -33,6 +33,12 @@
         $("modalAprobar")
     );
 
+    const modalNormalizacion = bootstrap.Modal.getOrCreateInstance(
+        $("modalNormalizacion")
+    );
+
+    let normalizacionActivaId = null;
+
     function escaparHTML(valor) {
         return String(valor ?? "").replace(/[&<>"']/g, caracter => ({
             "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
@@ -110,7 +116,7 @@
         if (!item || item.estado === "normalizado") return "";
 
         return `
-            <div class="activities-normalization" data-normalizacion-inline="${item.id}">
+            <div class="activities-normalization">
                 <button
                     type="button"
                     class="activities-normalization-trigger"
@@ -118,60 +124,6 @@
                     <i class="bi bi-link-45deg"></i>
                     Normalizar dato
                 </button>
-
-                <div
-                    class="activities-normalization-panel"
-                    data-normalizacion-panel="${item.id}"
-                    hidden>
-
-                    <div class="activities-normalization-content">
-
-                        <div class="activities-normalization-field">
-                            <label class="form-label">Acción</label>
-                            <select class="form-select" data-normalizacion-mode>
-                                <option value="existente">Vincular con un elemento existente</option>
-                                <option value="crear">Crear un elemento nuevo</option>
-                            </select>
-                        </div>
-
-                        <div
-                            class="activities-normalization-field"
-                            data-normalizacion-existente>
-
-                            <label class="form-label">Elemento del catálogo</label>
-
-                            <select class="form-select" data-normalizacion-catalogo>
-                                <option value="">Cargando catálogo...</option>
-                            </select>
-                        </div>
-
-                        <div
-                            class="activities-normalization-field"
-                            data-normalizacion-crear
-                            hidden>
-
-                            ${camposCrearNormalizacion(item.tipo, item.valor_original || {})}
-                        </div>
-
-                        <div class="activities-normalization-actions">
-                            <button
-                                type="button"
-                                class="btn btn-primary btn-sm"
-                                data-normalizacion-resolver="${item.id}">
-                                <i class="bi bi-check-lg"></i>
-                                Guardar
-                            </button>
-
-                            <button
-                                type="button"
-                                class="btn btn-light btn-sm"
-                                data-normalizacion-cancelar="${item.id}">
-                                Cancelar
-                            </button>
-                        </div>
-
-                    </div>
-                </div>
             </div>
         `;
     }
@@ -262,6 +214,53 @@
         return campos[tipo] || "";
     }
 
+    function resumenOriginalNormalizacion(item) {
+        const original = item.valor_original || {};
+
+        const campos = {
+            site: [
+                ["Código", original.codigo],
+                ["Nombre", original.nombre]
+            ],
+            equipo: [
+                ["Equipo", original.nombre || original.nombreEquipo],
+                ["Part Number", original.partNumber || original.part_number],
+                ["Número de serie", original.serialNumber || original.serial_number]
+            ],
+            material: [
+                ["Material", original.nombre],
+                ["Tipo / especificación", original.tipo],
+                ["Unidad", original.medida],
+                ["Cantidad", original.cantidad]
+            ],
+            tipo_actividad: [
+                ["Actividad", original.nombre]
+            ]
+        };
+
+        const valores = (campos[item.tipo] || [])
+            .filter(([etiqueta, valor]) =>
+                valor !== null && valor !== undefined && valor !== ""
+            );
+
+        if (!valores.length) return "";
+
+        return `
+            <div class="activities-normalization-original-summary">
+                <strong>Datos originales del registro</strong>
+
+                <div>
+                    ${valores.map(([etiqueta, valor]) => `
+                        <span>
+                            <small>${escaparHTML(etiqueta)}</small>
+                            <strong>${escaparHTML(valor)}</strong>
+                        </span>
+                    `).join("")}
+                </div>
+            </div>
+        `;
+    }
+
     async function cargarNormalizaciones() {
         normalizacionesActividad = await obtenerJSON(
             `${NORMALIZACIONES_URL}/actividad/${recordId}`
@@ -273,23 +272,74 @@
     }
 
     async function abrirPanelNormalizacion(id) {
-        const panel = document.querySelector(
-            `[data-normalizacion-panel="${id}"]`
-        );
-
         const item = normalizacionesActividad.find(
             normalizacion => Number(normalizacion.id) === Number(id)
         );
 
-        if (!panel || !item) return;
+        if (!item) return;
 
-        panel.hidden = false;
+        normalizacionActivaId = Number(id);
 
-        const selector = panel.querySelector(
+        const nombres = {
+            site: "Site",
+            equipo: "equipo",
+            material: "material",
+            tipo_actividad: "tipo de actividad"
+        };
+
+        $("normalizacionModalTitulo").textContent =
+            `Normalizar ${nombres[item.tipo] || "dato"}`;
+
+        const body = $("normalizacionModalBody");
+
+        body.innerHTML = `
+            ${resumenOriginalNormalizacion(item)}
+
+            <div class="activities-normalization-content">
+
+                <div class="activities-normalization-field">
+                    <label class="form-label">Acción</label>
+
+                    <select class="form-select" data-normalizacion-mode>
+                        <option value="existente">
+                            Vincular con un elemento existente
+                        </option>
+                        <option value="crear">
+                            Crear un elemento nuevo
+                        </option>
+                    </select>
+                </div>
+
+                <div
+                    class="activities-normalization-field"
+                    data-normalizacion-existente>
+
+                    <label class="form-label">Elemento del catálogo</label>
+
+                    <select class="form-select" data-normalizacion-catalogo>
+                        <option value="">Cargando catálogo...</option>
+                    </select>
+                </div>
+
+                <div
+                    class="activities-normalization-field"
+                    data-normalizacion-crear
+                    hidden>
+
+                    ${camposCrearNormalizacion(
+                        item.tipo,
+                        item.valor_original || {}
+                    )}
+                </div>
+
+            </div>
+        `;
+
+        modalNormalizacion.show();
+
+        const selector = body.querySelector(
             "[data-normalizacion-catalogo]"
         );
-
-        if (selector.dataset.cargado === "true") return;
 
         try {
             const configuracion = CATALOGOS_NORMALIZACION[item.tipo];
@@ -300,20 +350,21 @@
 
             let elementos = catalogo;
 
-            // Los Sites deben pertenecer al cliente del registro.
             if (item.tipo === "site") {
                 const clienteId = registroActual?.cliente?.id
                     || registroActual?.cliente?.seleccionado?.id;
 
                 if (clienteId) {
                     elementos = elementos.filter(
-                        elemento => Number(elemento.cliente_id) === Number(clienteId)
+                        elemento =>
+                            Number(elemento.cliente_id) === Number(clienteId)
                     );
                 }
             }
 
             selector.innerHTML = `
                 <option value="">Selecciona un elemento</option>
+
                 ${elementos.map(elemento => `
                     <option value="${elemento.id}">
                         ${escaparHTML(configuracion.nombre(elemento))}
@@ -321,37 +372,47 @@
                 `).join("")}
             `;
 
-            selector.dataset.cargado = "true";
-
             if (!elementos.length) {
                 selector.innerHTML = `
-                    <option value="">No hay elementos disponibles. Puedes crear uno nuevo.</option>
+                    <option value="">
+                        No hay elementos disponibles.
+                    </option>
                 `;
-                panel.querySelector("[data-normalizacion-mode]").value = "crear";
-                panel.querySelector("[data-normalizacion-existente]").hidden = true;
-                panel.querySelector("[data-normalizacion-crear]").hidden = false;
+
+                body.querySelector(
+                    "[data-normalizacion-mode]"
+                ).value = "crear";
+
+                body.querySelector(
+                    "[data-normalizacion-existente]"
+                ).hidden = true;
+
+                body.querySelector(
+                    "[data-normalizacion-crear]"
+                ).hidden = false;
             }
 
         } catch (error) {
-            selector.innerHTML = `<option value="">No se pudo cargar el catálogo</option>`;
+            selector.innerHTML = `
+                <option value="">No se pudo cargar el catálogo</option>
+            `;
+
             notificar(error.message, "error");
         }
     }
 
     async function resolverNormalizacion(boton) {
-        const id = Number(boton.dataset.normalizacionResolver);
-
-        const panel = document.querySelector(
-            `[data-normalizacion-panel="${id}"]`
-        );
+        const id = normalizacionActivaId;
 
         const item = normalizacionesActividad.find(
-            normalizacion => Number(normalizacion.id) === id
+            normalizacion => Number(normalizacion.id) === Number(id)
         );
 
-        if (!panel || !item) return;
+        if (!item) return;
 
-        const modo = panel.querySelector(
+        const body = $("normalizacionModalBody");
+
+        const modo = body.querySelector(
             "[data-normalizacion-mode]"
         ).value;
 
@@ -360,7 +421,7 @@
         };
 
         if (modo === "existente") {
-            const catalogoId = panel.querySelector(
+            const catalogoId = body.querySelector(
                 "[data-normalizacion-catalogo]"
             ).value;
 
@@ -372,7 +433,7 @@
             datos.catalogo_id = Number(catalogoId);
 
         } else {
-            panel.querySelectorAll("[data-campo]").forEach(campo => {
+            body.querySelectorAll("[data-campo]").forEach(campo => {
                 datos[campo.dataset.campo] = campo.type === "checkbox"
                     ? campo.checked
                     : campo.value.trim();
@@ -381,7 +442,11 @@
             const obligatorios = {
                 site: ["codigo", "nombre"],
                 equipo: ["nombre", "part_number"],
-                material: ["nombre", "tipo_especificacion", "unidad_medida"],
+                material: [
+                    "nombre",
+                    "tipo_especificacion",
+                    "unidad_medida"
+                ],
                 tipo_actividad: ["nombre"]
             };
 
@@ -419,48 +484,64 @@
                 );
             }
 
-            notificar("El dato fue normalizado correctamente.", "success");
+            modalNormalizacion.hide();
 
-            // Volvemos a consultar los datos oficiales y sus estados.
+            normalizacionActivaId = null;
+
+            notificar(
+                "El dato fue normalizado correctamente.",
+                "success"
+            );
+
             await iniciar();
 
         } catch (error) {
             notificar(error.message, "error");
-            finalizarCargaBoton(boton, estadoOriginal);
+
+            finalizarCargaBoton(
+                boton,
+                estadoOriginal
+            );
         }
     }
 
-    $("detalleActividad").addEventListener("change", evento => {
-        const selector = evento.target.closest("[data-normalizacion-mode]");
+    $("normalizacionModalBody").addEventListener("change", evento => {
+        const selector = evento.target.closest(
+            "[data-normalizacion-mode]"
+        );
+
         if (!selector) return;
 
-        const panel = selector.closest("[data-normalizacion-panel]");
+        const body = $("normalizacionModalBody");
         const crear = selector.value === "crear";
 
-        panel.querySelector("[data-normalizacion-existente]").hidden = crear;
-        panel.querySelector("[data-normalizacion-crear]").hidden = !crear;
+        body.querySelector(
+            "[data-normalizacion-existente]"
+        ).hidden = crear;
+
+        body.querySelector(
+            "[data-normalizacion-crear]"
+        ).hidden = !crear;
     });
 
+
     $("detalleActividad").addEventListener("click", evento => {
-        const abrir = evento.target.closest("[data-normalizacion-abrir]");
-        if (abrir) {
-            abrirPanelNormalizacion(abrir.dataset.normalizacionAbrir);
-            return;
-        }
+        const abrir = evento.target.closest(
+            "[data-normalizacion-abrir]"
+        );
 
-        const cancelar = evento.target.closest("[data-normalizacion-cancelar]");
-        if (cancelar) {
-            const panel = document.querySelector(
-                `[data-normalizacion-panel="${cancelar.dataset.normalizacionCancelar}"]`
-            );
-            if (panel) panel.hidden = true;
-            return;
-        }
+        if (!abrir) return;
 
-        const resolver = evento.target.closest("[data-normalizacion-resolver]");
-        if (resolver && !resolver.disabled) {
-            resolverNormalizacion(resolver);
-        }
+        abrirPanelNormalizacion(
+            abrir.dataset.normalizacionAbrir
+        );
+    });
+
+
+    $("btnGuardarNormalizacion").addEventListener("click", () => {
+        resolverNormalizacion(
+            $("btnGuardarNormalizacion")
+        );
     });
 
     function listaTexto(items) {
@@ -558,10 +639,15 @@
                     <h3>Tipos de actividad</h3>
                     ${listaTexto(registro.actividades)}
                     ${registro.actividad_otro ? `
-                        <div class="mt-2">
-                            <strong>Otra actividad:</strong>
-                            ${escaparHTML(registro.actividad_otro)}
-                            ${indicadorNormalizacion(obtenerNormalizacion("tipo_actividad", 0))}
+                        <div class="activities-detail-other">
+                            <p>
+                                <strong>Otra actividad:</strong>
+                                ${escaparHTML(registro.actividad_otro)}
+                            </p>
+
+                            ${indicadorNormalizacion(
+                                obtenerNormalizacion("tipo_actividad", 0)
+                            )}
                         </div>
                     ` : ""}
                 </div>

@@ -106,6 +106,8 @@ class ActivitiesRecordResponse(BaseModel):
     revisado_por: int | None
     fecha_revision: datetime | None
 
+    normalizacion_pendiente: bool = False
+
     version: int
     created_at: datetime
     updated_at: datetime
