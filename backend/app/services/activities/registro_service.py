@@ -233,95 +233,120 @@ class ActivitiesRecordService:
 
     def _registrar_normalizaciones_pendientes(self, record):
         """
-        Registra los datos manuales del técnico para que
-        el administrador pueda vincularlos con los catálogos.
-
-        Los valores originales del registro nunca se modifican.
+        Registra o actualiza los datos manuales que requieren
+        normalización, conservando las normalizaciones ya resueltas
+        cuando el valor original no ha cambiado.
         """
 
-        normalizaciones = []
+        pendientes = []
 
-        # SITE MANUAL
         if record.site_manual and record.site:
-            normalizaciones.append(
-                ActivitiesRecordNormalization(
-                    actividad_id=record.id,
-                    tipo="site",
-                    indice=0,
-                    valor_original=dict(record.site),
-                    estado="pendiente",
-                )
-            )
+            pendientes.append((
+                "site",
+                0,
+                dict(record.site),
+            ))
 
-        # EQUIPOS MANUALES
         for indice, equipo in enumerate(record.equipos or []):
-            if not isinstance(equipo, dict):
-                continue
+            if isinstance(equipo, dict) and equipo.get("equipoManual"):
+                pendientes.append((
+                    "equipo",
+                    indice,
+                    dict(equipo),
+                ))
 
-            if equipo.get("equipoManual"):
-                normalizaciones.append(
-                    ActivitiesRecordNormalization(
-                        actividad_id=record.id,
-                        tipo="equipo",
-                        indice=indice,
-                        valor_original=dict(equipo),
-                        estado="pendiente",
-                    )
-                )
-
-        # MATERIALES MANUALES
         for indice, material in enumerate(record.materiales or []):
-            if not isinstance(material, dict):
-                continue
+            if isinstance(material, dict) and material.get("materialManual"):
+                pendientes.append((
+                    "material",
+                    indice,
+                    dict(material),
+                ))
 
-            if material.get("materialManual"):
-                normalizaciones.append(
-                    ActivitiesRecordNormalization(
-                        actividad_id=record.id,
-                        tipo="material",
-                        indice=indice,
-                        valor_original=dict(material),
-                        estado="pendiente",
-                    )
-                )
-
-        # ACTIVIDAD INGRESADA COMO TEXTO LIBRE
         if record.actividad_otro and record.actividad_otro.strip():
-            normalizaciones.append(
-                ActivitiesRecordNormalization(
-                    actividad_id=record.id,
-                    tipo="tipo_actividad",
-                    indice=0,
-                    valor_original={
-                        "nombre": record.actividad_otro.strip()
-                    },
-                    estado="pendiente",
-                )
-            )
+            pendientes.append((
+                "tipo_actividad",
+                0,
+                {"nombre": record.actividad_otro.strip()},
+            ))
 
-        # Evitar duplicar normalizaciones que ya existen.
-        existentes = {
-            (item.tipo, item.indice)
-            for item in (
-                self.db.query(ActivitiesRecordNormalization)
-                .filter(
-                    ActivitiesRecordNormalization.actividad_id == record.id
-                )
-                .all()
+        existentes = (
+            self.db.query(ActivitiesRecordNormalization)
+            .filter(
+                ActivitiesRecordNormalization.actividad_id == record.id
             )
+            .all()
+        )
+
+        por_clave = {
+            (item.tipo, item.indice): item
+            for item in existentes
         }
 
-        normalizaciones_nuevas = [
-            item
-            for item in normalizaciones
-            if (item.tipo, item.indice) not in existentes
-        ]
+        claves_actuales = set()
 
-        if normalizaciones_nuevas:
-            self.db.add_all(normalizaciones_nuevas)
-            self.db.flush()
+        nuevas = []
 
-        return normalizaciones_nuevas
+        for tipo, indice, valor_original in pendientes:
+            clave = (tipo, indice)
+            claves_actuales.add(clave)
+
+            anterior = por_clave.get(clave)
+
+            if anterior:
+                if (
+                    anterior.estado == "normalizado"
+                    and anterior.valor_original == valor_original
+                ):
+                    continue
+
+                if (
+                    anterior.estado != "normalizado"
+                    and anterior.valor_original == valor_original
+                ):
+                    continue
+
+                if anterior.estado == "normalizado":
+                    anterior.estado = "pendiente"
+                    anterior.normalizado_por = None
+                    anterior.fecha_normalizacion = None
+                    anterior.site_id = None
+                    anterior.equipo_id = None
+                    anterior.material_id = None
+                    anterior.tipo_actividad_id = None
+
+                anterior.valor_original = valor_original
+                anterior.updated_at = datetime.utcnow()
+                continue
+
+            nuevas.append(
+                ActivitiesRecordNormalization(
+                    actividad_id=record.id,
+                    tipo=tipo,
+                    indice=indice,
+                    valor_original=valor_original,
+                    estado="pendiente",
+                )
+            )
+
+        # Las normalizaciones pendientes que ya no corresponden
+        # a datos manuales se eliminan. Las resueltas se conservan.
+        for item in existentes:
+            clave = (item.tipo, item.indice)
+
+            if (
+                item.estado != "normalizado"
+                and clave not in claves_actuales
+            ):
+                self.db.delete(item)
+
+        if nuevas:
+            self.db.add_all(nuevas)
+
+        self.db.flush()
+
+        return nuevas
+
 
     # =====================================================
     # SINCRONIZACIÓN DE RELACIONES CON CATÁLOGOS
@@ -488,8 +513,14 @@ class ActivitiesRecordService:
                 ).first()
 
             if not tipo:
-                # Un texto sin correspondencia con el catálogo
-                # no debe convertirse en un ID inventado.
+                if tipo_id:
+                    raise ValueError(
+                        f"El tipo de actividad con ID {tipo_id} "
+                        "ya no existe en el catálogo."
+                    )
+
+                # Los nombres libres sin correspondencia permanecen
+                # sin relación; no se inventan identificadores.
                 continue
 
             if tipo.id in tipos_vinculados:
