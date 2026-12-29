@@ -70,6 +70,9 @@ from app.controllers.indicator_controller import (
 from app.controllers.notification_controller import (
     router as notification_router,
 )
+from app.controllers.preferences_controller import (
+    router as preferences_router,
+)
 from app.controllers.mobile_auth_controller import (
     router as mobile_auth_router,
 )
@@ -208,6 +211,11 @@ app.add_middleware(
 )
 
 app.include_router(auth_router)
+
+app.include_router(
+    preferences_router,
+    dependencies=[Depends(require_csrf_for_unsafe)],
+)
 
 app.include_router(mobile_auth_router)
 

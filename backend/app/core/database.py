@@ -1,3 +1,4 @@
+
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -16,6 +17,11 @@ class Settings(BaseSettings):
     SESSION_REMEMBER_DAYS: int = 7
     SESSION_COOKIE_SECURE: bool = False
     SESSION_COOKIE_SAMESITE: str = "lax"
+
+    MAILJET_API_KEY: str | None = None
+    MAILJET_SECRET_KEY: str | None = None
+    EMAIL_FROM_MAILJET: str | None = None
+    EMAIL_FROM_NAME: str = "Gestión Documental"
 
     model_config = SettingsConfigDict(
         env_file=".env",

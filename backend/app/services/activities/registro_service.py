@@ -1,5 +1,6 @@
 import re
 import uuid
+import logging
 from decimal import Decimal
 
 from datetime import datetime
@@ -46,6 +47,8 @@ from app.models.activities.tipo_actividad import ActivitiesType
 
 from app.services.notification_service import NotificationService
 
+from app.services.mailjet_service import MailjetService
+
 MAX_EVIDENCE_SIZE = 10 * 1024 * 1024
 MAX_EVIDENCE_FILES = 20
 
@@ -62,6 +65,9 @@ MIME_BY_EXTENSION = {
     ".png": "image/png",
     ".webp": "image/webp",
 }
+
+
+logger = logging.getLogger(__name__)
 
 
 class ActivitiesRecordService:
@@ -873,6 +879,20 @@ class ActivitiesRecordService:
             )
 
             NotificationService.persistir(self.db)
+
+            # Enviar confirmación únicamente al técnico que creó
+            # una actividad nueva y tiene habilitada esta preferencia.
+            # Un fallo de Mailjet nunca debe invalidar el registro.
+            try:
+                MailjetService.enviar_confirmacion_actividad(
+                    usuario=usuario,
+                    actividad=record,
+                )
+            except Exception:
+                logger.exception(
+                    "No se pudo enviar la confirmación de la actividad #%s.",
+                    record.id,
+                )
 
             return record
 
