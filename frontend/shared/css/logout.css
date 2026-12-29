@@ -58,3 +58,353 @@
         transform: rotate(360deg);
     }
 }
+
+
+
+/* =====================================================
+   PREFERENCIAS PERSONALES
+   ===================================================== */
+
+.personal-preferences-container {
+    position: relative;
+}
+
+.personal-preferences-menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    z-index: 1100;
+
+    width: 285px;
+    padding: 16px;
+
+    background: var(--white, #ffffff);
+    color: var(--text, #1e293b);
+
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 10px;
+
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
+}
+
+.personal-preferences-menu[hidden] {
+    display: none;
+}
+
+.preferences-heading {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border, #e2e8f0);
+    font-size: 13px;
+}
+
+.preferences-section {
+    padding: 14px 0;
+}
+
+.preferences-label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.preferences-theme-options {
+    display: flex;
+    gap: 8px;
+}
+
+.preferences-theme-options button {
+    flex: 1;
+    padding: 9px 5px;
+
+    border: 1px solid var(--border, #e2e8f0);
+    border-radius: 7px;
+
+    background: var(--background, #f8fafc);
+    color: var(--text, #1e293b);
+
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.preferences-theme-options button.active {
+    border-color: var(--primary, #2563eb);
+    background: var(--primary-light, #eff6ff);
+    color: var(--primary, #2563eb);
+}
+
+.preferences-theme-options button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.preferences-email {
+    padding-top: 13px;
+    border-top: 1px solid var(--border, #e2e8f0);
+}
+
+.preferences-email label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.preferences-email strong {
+    display: block;
+    font-size: 12px;
+}
+
+.preferences-email small {
+    display: block;
+    margin-top: 4px;
+    color: var(--text-secondary, #64748b);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.preferences-email input {
+    flex-shrink: 0;
+    width: 17px;
+    height: 17px;
+    accent-color: var(--primary, #2563eb);
+}
+
+
+/* =====================================================
+   TEMA OSCURO - SISTEMA DE GESTIÓN DOCUMENTAL
+   ===================================================== */
+
+:root[data-theme="oscuro"] {
+    color-scheme: dark;
+
+    --primary: #60a5fa;
+    --primary-dark: #3b82f6;
+    --primary-light: #1e3a5f;
+
+    /* Se conserva oscuro: es el fondo del sidebar */
+    --dark: #0f172a;
+    --dark-secondary: #cbd5e1;
+
+    --text: #e2e8f0;
+    --text-secondary: #cbd5e1;
+    --text-light: #94a3b8;
+
+    --background: #0f172a;
+    --white: #1e293b;
+    --border: #334155;
+
+    /* Variables de Bootstrap */
+    --bs-body-bg: #0f172a;
+    --bs-body-color: #e2e8f0;
+    --bs-border-color: #334155;
+    --bs-secondary-color: #94a3b8;
+    --bs-tertiary-bg: #1e293b;
+    --bs-emphasis-color: #f8fafc;
+    --bs-card-bg: #1e293b;
+    --bs-modal-bg: #1e293b;
+    --bs-dropdown-bg: #1e293b;
+    --bs-dropdown-color: #e2e8f0;
+    --bs-dropdown-link-color: #e2e8f0;
+    --bs-dropdown-link-hover-bg: #334155;
+    --bs-dropdown-link-hover-color: #ffffff;
+}
+
+:root[data-theme="oscuro"] body {
+    background: var(--background);
+    color: var(--text);
+}
+
+/* Superficies principales */
+
+:root[data-theme="oscuro"] .topbar,
+:root[data-theme="oscuro"] .content-card,
+:root[data-theme="oscuro"] .configuration-card,
+:root[data-theme="oscuro"] .stat-card,
+:root[data-theme="oscuro"] .admin-summary-card,
+:root[data-theme="oscuro"] .card,
+:root[data-theme="oscuro"] .modal-content,
+:root[data-theme="oscuro"] .dropdown-menu,
+:root[data-theme="oscuro"] .list-group-item,
+:root[data-theme="oscuro"] .accordion-item {
+    background-color: #1e293b;
+    color: #e2e8f0;
+    border-color: #334155;
+}
+
+/* Textos */
+
+:root[data-theme="oscuro"] .page-heading h1,
+:root[data-theme="oscuro"] .page-heading h2,
+:root[data-theme="oscuro"] .card-header h2,
+:root[data-theme="oscuro"] .topbar-user-info strong,
+:root[data-theme="oscuro"] .modal-title,
+:root[data-theme="oscuro"] .configuration-card strong,
+:root[data-theme="oscuro"] .admin-summary-card strong {
+    color: #e2e8f0;
+}
+
+:root[data-theme="oscuro"] .page-heading p,
+:root[data-theme="oscuro"] .card-header p,
+:root[data-theme="oscuro"] .text-muted {
+    color: #94a3b8 !important;
+}
+
+/* Tablas */
+
+:root[data-theme="oscuro"] .data-table,
+:root[data-theme="oscuro"] .admin-table,
+:root[data-theme="oscuro"] .table {
+    --bs-table-bg: #1e293b;
+    --bs-table-color: #e2e8f0;
+    --bs-table-border-color: #334155;
+    --bs-table-striped-bg: #243247;
+    --bs-table-striped-color: #e2e8f0;
+    --bs-table-hover-bg: #334155;
+    --bs-table-hover-color: #ffffff;
+
+    color: #e2e8f0;
+    border-color: #334155;
+}
+
+:root[data-theme="oscuro"] .data-table th,
+:root[data-theme="oscuro"] .admin-table th,
+:root[data-theme="oscuro"] .table thead th {
+    background: #172437;
+    color: #94a3b8;
+    border-color: #334155;
+}
+
+:root[data-theme="oscuro"] .data-table td,
+:root[data-theme="oscuro"] .admin-table td {
+    color: #e2e8f0;
+    border-color: #334155;
+}
+
+:root[data-theme="oscuro"] .data-table tbody tr:hover,
+:root[data-theme="oscuro"] .admin-table tbody tr:hover {
+    background: #29394f;
+}
+
+/* Formularios */
+
+:root[data-theme="oscuro"] .form-control,
+:root[data-theme="oscuro"] .form-select,
+:root[data-theme="oscuro"] .input-group-text,
+:root[data-theme="oscuro"] textarea,
+:root[data-theme="oscuro"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]) {
+    background-color: #0f172a;
+    color: #e2e8f0;
+    border-color: #475569;
+}
+
+:root[data-theme="oscuro"] .form-control::placeholder,
+:root[data-theme="oscuro"] input::placeholder,
+:root[data-theme="oscuro"] textarea::placeholder {
+    color: #94a3b8;
+}
+
+:root[data-theme="oscuro"] .form-control:focus,
+:root[data-theme="oscuro"] .form-select:focus {
+    background-color: #0f172a;
+    color: #ffffff;
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 0.2rem rgba(96, 165, 250, 0.15);
+}
+
+:root[data-theme="oscuro"] .form-select option {
+    background: #1e293b;
+    color: #e2e8f0;
+}
+
+/* Modales */
+
+:root[data-theme="oscuro"] .modal-header,
+:root[data-theme="oscuro"] .modal-footer {
+    border-color: #334155;
+}
+
+:root[data-theme="oscuro"] .modal-body {
+    color: #e2e8f0;
+}
+
+:root[data-theme="oscuro"] .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Acordeones */
+
+:root[data-theme="oscuro"] .accordion-button {
+    background: #1e293b;
+    color: #e2e8f0;
+}
+
+:root[data-theme="oscuro"] .accordion-button:not(.collapsed) {
+    background: #1e3a5f;
+    color: #bfdbfe;
+}
+
+:root[data-theme="oscuro"] .accordion-button::after {
+    filter: invert(1);
+}
+
+/* Notificaciones */
+
+:root[data-theme="oscuro"] .system-notification {
+    background: #1e293b;
+    color: #e2e8f0;
+    border-color: #334155;
+}
+
+:root[data-theme="oscuro"] .notification-title {
+    color: #f8fafc;
+}
+
+:root[data-theme="oscuro"] .notification-message {
+    color: #cbd5e1;
+}
+
+:root[data-theme="oscuro"] .notification-close {
+    color: #94a3b8;
+}
+
+:root[data-theme="oscuro"] .notification-close:hover {
+    background: #334155;
+    color: #ffffff;
+}
+
+/* Menú de preferencias */
+
+:root[data-theme="oscuro"] .personal-preferences-menu {
+    background: #1e293b;
+    color: #e2e8f0;
+    border-color: #334155;
+}
+
+:root[data-theme="oscuro"] .preferences-theme-options button {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-color: #334155;
+}
+
+:root[data-theme="oscuro"] .preferences-theme-options button.active {
+    background: #1e3a5f;
+    color: #93c5fd;
+    border-color: #3b82f6;
+}
+
+/* Enlaces */
+
+:root[data-theme="oscuro"] a:not(.btn):not(.nav-item) {
+    color: #93c5fd;
+}
+
+@media (max-width: 600px) {
+    .personal-preferences-menu {
+        position: fixed;
+        top: 62px;
+        right: 12px;
+        width: min(285px, calc(100vw - 24px));
+    }
+}

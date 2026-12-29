@@ -420,6 +420,7 @@
             // Limpiar cualquier ruta guardada por una sesión expirada.
             sessionStorage.removeItem("return_after_login");
             sessionStorage.removeItem("session_expired");
+            localStorage.removeItem("qdt_tema");
 
             // Volver al inicio de sesión.
             window.location.replace(LOGIN_URL);
@@ -474,5 +475,264 @@
     );
 
     document.body.appendChild(centroNotificaciones);
+
+
+    // =========================================
+    // PREFERENCIAS PERSONALES
+    // =========================================
+
+    async function inicializarPreferencias() {
+        const usuarioMenu = document.querySelector(".topbar-user");
+
+        if (!usuarioMenu) {
+            return;
+        }
+
+        const menuHTML = `
+            <div class="personal-preferences-menu" id="personalPreferencesMenu" hidden>
+                <div class="preferences-heading">
+                    <strong>Preferencias personales</strong>
+                </div>
+
+                <div class="preferences-section">
+                    <span class="preferences-label">Tema de la interfaz</span>
+
+                    <div class="preferences-theme-options">
+                        <button type="button" data-theme-value="claro">
+                            <i class="bi bi-sun"></i>
+                            Claro
+                        </button>
+
+                        <button type="button" data-theme-value="oscuro">
+                            <i class="bi bi-moon"></i>
+                            Oscuro
+                        </button>
+                    </div>
+                </div>
+
+                <div class="preferences-email" id="preferencesEmailSection" hidden>
+                    <label>
+                        <span>
+                            <strong>Correo de confirmación</strong>
+                            <small>Recibir un correo al registrar una actividad nueva.</small>
+                        </span>
+
+                        <input type="checkbox" id="preferencesEmailToggle">
+                    </label>
+                </div>
+            </div>
+        `;
+
+        const contenedor = usuarioMenu.parentElement;
+
+        if (!contenedor) {
+            return;
+        }
+
+        contenedor.classList.add("personal-preferences-container");
+
+        contenedor.insertAdjacentHTML("beforeend", menuHTML);
+
+        const menu = document.getElementById(
+            "personalPreferencesMenu"
+        );
+
+        const emailSection = document.getElementById(
+            "preferencesEmailSection"
+        );
+
+        const emailToggle = document.getElementById(
+            "preferencesEmailToggle"
+        );
+
+        const themeButtons = menu.querySelectorAll(
+            "[data-theme-value]"
+        );
+
+        function aplicarTema(tema) {
+            document.documentElement.dataset.theme = tema;
+
+            try {
+                localStorage.setItem("qdt_tema", tema);
+            } catch (error) {
+                console.warn("No se pudo guardar el tema localmente.", error);
+            }
+
+            themeButtons.forEach(button => {
+                button.classList.toggle(
+                    "active",
+                    button.dataset.themeValue === tema
+                );
+            });
+        }
+
+        async function actualizarPreferencias(datos) {
+            const csrfResponse = await fetch(
+                `${API_URL}/auth/csrf`,
+                {
+                    method: "GET",
+                    credentials: "include",
+                    cache: "no-store"
+                }
+            );
+
+            if (!csrfResponse.ok) {
+                throw new Error("No se pudo obtener el token de seguridad.");
+            }
+
+            const csrfData = await csrfResponse.json();
+
+            if (!csrfData.csrf_token) {
+                throw new Error("No se obtuvo el token CSRF.");
+            }
+
+            const response = await fetch(
+                `${API_URL}/preferencias/`,
+                {
+                    method: "PATCH",
+                    credentials: "include",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRF-Token": csrfData.csrf_token
+                    },
+                    body: JSON.stringify(datos)
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    result.detail || "No se pudieron guardar las preferencias."
+                );
+            }
+
+            return result;
+        }
+
+        try {
+            const response = await fetch(
+                `${API_URL}/preferencias/`,
+                {
+                    method: "GET",
+                    credentials: "include",
+                    cache: "no-store"
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("No se pudieron consultar las preferencias.");
+            }
+
+            const preferencias = await response.json();
+
+            aplicarTema(preferencias.tema || "claro");
+
+            if (preferencias.correo_confirmacion_actividad !== null) {
+                emailSection.hidden = false;
+
+                emailToggle.checked =
+                    preferencias.correo_confirmacion_actividad;
+            }
+
+        } catch (error) {
+            console.error("Error al cargar preferencias:", error);
+        }
+
+        usuarioMenu.setAttribute("role", "button");
+        usuarioMenu.setAttribute("tabindex", "0");
+        usuarioMenu.setAttribute("aria-haspopup", "true");
+        usuarioMenu.setAttribute("aria-expanded", "false");
+
+        function alternarMenu() {
+            menu.hidden = !menu.hidden;
+
+            usuarioMenu.setAttribute(
+                "aria-expanded",
+                String(!menu.hidden)
+            );
+        }
+
+        usuarioMenu.addEventListener("click", alternarMenu);
+
+        usuarioMenu.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                alternarMenu();
+            }
+        });
+
+        document.addEventListener("click", event => {
+            if (
+                !usuarioMenu.contains(event.target) &&
+                !menu.contains(event.target)
+            ) {
+                menu.hidden = true;
+                usuarioMenu.setAttribute("aria-expanded", "false");
+            }
+        });
+
+        themeButtons.forEach(button => {
+            button.addEventListener("click", async () => {
+                const tema = button.dataset.themeValue;
+
+                themeButtons.forEach(item => {
+                    item.disabled = true;
+                });
+
+                try {
+                    await actualizarPreferencias({ tema });
+
+                    aplicarTema(tema);
+
+                    window.mostrarNotificacion?.(
+                        "Tema actualizado correctamente.",
+                        "success"
+                    );
+
+                } catch (error) {
+                    window.mostrarNotificacion?.(
+                        error.message,
+                        "error"
+                    );
+
+                } finally {
+                    themeButtons.forEach(item => {
+                        item.disabled = false;
+                    });
+                }
+            });
+        });
+
+        emailToggle.addEventListener("change", async () => {
+            const valorAnterior = !emailToggle.checked;
+
+            emailToggle.disabled = true;
+
+            try {
+                await actualizarPreferencias({
+                    correo_confirmacion_actividad: emailToggle.checked
+                });
+
+                window.mostrarNotificacion?.(
+                    "Preferencia de correo actualizada.",
+                    "success"
+                );
+
+            } catch (error) {
+                emailToggle.checked = valorAnterior;
+
+                window.mostrarNotificacion?.(
+                    error.message,
+                    "error"
+                );
+
+            } finally {
+                emailToggle.disabled = false;
+            }
+        });
+    }
+
+    inicializarPreferencias();
 
 })();
