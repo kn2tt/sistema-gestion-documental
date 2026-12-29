@@ -2,6 +2,7 @@ import base64
 import json
 import logging
 import re
+import html
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
@@ -56,6 +57,8 @@ class MailjetService:
             f"{usuario.nombre} {usuario.apellido}"
         ).strip()
 
+        nombre_html = html.escape(nombre)
+
         actividad_id = actividad.id
 
         payload = {
@@ -86,7 +89,7 @@ class MailjetService:
                                 Registro recibido correctamente
                             </h2>
 
-                            <p>Hola, {nombre}.</p>
+                            <p>Hola, {nombre_html}.</p>
 
                             <p>
                                 Tu registro de actividad

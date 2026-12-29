@@ -32,8 +32,6 @@ class UserUpdate(BaseModel):
 class UserResponse(UserBase):
     id: int
     activo: bool
-    tema: str = "claro"
-    correo_confirmacion_actividad: bool = True
     fecha_creacion: datetime
     online: bool = False
     ultimo_acceso: datetime | None = None
