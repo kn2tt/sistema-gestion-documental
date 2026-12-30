@@ -25,12 +25,20 @@
     background: #ffffff;
 }
 
+/* Las tarjetas no deben crear capas por encima de los modales */
 #panel-tipos-actividades .installation-card.menu-abierto {
-    z-index: 2001;
+    z-index: auto !important;
 }
 
 #panel-tipos-actividades .installation-card.menu-abierto .client-actions {
-    z-index: 2002;
+    z-index: auto !important;
+}
+
+/* El menú flota por encima del contenido normal,
+   pero siempre por debajo de los modales Bootstrap */
+#panel-tipos-actividades .client-actions-menu {
+    position: fixed !important;
+    z-index: 1040 !important;
 }
 
 /* Estado */

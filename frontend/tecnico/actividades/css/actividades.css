@@ -1966,6 +1966,537 @@
 }
 
 
+
+/* =========================================================
+   REGISTRO DE ACTIVIDADES - TEMA OSCURO
+   Bandejas, detalle, historial y normalización
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. BANDEJAS: PENDIENTES Y APROBADAS
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .activities-page > .configuration-card,
+:root[data-theme="oscuro"] .activities-page .configuration-card {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .activities-list-toolbar {
+    background: #172437 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .activities-list-heading strong {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .activities-list-heading span {
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] .activities-search .form-control {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    border-color: #475569 !important;
+}
+
+:root[data-theme="oscuro"] .activities-search .form-control::placeholder {
+    color: #94a3b8 !important;
+}
+
+:root[data-theme="oscuro"] .activities-search > i {
+    color: #94a3b8 !important;
+}
+
+:root[data-theme="oscuro"] .activities-table thead th {
+    background: #172437 !important;
+    color: #cbd5e1 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .activities-table tbody td {
+    background: #1e293b !important;
+    color: #cbd5e1 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .activities-table tbody tr:hover td {
+    background: #29394f !important;
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .activities-record-name strong {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .activities-record-name span {
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] .activities-table-footer {
+    color: #aebed0 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .activities-empty-state strong {
+    color: #e2e8f0 !important;
+}
+
+:root[data-theme="oscuro"] .activities-empty-state span {
+    color: #aebed0 !important;
+}
+
+/* ---------------------------------------------------------
+   2. ESTADO SUPERIOR DEL DETALLE
+   "Pendiente de revisión · Actividad #..."
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .activities-detail-status {
+    background: #172f4b !important;
+    border-color: #31577f !important;
+    color: #e2e8f0 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-status strong {
+    color: #bfdbfe !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-status span {
+    color: #cbd5e1 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-status.observado {
+    background: #422b16 !important;
+    border-color: #854d0e !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-status.observado strong {
+    color: #fdba74 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-status.aprobado {
+    background: #123b30 !important;
+    border-color: #16634d !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-status.aprobado strong {
+    color: #86efac !important;
+}
+
+/* ---------------------------------------------------------
+   3. INFORMACIÓN GENERAL DE LA ACTIVIDAD
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .activities-detail-card {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-header {
+    background: #172437 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-header h2 {
+    color: #f8fafc !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-header p {
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-fields {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-fields span {
+    color: #94a3b8 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-fields strong {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-block {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-block h3 {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-block p,
+:root[data-theme="oscuro"] .activities-detail-list {
+    color: #cbd5e1 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-block p strong {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-empty {
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-other {
+    color: #e2e8f0 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-other p {
+    color: #cbd5e1 !important;
+}
+
+/* ---------------------------------------------------------
+   4. TABLAS DE EQUIPOS Y MATERIALES
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .activities-detail-card .admin-table {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-card .admin-table thead th {
+    background: #172437 !important;
+    color: #cbd5e1 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-card .admin-table tbody td {
+    background: #1e293b !important;
+    color: #cbd5e1 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-card .admin-table tbody tr:hover td {
+    background: #29394f !important;
+    color: #ffffff !important;
+}
+
+/* ---------------------------------------------------------
+   5. EVIDENCIAS FOTOGRÁFICAS
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .activities-evidence-item {
+    background: #172437 !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+:root[data-theme="oscuro"] .activities-evidence-item:hover {
+    background: #29394f !important;
+    border-color: #60a5fa !important;
+    color: #ffffff !important;
+}
+
+:root[data-theme="oscuro"] .activities-evidence-item > i {
+    color: #93c5fd !important;
+}
+
+:root[data-theme="oscuro"] .activities-evidence-item small {
+    color: #aebed0 !important;
+}
+
+/* ---------------------------------------------------------
+   6. HISTORIAL DE REVISIÓN
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .activities-history-card {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .activities-history-list {
+    background: #1e293b !important;
+}
+
+:root[data-theme="oscuro"] .activities-history-item:not(:last-child)::before {
+    background: #475569 !important;
+}
+
+:root[data-theme="oscuro"] .activities-history-marker {
+    background: #1e293b !important;
+    border-color: #60a5fa !important;
+}
+
+:root[data-theme="oscuro"] .activities-history-title strong {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .activities-history-title span {
+    background: #334155 !important;
+    color: #cbd5e1 !important;
+}
+
+:root[data-theme="oscuro"] .activities-history-content p {
+    color: #cbd5e1 !important;
+}
+
+:root[data-theme="oscuro"] .activities-history-content p i {
+    color: #94a3b8 !important;
+}
+
+:root[data-theme="oscuro"] .activities-history-content small {
+    color: #94a3b8 !important;
+}
+
+:root[data-theme="oscuro"] .activities-history-observation {
+    background: #422b16 !important;
+    border-color: #d97706 !important;
+    color: #fed7aa !important;
+}
+
+/* ---------------------------------------------------------
+   7. NORMALIZACIÓN: CONTENIDO DEL DETALLE
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .activities-normalization-content {
+    background: #172437 !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-field {
+    color: #e2e8f0 !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-field .form-label {
+    color: #e2e8f0 !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-field .form-control,
+:root[data-theme="oscuro"] .activities-normalization-field .form-select {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    border-color: #475569 !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-field option {
+    background: #1e293b !important;
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-controls {
+    color: #cbd5e1 !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-controls .form-check-label {
+    color: #cbd5e1 !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-controls .form-check-input {
+    background-color: #0f172a;
+    border-color: #64748b;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-controls .form-check-input:checked {
+    background-color: #2563eb;
+    border-color: #60a5fa;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-original-summary {
+    background: #1e293b !important;
+    border-color: #475569 !important;
+    color: #e2e8f0 !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-original-summary strong,
+:root[data-theme="oscuro"] .activities-normalization-original-summary span,
+:root[data-theme="oscuro"] .activities-normalization-original-summary p,
+:root[data-theme="oscuro"] .activities-normalization-original-summary div {
+    color: #cbd5e1 !important;
+}
+
+/* ---------------------------------------------------------
+   8. MODAL DE NORMALIZACIÓN
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .activities-normalization-modal .modal-content,
+:root[data-theme="oscuro"] .activities-normalization-modal .modal-header,
+:root[data-theme="oscuro"] .activities-normalization-modal .modal-body,
+:root[data-theme="oscuro"] .activities-normalization-modal .modal-footer {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-modal .modal-title {
+    color: #f8fafc !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-modal .modal-header p {
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-modal .modal-body {
+    color: #cbd5e1 !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-modal .form-label {
+    color: #e2e8f0 !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-modal .form-control,
+:root[data-theme="oscuro"] .activities-normalization-modal .form-select,
+:root[data-theme="oscuro"] .activities-normalization-modal textarea {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    border-color: #475569 !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-modal .form-control::placeholder,
+:root[data-theme="oscuro"] .activities-normalization-modal textarea::placeholder {
+    color: #94a3b8 !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-modal option {
+    background: #1e293b !important;
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-modal .btn-light {
+    background: #334155 !important;
+    color: #f1f5f9 !important;
+    border-color: #475569 !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-modal .btn-light:hover {
+    background: #475569 !important;
+    color: #ffffff !important;
+}
+
+/* ---------------------------------------------------------
+   9. INDICADOR DE DATOS PENDIENTES DE NORMALIZACIÓN
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .activities-normalization-indicator {
+    background: #422b16 !important;
+    color: #fbbf24 !important;
+    border: 1px solid #854d0e !important;
+    box-shadow: none !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-indicator svg {
+    stroke: currentColor !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-indicator svg circle {
+    fill: currentColor !important;
+}
+
+/* Botón para normalizar un dato */
+:root[data-theme="oscuro"] .activities-normalization-trigger {
+    background: #172f4b !important;
+    border-color: #31577f !important;
+    color: #93c5fd !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-trigger:hover {
+    background: #23466b !important;
+    border-color: #60a5fa !important;
+    color: #ffffff !important;
+}
+
+/* ---------------------------------------------------------
+   10. MODALES DE APROBACIÓN Y OBSERVACIÓN
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] #modalAprobar .modal-content,
+:root[data-theme="oscuro"] #modalObservar .modal-content,
+:root[data-theme="oscuro"] #modalAprobar .modal-header,
+:root[data-theme="oscuro"] #modalObservar .modal-header,
+:root[data-theme="oscuro"] #modalAprobar .modal-body,
+:root[data-theme="oscuro"] #modalObservar .modal-body,
+:root[data-theme="oscuro"] #modalAprobar .modal-footer,
+:root[data-theme="oscuro"] #modalObservar .modal-footer {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] #modalAprobar .modal-title,
+:root[data-theme="oscuro"] #modalObservar .modal-title {
+    color: #f8fafc !important;
+}
+
+:root[data-theme="oscuro"] #modalAprobar .modal-header p,
+:root[data-theme="oscuro"] #modalObservar .modal-header p {
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] #modalObservar .form-label {
+    color: #e2e8f0 !important;
+}
+
+:root[data-theme="oscuro"] #modalObservar textarea {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    border-color: #475569 !important;
+}
+
+:root[data-theme="oscuro"] #modalObservar textarea::placeholder {
+    color: #94a3b8 !important;
+}
+
+:root[data-theme="oscuro"] #modalAprobar .activities-approve-confirmation {
+    background: #172f4b !important;
+    border-color: #31577f !important;
+}
+
+:root[data-theme="oscuro"] #modalAprobar .activities-approve-confirmation strong {
+    color: #dbeafe !important;
+}
+
+:root[data-theme="oscuro"] #modalAprobar .activities-approve-confirmation p {
+    color: #cbd5e1 !important;
+}
+
+:root[data-theme="oscuro"] #modalAprobar .activities-approve-confirmation-icon {
+    background: #1e3a5f !important;
+    color: #93c5fd !important;
+}
+
+/* Botón observar */
+:root[data-theme="oscuro"] .btn-activity-observe {
+    background: #1e3a5f !important;
+    border-color: #60a5fa !important;
+    color: #bfdbfe !important;
+}
+
+:root[data-theme="oscuro"] .btn-activity-observe:hover {
+    background: #294d76 !important;
+    color: #ffffff !important;
+}
+
+/* ---------------------------------------------------------
+   11. ESTADOS Y TEXTOS SECUNDARIOS
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .activities-page .text-muted,
+:root[data-theme="oscuro"] .activities-detail-page .text-muted {
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] .activity-status-pendiente {
+    background: #172f4b !important;
+    color: #93c5fd !important;
+}
+
+:root[data-theme="oscuro"] .activity-status-observado {
+    background: #422b16 !important;
+    color: #fdba74 !important;
+}
+
+:root[data-theme="oscuro"] .activity-status-aprobado {
+    background: #123b30 !important;
+    color: #86efac !important;
+}
+
+
 /* =========================================================
    RESPONSIVE
    ========================================================= */

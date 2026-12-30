@@ -308,18 +308,21 @@ function obtenerTiposActividadesFiltrados() {
    10. CERRAR MENÚS
    ========================================================= */
 
+
 function cerrarMenusTiposActividades() {
 
     document.querySelectorAll(
-        "#panel-tipos-actividades .client-actions-menu.show"
+        "#panel-tipos-actividades .client-actions-menu"
     ).forEach(menu => {
-
         menu.classList.remove("show");
+    });
 
-        const tarjeta = menu.closest(".installation-card");
-
-        tarjeta?.classList.remove("menu-abierto");
-
+    // Limpiar todas las tarjetas, incluso si algún menú
+    // quedó cerrado visualmente pero conservó su estado.
+    document.querySelectorAll(
+        "#panel-tipos-actividades .installation-card.menu-abierto"
+    ).forEach(tarjeta => {
+        tarjeta.classList.remove("menu-abierto");
     });
 
 }
@@ -566,6 +569,8 @@ async function verTipoActividad(id) {
 
 function abrirModalNuevoTipoActividad() {
 
+    cerrarMenusTiposActividades();
+
     tipoActividadEditandoId = null;
 
     tipoActividadForm.reset();
@@ -593,6 +598,8 @@ function abrirModalNuevoTipoActividad() {
    ========================================================= */
 
 function abrirModalEditarTipoActividad(id) {
+
+    cerrarMenusTiposActividades();
 
     const tipo = tiposActividadesActuales.find(
         item => Number(item.id) === Number(id)
@@ -1022,6 +1029,22 @@ document.getElementById("eliminarTipoActividadModal")
         tipoActividadEliminandoId = null;
 
     });
+
+
+// Cerrar cualquier menú antes de mostrar un modal.
+[
+    "tipoActividadModal",
+    "verTipoActividadModal",
+    "eliminarTipoActividadModal"
+].forEach(id => {
+
+    const modal = document.getElementById(id);
+
+    modal?.addEventListener("show.bs.modal", () => {
+        cerrarMenusTiposActividades();
+    });
+
+});
 
 
 /* =========================================================

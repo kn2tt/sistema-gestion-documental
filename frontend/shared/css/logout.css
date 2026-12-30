@@ -2239,3 +2239,1074 @@
 :root[data-theme="oscuro"] .border-end {
     border-color: #334155 !important;
 }
+
+
+/* =========================================================
+   TEMA OSCURO - SEGUNDA CORRECCIÓN INTEGRAL
+   Rama: integracion-actividades
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. AVATARES E INICIALES DEL USUARIO
+   --------------------------------------------------------- */
+
+/* Avatar inferior del menú lateral y avatar superior */
+:root[data-theme="oscuro"] .user-avatar,
+:root[data-theme="oscuro"] .topbar-avatar {
+    background: #2563eb !important;
+    color: #ffffff !important;
+    border: 1px solid #60a5fa;
+    font-weight: 800;
+    text-shadow: none;
+    box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.12);
+}
+
+/* Texto del usuario en el menú lateral */
+:root[data-theme="oscuro"] .user-info strong {
+    color: #f8fafc !important;
+}
+
+:root[data-theme="oscuro"] .user-info span {
+    color: #aebed0 !important;
+}
+
+/* Texto del usuario en la cabecera superior */
+:root[data-theme="oscuro"] .topbar-user-info strong {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .topbar-user-info span {
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] .topbar-chevron {
+    color: #94a3b8 !important;
+}
+
+/* ---------------------------------------------------------
+   2. DASHBOARD
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .stat-card,
+:root[data-theme="oscuro"] .content-card,
+:root[data-theme="oscuro"] .quick-action,
+:root[data-theme="oscuro"] .priority-item {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+:root[data-theme="oscuro"] .stat-value,
+:root[data-theme="oscuro"] .priority-count,
+:root[data-theme="oscuro"] .project-cell strong,
+:root[data-theme="oscuro"] .tracking-content strong,
+:root[data-theme="oscuro"] .quick-action strong,
+:root[data-theme="oscuro"] .card-header h2,
+:root[data-theme="oscuro"] .quick-actions-header h2 {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .stat-label,
+:root[data-theme="oscuro"] .stat-period,
+:root[data-theme="oscuro"] .stat-footer,
+:root[data-theme="oscuro"] .project-cell span,
+:root[data-theme="oscuro"] .site-name,
+:root[data-theme="oscuro"] .document-cell,
+:root[data-theme="oscuro"] .responsible-cell > span,
+:root[data-theme="oscuro"] .tracking-content span,
+:root[data-theme="oscuro"] .card-header p,
+:root[data-theme="oscuro"] .quick-actions-header p,
+:root[data-theme="oscuro"] .quick-action span,
+:root[data-theme="oscuro"] .priority-content span {
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] .data-table th {
+    background: #172437 !important;
+    color: #cbd5e1 !important;
+}
+
+:root[data-theme="oscuro"] .data-table td {
+    color: #cbd5e1 !important;
+}
+
+:root[data-theme="oscuro"] .data-table tbody tr:hover {
+    background: #29394f !important;
+}
+
+:root[data-theme="oscuro"] .progress-bar-container {
+    background: #334155 !important;
+}
+
+/* ---------------------------------------------------------
+   3. ASIGNACIONES
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .summary-card,
+:root[data-theme="oscuro"] .filters-card,
+:root[data-theme="oscuro"] .assignments-card,
+:root[data-theme="oscuro"] .assignment-client-card,
+:root[data-theme="oscuro"] .assignment-filters,
+:root[data-theme="oscuro"] .assignment-client-dropdown,
+:root[data-theme="oscuro"] .multi-select-box,
+:root[data-theme="oscuro"] .technician-options,
+:root[data-theme="oscuro"] .technician-search,
+:root[data-theme="oscuro"] .technician-option,
+:root[data-theme="oscuro"] .technician-empty,
+:root[data-theme="oscuro"] .selected-technician,
+:root[data-theme="oscuro"] .selected-technicians {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .summary-card strong,
+:root[data-theme="oscuro"] .assignment-name,
+:root[data-theme="oscuro"] .assignment-client-info h2,
+:root[data-theme="oscuro"] .assignment-view-content strong,
+:root[data-theme="oscuro"] .assignment-client-dropdown-header h3,
+:root[data-theme="oscuro"] .assignment-client-option-name,
+:root[data-theme="oscuro"] .technician-option .person-data strong,
+:root[data-theme="oscuro"] .selected-technician,
+:root[data-theme="oscuro"] .technician-option {
+    color: #e2e8f0 !important;
+}
+
+:root[data-theme="oscuro"] .summary-card span,
+:root[data-theme="oscuro"] .assignment-code,
+:root[data-theme="oscuro"] .document-name,
+:root[data-theme="oscuro"] .site-code,
+:root[data-theme="oscuro"] .responsible-list > span,
+:root[data-theme="oscuro"] .documenter-name,
+:root[data-theme="oscuro"] .assignment-section-label,
+:root[data-theme="oscuro"] .assignment-client-info p,
+:root[data-theme="oscuro"] .assignment-view-content small,
+:root[data-theme="oscuro"] .assignment-client-dropdown-header p,
+:root[data-theme="oscuro"] .assignment-client-empty,
+:root[data-theme="oscuro"] .technician-option .person-data small,
+:root[data-theme="oscuro"] .technician-counter,
+:root[data-theme="oscuro"] .form-help,
+:root[data-theme="oscuro"] .empty-selection {
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] .filter-search input,
+:root[data-theme="oscuro"] .filter-select,
+:root[data-theme="oscuro"] .assignment-search .form-control,
+:root[data-theme="oscuro"] .technician-search input {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    border-color: #475569 !important;
+}
+
+:root[data-theme="oscuro"] .filter-search input::placeholder,
+:root[data-theme="oscuro"] .technician-search input::placeholder {
+    color: #94a3b8 !important;
+}
+
+:root[data-theme="oscuro"] .assignments-table thead th {
+    background: #172437 !important;
+    color: #cbd5e1 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .assignments-table tbody td {
+    color: #cbd5e1 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .assignments-table tbody tr:hover {
+    background: #29394f !important;
+}
+
+:root[data-theme="oscuro"] .assignment-view-card {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #475569 !important;
+}
+
+:root[data-theme="oscuro"] .assignment-view-card:hover {
+    background: #29394f !important;
+    border-color: #60a5fa !important;
+}
+
+:root[data-theme="oscuro"] .assignment-view-card.active {
+    background: #1e3a5f !important;
+    border-color: #60a5fa !important;
+    box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.15);
+}
+
+:root[data-theme="oscuro"] .assignment-view-card.active strong {
+    color: #bfdbfe !important;
+}
+
+:root[data-theme="oscuro"] .assignment-client-option {
+    background: #172437 !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .assignment-client-option:hover,
+:root[data-theme="oscuro"] .assignment-client-option.selected {
+    background: #1e3a5f !important;
+    border-color: #60a5fa !important;
+}
+
+:root[data-theme="oscuro"] .assignment-client-option-name,
+:root[data-theme="oscuro"] .assignment-client-option.selected .assignment-client-option-name {
+    color: #e2e8f0 !important;
+}
+
+/* ---------------------------------------------------------
+   4. DOCUMENTOS
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .content-card,
+:root[data-theme="oscuro"] .document-client-card,
+:root[data-theme="oscuro"] .document-status-card,
+:root[data-theme="oscuro"] .document-filters-card,
+:root[data-theme="oscuro"] .document-toolbar,
+:root[data-theme="oscuro"] .document-client-dropdown,
+:root[data-theme="oscuro"] .document-client-list,
+:root[data-theme="oscuro"] .document-client-option,
+:root[data-theme="oscuro"] .document-group,
+:root[data-theme="oscuro"] .document-group-body,
+:root[data-theme="oscuro"] .document-card,
+:root[data-theme="oscuro"] .document-file-detail {
+    background-color: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .document-group-header,
+:root[data-theme="oscuro"] .document-filter-header,
+:root[data-theme="oscuro"] .document-filter-footer {
+    background-color: #172437 !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .document-status-card,
+:root[data-theme="oscuro"] .assignment-view-card {
+    color: #e2e8f0 !important;
+}
+
+:root[data-theme="oscuro"] .document-status-card:hover,
+:root[data-theme="oscuro"] .document-client-option:hover {
+    background: #29394f !important;
+    border-color: #60a5fa !important;
+}
+
+:root[data-theme="oscuro"] .document-status-card.active,
+:root[data-theme="oscuro"] .document-client-option.selected {
+    background: #1e3a5f !important;
+    border-color: #60a5fa !important;
+    color: #bfdbfe !important;
+}
+
+:root[data-theme="oscuro"] .document-status-card *,
+:root[data-theme="oscuro"] .document-client-card *,
+:root[data-theme="oscuro"] .document-group-header *,
+:root[data-theme="oscuro"] .document-group-body * {
+    border-color: #334155;
+}
+
+:root[data-theme="oscuro"] .document-status-card strong,
+:root[data-theme="oscuro"] .document-client-card strong,
+:root[data-theme="oscuro"] .document-group-header strong,
+:root[data-theme="oscuro"] .document-file-data strong {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .document-status-card span,
+:root[data-theme="oscuro"] .document-client-card p,
+:root[data-theme="oscuro"] .document-group-header span,
+:root[data-theme="oscuro"] .document-file-data span {
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] .document-search .form-control,
+:root[data-theme="oscuro"] .document-filter-toggle,
+:root[data-theme="oscuro"] .document-filters-grid input,
+:root[data-theme="oscuro"] .document-filters-grid select {
+    background: #0f172a !important;
+    color: #e2e8f0 !important;
+    border-color: #475569 !important;
+}
+
+/* ---------------------------------------------------------
+   5. EVIDENCIAS
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .evidence-client-card,
+:root[data-theme="oscuro"] .evidence-table-card,
+:root[data-theme="oscuro"] .evidence-assignment,
+:root[data-theme="oscuro"] .evidence-assignment-header,
+:root[data-theme="oscuro"] .evidence-assignment-main,
+:root[data-theme="oscuro"] .evidence-assignment-footer,
+:root[data-theme="oscuro"] .evidence-assignment-details,
+:root[data-theme="oscuro"] .evidence-assignment-meta,
+:root[data-theme="oscuro"] .evidence-assignment-dropdown,
+:root[data-theme="oscuro"] .evidence-details-toggle,
+:root[data-theme="oscuro"] .evidence-group,
+:root[data-theme="oscuro"] .evidence-group-header,
+:root[data-theme="oscuro"] .evidence-preview,
+:root[data-theme="oscuro"] .detail-item,
+:root[data-theme="oscuro"] .evidence-file {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .evidence-assignment-dropdown button,
+:root[data-theme="oscuro"] .evidence-assignment-header button,
+:root[data-theme="oscuro"] .evidence-photo-button {
+    background: #172437 !important;
+    color: #cbd5e1 !important;
+    border-color: #475569 !important;
+}
+
+:root[data-theme="oscuro"] .evidence-assignment-dropdown button:hover,
+:root[data-theme="oscuro"] .evidence-assignment-header button:hover,
+:root[data-theme="oscuro"] .evidence-photo-button:hover {
+    background: #29394f !important;
+    color: #93c5fd !important;
+    border-color: #60a5fa !important;
+}
+
+:root[data-theme="oscuro"] .evidence-assignment-title,
+:root[data-theme="oscuro"] .evidence-assignment-title strong,
+:root[data-theme="oscuro"] .evidence-assignment-main strong,
+:root[data-theme="oscuro"] .evidence-assignment-header strong,
+:root[data-theme="oscuro"] .detail-item strong,
+:root[data-theme="oscuro"] .checklist-item-info strong,
+:root[data-theme="oscuro"] .technician-detail-list-item strong,
+:root[data-theme="oscuro"] .scope-text strong {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .evidence-assignment-title small,
+:root[data-theme="oscuro"] .evidence-assignment-title span,
+:root[data-theme="oscuro"] .evidence-assignment-main small,
+:root[data-theme="oscuro"] .evidence-assignment-footer span,
+:root[data-theme="oscuro"] .detail-item span,
+:root[data-theme="oscuro"] .checklist-item-info span,
+:root[data-theme="oscuro"] .detail-technicians-list,
+:root[data-theme="oscuro"] .scope-empty {
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] .evidence-table thead th {
+    background: #172437 !important;
+    color: #cbd5e1 !important;
+}
+
+:root[data-theme="oscuro"] .evidence-table tbody td {
+    color: #cbd5e1 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .evidence-table tbody tr:hover td {
+    background: #29394f !important;
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .technician-detail-list-item {
+    background: #172437 !important;
+    color: #cbd5e1 !important;
+    border-color: #334155 !important;
+}
+
+/* ---------------------------------------------------------
+   6. DETALLE DE ASIGNACIÓN
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .assignment-detail-card,
+:root[data-theme="oscuro"] .detail-card,
+:root[data-theme="oscuro"] .info-card,
+:root[data-theme="oscuro"] .panel-card,
+:root[data-theme="oscuro"] .workflow-card,
+:root[data-theme="oscuro"] .responsible-item,
+:root[data-theme="oscuro"] .documenter-item,
+:root[data-theme="oscuro"] .checklist-item,
+:root[data-theme="oscuro"] .checklist-template-item,
+:root[data-theme="oscuro"] .generated-checklist-group,
+:root[data-theme="oscuro"] .generated-checklist-group-header,
+:root[data-theme="oscuro"] .generated-checklist-item,
+:root[data-theme="oscuro"] .checklist-selection-group,
+:root[data-theme="oscuro"] .checklist-selection-item,
+:root[data-theme="oscuro"] .checklist-template-list-item,
+:root[data-theme="oscuro"] .checklist-template-form-item,
+:root[data-theme="oscuro"] .upload-area,
+:root[data-theme="oscuro"] .bottom-actions,
+:root[data-theme="oscuro"] .date-row {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .info-card strong,
+:root[data-theme="oscuro"] .panel-header h2,
+:root[data-theme="oscuro"] .responsible-section-title,
+:root[data-theme="oscuro"] .person-data strong,
+:root[data-theme="oscuro"] .date-row strong,
+:root[data-theme="oscuro"] .workflow-content strong,
+:root[data-theme="oscuro"] .checklist-item strong,
+:root[data-theme="oscuro"] .checklist-item-content strong,
+:root[data-theme="oscuro"] .checklist-template-item strong {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .info-label,
+:root[data-theme="oscuro"] .panel-header p,
+:root[data-theme="oscuro"] .responsible-section-description,
+:root[data-theme="oscuro"] .person-data span,
+:root[data-theme="oscuro"] .person-data small,
+:root[data-theme="oscuro"] .date-row span,
+:root[data-theme="oscuro"] .workflow-content p,
+:root[data-theme="oscuro"] .checklist-item-content p {
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] .responsible-action,
+:root[data-theme="oscuro"] .responsible-change-btn {
+    background: #29394f !important;
+    color: #bfdbfe !important;
+    border-color: #475569 !important;
+}
+
+:root[data-theme="oscuro"] .responsible-action:hover,
+:root[data-theme="oscuro"] .responsible-change-btn:hover {
+    background: #334b68 !important;
+    color: #ffffff !important;
+}
+
+/* ---------------------------------------------------------
+   7. DETALLE DE DOCUMENTOS
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .document-detail-card,
+:root[data-theme="oscuro"] .document-card,
+:root[data-theme="oscuro"] .document-file-detail,
+:root[data-theme="oscuro"] .checklist-card,
+:root[data-theme="oscuro"] .checklist-header,
+:root[data-theme="oscuro"] .checklist-groups,
+:root[data-theme="oscuro"] .checklist-item,
+:root[data-theme="oscuro"] .checklist-progress,
+:root[data-theme="oscuro"] .checklist-empty {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .document-card .section-header,
+:root[data-theme="oscuro"] .document-file-data strong,
+:root[data-theme="oscuro"] .checklist-header h2,
+:root[data-theme="oscuro"] .checklist-item strong,
+:root[data-theme="oscuro"] .checklist-summary strong {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .document-file-data span,
+:root[data-theme="oscuro"] .checklist-summary,
+:root[data-theme="oscuro"] .checklist-empty p {
+    color: #aebed0 !important;
+}
+
+/* ---------------------------------------------------------
+   8. CHECKLIST DE EVIDENCIAS
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] #checklistPanel,
+:root[data-theme="oscuro"] #checklistPanel .document-checklist-header,
+:root[data-theme="oscuro"] #checklistPanel .document-checklist-groups,
+:root[data-theme="oscuro"] #checklistPanel .generated-checklist-group,
+:root[data-theme="oscuro"] #checklistPanel .generated-checklist-group-header,
+:root[data-theme="oscuro"] #checklistPanel .generated-checklist-item,
+:root[data-theme="oscuro"] #checklistPanel .technician-checklist-item-wrapper,
+:root[data-theme="oscuro"] #checklistPanel .technician-checklist-item-wrapper > .generated-checklist-item {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] #checklistPanel .generated-checklist-group-header {
+    background: #172437 !important;
+}
+
+:root[data-theme="oscuro"] #checklistPanel .document-checklist-header h2,
+:root[data-theme="oscuro"] #checklistPanel .generated-checklist-group-info h3,
+:root[data-theme="oscuro"] #checklistPanel .generated-checklist-item-content > strong,
+:root[data-theme="oscuro"] #checklistPanel .document-checklist-empty strong {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] #checklistPanel .document-checklist-header p,
+:root[data-theme="oscuro"] #checklistPanel .document-checklist-summary,
+:root[data-theme="oscuro"] #checklistPanel .document-checklist-empty span,
+:root[data-theme="oscuro"] #checklistPanel .generated-checklist-group-info p,
+:root[data-theme="oscuro"] #checklistPanel .generated-checklist-item-content > p {
+    color: #aebed0 !important;
+}
+
+/* ---------------------------------------------------------
+   9. INDICADORES
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .indicator-card,
+:root[data-theme="oscuro"] .chart-card,
+:root[data-theme="oscuro"] .analysis-card,
+:root[data-theme="oscuro"] .table-card,
+:root[data-theme="oscuro"] .alerts-card,
+:root[data-theme="oscuro"] .document-summary,
+:root[data-theme="oscuro"] .document-summary-main,
+:root[data-theme="oscuro"] .evidence-progress-area {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .indicator-value,
+:root[data-theme="oscuro"] .indicator-label,
+:root[data-theme="oscuro"] .card-heading,
+:root[data-theme="oscuro"] .card-heading h3,
+:root[data-theme="oscuro"] .analysis-card h3,
+:root[data-theme="oscuro"] .analysis-card h4,
+:root[data-theme="oscuro"] .table-card-heading,
+:root[data-theme="oscuro"] .table-card-heading h3,
+:root[data-theme="oscuro"] .alerts-card h3,
+:root[data-theme="oscuro"] .evidence-progress-heading,
+:root[data-theme="oscuro"] .evidence-total,
+:root[data-theme="oscuro"] .document-summary-main strong,
+:root[data-theme="oscuro"] .document-summary-list strong {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .indicator-description,
+:root[data-theme="oscuro"] .indicator-tag,
+:root[data-theme="oscuro"] .chart-legend,
+:root[data-theme="oscuro"] .chart-legend-item,
+:root[data-theme="oscuro"] .document-summary-list,
+:root[data-theme="oscuro"] .empty-state,
+:root[data-theme="oscuro"] .table-empty,
+:root[data-theme="oscuro"] .evidence-stat,
+:root[data-theme="oscuro"] .evidence-stats,
+:root[data-theme="oscuro"] .indicators-footer {
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] .indicators-table thead th {
+    background: #172437 !important;
+    color: #cbd5e1 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .indicators-table tbody td {
+    background: transparent !important;
+    color: #cbd5e1 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .indicators-table tbody tr:hover td {
+    background: #29394f !important;
+    color: #ffffff !important;
+}
+
+/* ---------------------------------------------------------
+   10. CONFIGURACIÓN Y CLIENTES
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .admin-summary-card,
+:root[data-theme="oscuro"] .configuration-card,
+:root[data-theme="oscuro"] .entity-card,
+:root[data-theme="oscuro"] .template-card,
+:root[data-theme="oscuro"] .installation-card,
+:root[data-theme="oscuro"] .client-project-card,
+:root[data-theme="oscuro"] .project-item,
+:root[data-theme="oscuro"] .site-item,
+:root[data-theme="oscuro"] .config-list,
+:root[data-theme="oscuro"] .config-list-item {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .configuration-header,
+:root[data-theme="oscuro"] .configuration-tabs,
+:root[data-theme="oscuro"] .configuration-panel,
+:root[data-theme="oscuro"] .client-project-header,
+:root[data-theme="oscuro"] .client-project-body,
+:root[data-theme="oscuro"] .project-item-header,
+:root[data-theme="oscuro"] .project-sites,
+:root[data-theme="oscuro"] .site-header,
+:root[data-theme="oscuro"] .subproject-list {
+    background: #172437 !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .configuration-header h2,
+:root[data-theme="oscuro"] .panel-toolbar h3,
+:root[data-theme="oscuro"] .admin-summary-card strong,
+:root[data-theme="oscuro"] .entity-card-content strong,
+:root[data-theme="oscuro"] .template-content strong,
+:root[data-theme="oscuro"] .installation-card strong,
+:root[data-theme="oscuro"] .client-project-main strong,
+:root[data-theme="oscuro"] .project-item-main strong,
+:root[data-theme="oscuro"] .site-main-info strong,
+:root[data-theme="oscuro"] .subproject-info strong,
+:root[data-theme="oscuro"] .config-list-info strong {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .configuration-header p,
+:root[data-theme="oscuro"] .panel-toolbar p,
+:root[data-theme="oscuro"] .admin-summary-card span,
+:root[data-theme="oscuro"] .entity-card-content span,
+:root[data-theme="oscuro"] .entity-card-content small,
+:root[data-theme="oscuro"] .template-content small,
+:root[data-theme="oscuro"] .installation-card span,
+:root[data-theme="oscuro"] .client-project-main span,
+:root[data-theme="oscuro"] .project-item-main span,
+:root[data-theme="oscuro"] .site-main-info span,
+:root[data-theme="oscuro"] .subproject-info span,
+:root[data-theme="oscuro"] .config-list-info span,
+:root[data-theme="oscuro"] .connection-time {
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] .configuration-tab {
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] .configuration-tab:hover,
+:root[data-theme="oscuro"] .configuration-tab.active {
+    color: #93c5fd !important;
+}
+
+:root[data-theme="oscuro"] .configuration-tab.active {
+    border-bottom-color: #60a5fa !important;
+}
+
+/* Información del cliente en modales */
+:root[data-theme="oscuro"] #verClienteModal .modal-content,
+:root[data-theme="oscuro"] #verClienteModal .modal-header,
+:root[data-theme="oscuro"] #verClienteModal .modal-body,
+:root[data-theme="oscuro"] #verClienteModal .modal-footer {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] #verClienteModal .modal-title,
+:root[data-theme="oscuro"] #verClienteModal strong,
+:root[data-theme="oscuro"] #verClienteModal h1,
+:root[data-theme="oscuro"] #verClienteModal h2,
+:root[data-theme="oscuro"] #verClienteModal h3 {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] #verClienteModal p,
+:root[data-theme="oscuro"] #verClienteModal span,
+:root[data-theme="oscuro"] #verClienteModal label {
+    color: #cbd5e1 !important;
+}
+
+/* ---------------------------------------------------------
+   11. MODALES, MENÚS Y FORMULARIOS
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .modal-content,
+:root[data-theme="oscuro"] .custom-modal,
+:root[data-theme="oscuro"] .assignment-modal,
+:root[data-theme="oscuro"] .evidence-modal,
+:root[data-theme="oscuro"] .documenter-modal,
+:root[data-theme="oscuro"] .checklist-template-modal,
+:root[data-theme="oscuro"] .dropdown-menu {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .modal-header,
+:root[data-theme="oscuro"] .modal-footer,
+:root[data-theme="oscuro"] .modal-header-custom {
+    background: #172437 !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .modal-title,
+:root[data-theme="oscuro"] .modal-content h1,
+:root[data-theme="oscuro"] .modal-content h2,
+:root[data-theme="oscuro"] .modal-content h3,
+:root[data-theme="oscuro"] .modal-content h4,
+:root[data-theme="oscuro"] .modal-content strong {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .modal-content p,
+:root[data-theme="oscuro"] .modal-content label,
+:root[data-theme="oscuro"] .modal-content small,
+:root[data-theme="oscuro"] .modal-content span {
+    color: #cbd5e1;
+}
+
+:root[data-theme="oscuro"] .form-label,
+:root[data-theme="oscuro"] .section-label,
+:root[data-theme="oscuro"] .filter-group label,
+:root[data-theme="oscuro"] .documenter-field-label {
+    color: #cbd5e1 !important;
+}
+
+:root[data-theme="oscuro"] .form-control,
+:root[data-theme="oscuro"] .form-select,
+:root[data-theme="oscuro"] .form-control:focus,
+:root[data-theme="oscuro"] .form-select:focus,
+:root[data-theme="oscuro"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+:root[data-theme="oscuro"] textarea,
+:root[data-theme="oscuro"] select {
+    background-color: #0f172a !important;
+    color: #f1f5f9 !important;
+    border-color: #475569 !important;
+}
+
+:root[data-theme="oscuro"] input::placeholder,
+:root[data-theme="oscuro"] textarea::placeholder {
+    color: #94a3b8 !important;
+}
+
+:root[data-theme="oscuro"] .dropdown-item {
+    color: #cbd5e1 !important;
+}
+
+:root[data-theme="oscuro"] .dropdown-item:hover {
+    background: #334155 !important;
+    color: #ffffff !important;
+}
+
+/* ---------------------------------------------------------
+   12. TEXTOS COMUNES Y ESTADOS
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .text-dark,
+:root[data-theme="oscuro"] .text-body,
+:root[data-theme="oscuro"] .text-body-emphasis {
+    color: #e2e8f0 !important;
+}
+
+:root[data-theme="oscuro"] .text-muted {
+    color: #aebed0 !important;
+}
+
+/* Badges semánticos legibles */
+:root[data-theme="oscuro"] .status-pending,
+:root[data-theme="oscuro"] .status-badge.pending,
+:root[data-theme="oscuro"] .assignment-status.pending {
+    background: #422b16 !important;
+    color: #fdba74 !important;
+}
+
+:root[data-theme="oscuro"] .status-observed,
+:root[data-theme="oscuro"] .status-badge.observed,
+:root[data-theme="oscuro"] .assignment-status.observed {
+    background: #451f2a !important;
+    color: #fca5a5 !important;
+}
+
+:root[data-theme="oscuro"] .status-completed,
+:root[data-theme="oscuro"] .status-badge.completed,
+:root[data-theme="oscuro"] .assignment-status.complete {
+    background: #123b30 !important;
+    color: #86efac !important;
+}
+
+:root[data-theme="oscuro"] .status-review,
+:root[data-theme="oscuro"] .status-documentation,
+:root[data-theme="oscuro"] .status-badge.in-progress,
+:root[data-theme="oscuro"] .assignment-status.process {
+    background: #1e3a5f !important;
+    color: #93c5fd !important;
+}
+
+/* Separadores */
+:root[data-theme="oscuro"] hr,
+:root[data-theme="oscuro"] .modal-divider {
+    border-color: #334155 !important;
+    background-color: #334155;
+}
+
+/* ---------------------------------------------------------
+   13. INTERACCIÓN Y HOVER
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] button:not(.btn-primary):not(.btn-success):not(.btn-danger):not(.btn-warning),
+:root[data-theme="oscuro"] a:not(.btn):not(.nav-item) {
+    transition: background-color 0.18s ease, color 0.18s ease,
+                border-color 0.18s ease;
+}
+
+:root[data-theme="oscuro"] .table-action:hover,
+:root[data-theme="oscuro"] .icon-link:hover,
+:root[data-theme="oscuro"] .template-action:hover,
+:root[data-theme="oscuro"] .table-action:focus-visible {
+    background: #334155 !important;
+    color: #93c5fd !important;
+}
+
+:root[data-theme="oscuro"] :focus-visible {
+    outline-color: #60a5fa;
+}
+
+
+/* =========================================================
+   REGISTRO DE ACTIVIDADES - CONFIGURACIÓN
+   Correcciones de tema oscuro
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   EQUIPOS
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] #equipoModal .modal-content,
+:root[data-theme="oscuro"] #equipoModal .modal-header,
+:root[data-theme="oscuro"] #equipoModal .modal-body,
+:root[data-theme="oscuro"] #equipoModal .modal-footer,
+:root[data-theme="oscuro"] #eliminarEquipoModal .modal-content {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] #equipoModal .modal-title,
+:root[data-theme="oscuro"] #equipoModal .form-label,
+:root[data-theme="oscuro"] #equipoModal .form-check-label {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] #equipoModal .modal-header p {
+    color: #aebed0 !important;
+}
+
+/* Texto que indica si el equipo tiene número de serie */
+:root[data-theme="oscuro"] #equipoModal .form-check {
+    padding: 12px 14px 12px 2.5em;
+    background: #172437;
+    border: 1px solid #334155;
+    border-radius: 8px;
+}
+
+:root[data-theme="oscuro"] #equipoModal .form-check-label {
+    color: #e2e8f0 !important;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+:root[data-theme="oscuro"] #equipoModal .form-check-input {
+    background-color: #0f172a;
+    border-color: #64748b;
+}
+
+:root[data-theme="oscuro"] #equipoModal .form-check-input:checked {
+    background-color: #2563eb;
+    border-color: #60a5fa;
+}
+
+:root[data-theme="oscuro"] #panel-equipos .equipo-serial-si {
+    color: #86efac !important;
+}
+
+:root[data-theme="oscuro"] #panel-equipos .equipo-serial-no {
+    color: #cbd5e1 !important;
+}
+
+:root[data-theme="oscuro"] #panel-equipos .equipos-table .table-user strong {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] #panel-equipos .equipos-table .table-user span {
+    color: #aebed0 !important;
+}
+
+/* ---------------------------------------------------------
+   CLIENTES - INFORMACIÓN DEL CLIENTE
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] #verClienteModal .modal-content,
+:root[data-theme="oscuro"] #verClienteModal .modal-header,
+:root[data-theme="oscuro"] #verClienteModal .modal-body,
+:root[data-theme="oscuro"] #verClienteModal .modal-footer {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] #verClienteModal .modal-title {
+    color: #f8fafc !important;
+}
+
+:root[data-theme="oscuro"] #verClienteModal .modal-header p {
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] #verClienteModal .client-detail {
+    background: #172437 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] #verClienteModal .client-detail-label {
+    color: #94a3b8 !important;
+}
+
+:root[data-theme="oscuro"] #verClienteModal .client-detail-value {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] #verClienteModal .btn-light {
+    background: #334155 !important;
+    color: #f1f5f9 !important;
+    border-color: #475569 !important;
+}
+
+/* ---------------------------------------------------------
+   TIPOS DE ACTIVIDADES - TARJETAS
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] #panel-tipos-actividades .installation-card {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+:root[data-theme="oscuro"] #panel-tipos-actividades .installation-card-content strong {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] #panel-tipos-actividades .installation-card-content span {
+    color: #cbd5e1 !important;
+}
+
+:root[data-theme="oscuro"] #panel-tipos-actividades .tipo-actividad-status-active {
+    color: #86efac !important;
+}
+
+:root[data-theme="oscuro"] #panel-tipos-actividades .tipo-actividad-status-inactive {
+    color: #fca5a5 !important;
+}
+
+:root[data-theme="oscuro"] #panel-tipos-actividades .installation-icon {
+    background: #263b59 !important;
+    color: #93c5fd !important;
+}
+
+/* ---------------------------------------------------------
+   TIPOS DE ACTIVIDADES - MENÚ DE TRES PUNTOS
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-actions-menu {
+    background: #1e293b !important;
+    border-color: #475569 !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .45) !important;
+}
+
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-menu-item {
+    background: transparent !important;
+    color: #e2e8f0 !important;
+}
+
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-menu-item i {
+    color: #94a3b8 !important;
+}
+
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-menu-item:hover {
+    background: #334155 !important;
+    color: #ffffff !important;
+}
+
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-menu-item:hover i {
+    color: #93c5fd !important;
+}
+
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-menu-item:last-child,
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-menu-item:last-child i {
+    color: #fca5a5 !important;
+}
+
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-menu-item:last-child:hover {
+    background: #45252c !important;
+}
+
+/* ---------------------------------------------------------
+   TIPOS DE ACTIVIDADES - INFORMACIÓN DEL REGISTRO
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] #verTipoActividadModal .modal-content,
+:root[data-theme="oscuro"] #verTipoActividadModal .modal-header,
+:root[data-theme="oscuro"] #verTipoActividadModal .modal-body,
+:root[data-theme="oscuro"] #verTipoActividadModal .modal-footer {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] #verTipoActividadModal .modal-title {
+    color: #f8fafc !important;
+}
+
+:root[data-theme="oscuro"] #verTipoActividadModal .client-detail {
+    background: #172437 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] #verTipoActividadModal .client-detail-label {
+    color: #94a3b8 !important;
+}
+
+:root[data-theme="oscuro"] #verTipoActividadModal .client-detail-value {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] #verTipoActividadModal .btn-light {
+    background: #334155 !important;
+    color: #f1f5f9 !important;
+    border-color: #475569 !important;
+}
+
+/* ---------------------------------------------------------
+   MODALES DE CONFIGURACIÓN DE ACTIVIDADES
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] #tipoActividadModal .modal-content,
+:root[data-theme="oscuro"] #tipoActividadModal .modal-header,
+:root[data-theme="oscuro"] #tipoActividadModal .modal-body,
+:root[data-theme="oscuro"] #tipoActividadModal .modal-footer,
+:root[data-theme="oscuro"] #eliminarTipoActividadModal .modal-content,
+:root[data-theme="oscuro"] #eliminarClienteModal .modal-content {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] #tipoActividadModal .modal-title,
+:root[data-theme="oscuro"] #tipoActividadModal .form-label {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] #tipoActividadModal .modal-header p {
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] #tipoActividadModal .btn-light,
+:root[data-theme="oscuro"] #verTipoActividadModal .btn-light,
+:root[data-theme="oscuro"] #equipoModal .btn-light {
+    background: #334155 !important;
+    color: #f1f5f9 !important;
+    border-color: #475569 !important;
+}
+
+:root[data-theme="oscuro"] #tipoActividadModal .btn-light:hover,
+:root[data-theme="oscuro"] #verTipoActividadModal .btn-light:hover,
+:root[data-theme="oscuro"] #equipoModal .btn-light:hover {
+    background: #475569 !important;
+    color: #ffffff !important;
+}
