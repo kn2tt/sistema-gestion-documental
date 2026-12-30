@@ -1,81 +1,128 @@
-
-/* =========================================
+/* =========================================================
    SKELETON LOADING - SISTEMA COMPARTIDO
-   ========================================= */
+   Base visual para todos los módulos y componentes.
+   ========================================================= */
+
+:root {
+    --skeleton-base: #e9edf2;
+    --skeleton-highlight: #f8fafc;
+    --skeleton-radius: 5px;
+    --skeleton-duration: 1.4s;
+}
+
+:root[data-theme="claro"] {
+    --skeleton-base: #e9edf2;
+    --skeleton-highlight: #f8fafc;
+}
+
+:root[data-theme="oscuro"] {
+    --skeleton-base: #263449;
+    --skeleton-highlight: #334155;
+}
+
+/* ---------------------------------------------------------
+   BASE COMPARTIDA
+   --------------------------------------------------------- */
 
 .skeleton-value,
 .skeleton-line-text,
 .skeleton-cell,
 .skeleton-block,
-.skeleton-circle {
-    background: linear-gradient(
+.skeleton-circle,
+.skeleton-line,
+.skeleton-placeholder {
+    background-color: var(--skeleton-base);
+    background-image: linear-gradient(
         100deg,
-        #e9edf2 25%,
-        #dfe4ea 45%,
-        #e9edf2 65%
+        var(--skeleton-base) 25%,
+        var(--skeleton-highlight) 45%,
+        var(--skeleton-base) 65%
     );
     background-size: 200% 100%;
-    animation: skeleton-shimmer 1.4s ease-in-out infinite;
+    animation: skeleton-shimmer var(--skeleton-duration) ease-in-out infinite;
 }
 
-/* Valores numéricos */
+/* ---------------------------------------------------------
+   VALORES E INDICADORES
+   --------------------------------------------------------- */
 
 .skeleton-value {
     display: block;
     width: 48px;
     height: 25px;
-    border-radius: 5px;
+    border-radius: var(--skeleton-radius);
     color: transparent !important;
 }
 
-/* Textos */
+/* ---------------------------------------------------------
+   LÍNEAS DE TEXTO
+   --------------------------------------------------------- */
 
 .skeleton-line-text {
     display: inline-block;
     min-width: 175px;
     min-height: 15px;
-    border-radius: 5px;
+    border-radius: var(--skeleton-radius);
     color: transparent !important;
 }
 
-/* Celdas de tablas */
+.skeleton-line {
+    display: block;
+    width: 100%;
+    height: 14px;
+    border-radius: var(--skeleton-radius);
+}
+
+/* ---------------------------------------------------------
+   CELDAS DE TABLAS
+   --------------------------------------------------------- */
 
 .skeleton-cell {
     position: relative;
+    display: block;
     overflow: hidden;
     width: 85%;
-    height: 15px;
     min-width: 55px;
-    border-radius: 5px;
+    height: 15px;
+    border-radius: var(--skeleton-radius);
 }
 
-/* Bloques genéricos */
+/* ---------------------------------------------------------
+   BLOQUES GENERALES
+   --------------------------------------------------------- */
 
-.skeleton-block {
+.skeleton-block,
+.skeleton-placeholder {
     display: block;
     width: 100%;
     min-height: 16px;
-    border-radius: 5px;
+    border-radius: var(--skeleton-radius);
 }
 
-/* Elementos circulares: avatares e iconos */
+/* ---------------------------------------------------------
+   AVATARES E ICONOS
+   --------------------------------------------------------- */
 
 .skeleton-circle {
     display: inline-block;
+    flex: 0 0 40px;
     width: 40px;
     height: 40px;
-    flex-shrink: 0;
     border-radius: 50%;
 }
 
-/* Filas de tablas */
+/* ---------------------------------------------------------
+   FILAS DE TABLAS
+   --------------------------------------------------------- */
 
 .skeleton-row td {
     padding-top: 14px;
     padding-bottom: 14px;
 }
 
-/* Animación */
+/* ---------------------------------------------------------
+   ANIMACIÓN ÚNICA
+   --------------------------------------------------------- */
 
 @keyframes skeleton-shimmer {
     0% {
@@ -87,14 +134,18 @@
     }
 }
 
-/* Accesibilidad */
+/* ---------------------------------------------------------
+   ACCESIBILIDAD
+   --------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
     .skeleton-value,
     .skeleton-line-text,
     .skeleton-cell,
     .skeleton-block,
-    .skeleton-circle {
+    .skeleton-circle,
+    .skeleton-line,
+    .skeleton-placeholder {
         animation: none;
     }
 }

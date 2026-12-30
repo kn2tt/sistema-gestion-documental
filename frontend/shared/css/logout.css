@@ -5149,3 +5149,40 @@
 :root[data-theme="oscuro"] .documentador-detail-page .detail-error p {
     color: #fda4af !important;
 }
+
+
+/* =========================================================
+   SCROLLBARS GLOBALES DEL SISTEMA
+   Mismo diseño que el nav aside.
+   Compatible con tema claro y oscuro.
+   ========================================================= */
+
+/* Firefox y navegadores compatibles */
+:root,
+:root * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.38) transparent;
+}
+
+/* Chromium: Chrome, Edge y navegadores basados en Chromium */
+*::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: rgba(148, 163, 184, 0.38);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.58);
+}
+
+*::-webkit-scrollbar-corner {
+    background: transparent;
+}
