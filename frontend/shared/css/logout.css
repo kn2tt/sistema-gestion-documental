@@ -4616,36 +4616,143 @@
 }
 
 
-/* Evidencias: hover únicamente en el texto y sus iconos */
-:root[data-theme="oscuro"] .evidence-details-toggle,
-:root[data-theme="oscuro"] .evidence-details-toggle:hover,
-:root[data-theme="oscuro"] .evidence-details-toggle:focus,
-:root[data-theme="oscuro"] .evidence-details-toggle:active,
-:root[data-theme="oscuro"] .evidence-details-toggle[aria-expanded="true"] {
+
+/* =====================================================
+   EVIDENCIAS: HOVER SOLO EN EL TEXTO Y SUS ICONOS
+   Evita que se ilumine toda la franja o su contenedor.
+   ===================================================== */
+
+/* El contenedor nunca cambia de fondo al pasar el cursor */
+:root[data-theme="oscuro"] .evidence-assignment-dropdown,
+:root[data-theme="oscuro"] .evidence-assignment-dropdown:hover,
+:root[data-theme="oscuro"] .evidence-assignment-dropdown:focus-within {
     background: transparent !important;
     box-shadow: none !important;
-    outline: none;
-    border-top-color: #334155 !important;
+    border-color: #334155 !important;
 }
 
-/* El color cambia solamente en el contenido del título */
-:root[data-theme="oscuro"] .evidence-details-toggle {
-    color: #566174 !important;
+/* El botón mantiene siempre el fondo transparente */
+:root[data-theme="oscuro"] .evidence-assignment-dropdown .evidence-details-toggle,
+:root[data-theme="oscuro"] .evidence-assignment-dropdown .evidence-details-toggle:hover,
+:root[data-theme="oscuro"] .evidence-assignment-dropdown .evidence-details-toggle:focus,
+:root[data-theme="oscuro"] .evidence-assignment-dropdown .evidence-details-toggle:active,
+:root[data-theme="oscuro"] .evidence-assignment-dropdown .evidence-details-toggle[aria-expanded="true"] {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: #aebed0 !important;
 }
 
-:root[data-theme="oscuro"] .evidence-details-toggle:hover,
-:root[data-theme="oscuro"] .evidence-details-toggle:focus,
-:root[data-theme="oscuro"] .evidence-details-toggle[aria-expanded="true"] {
+/* Solo cambia el color del texto y del icono informativo */
+:root[data-theme="oscuro"] .evidence-assignment-dropdown .evidence-details-toggle:hover,
+:root[data-theme="oscuro"] .evidence-assignment-dropdown .evidence-details-toggle:focus,
+:root[data-theme="oscuro"] .evidence-assignment-dropdown .evidence-details-toggle[aria-expanded="true"] {
+    background: transparent !important;
     color: #60a5fa !important;
 }
 
+/* El contenido interior hereda el color del texto */
 :root[data-theme="oscuro"] .evidence-details-toggle > span,
 :root[data-theme="oscuro"] .evidence-details-toggle > span i {
     background: transparent !important;
     color: inherit !important;
 }
 
-/* La flecha conserva su color independiente */
+/* La flecha mantiene su color independiente */
+:root[data-theme="oscuro"] .evidence-details-chevron {
+    background: transparent !important;
+    color: #94a3b8 !important;
+}
+
+/* =========================================================
+   DOCUMENTOS Y EVIDENCIAS
+   Desplegables uniformes en tema oscuro
+   ========================================================= */
+
+/* La línea superior ocupa todo el ancho de la tarjeta */
+:root[data-theme="oscuro"] .document-assignment-dropdown,
+:root[data-theme="oscuro"] .evidence-assignment-dropdown {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border-top: 1px solid #334155 !important;
+    border-bottom: 0 !important;
+}
+
+/* El botón no debe dibujar líneas ni fondos propios */
+:root[data-theme="oscuro"] .document-details-toggle,
+:root[data-theme="oscuro"] .evidence-details-toggle {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    min-height: 45px;
+    margin: 0 !important;
+    padding: 0 22px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 0 !important;
+    box-shadow: none !important;
+    color: #aebed0 !important;
+    font-family: inherit !important;
+    transition: color 0.2s ease;
+}
+
+/* Hover: solamente cambia el texto y el icono principal */
+:root[data-theme="oscuro"] .document-details-toggle:hover,
+:root[data-theme="oscuro"] .document-details-toggle:focus,
+:root[data-theme="oscuro"] .document-details-toggle:active,
+:root[data-theme="oscuro"] .document-details-toggle[aria-expanded="true"],
+:root[data-theme="oscuro"] .evidence-details-toggle:hover,
+:root[data-theme="oscuro"] .evidence-details-toggle:focus,
+:root[data-theme="oscuro"] .evidence-details-toggle:active,
+:root[data-theme="oscuro"] .evidence-details-toggle[aria-expanded="true"] {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: #60a5fa !important;
+}
+
+/* Evitar fondos en el texto y el icono */
+:root[data-theme="oscuro"] .document-details-toggle > span,
+:root[data-theme="oscuro"] .evidence-details-toggle > span {
+    background: transparent !important;
+    color: inherit !important;
+}
+
+:root[data-theme="oscuro"] .document-details-toggle > span i,
+:root[data-theme="oscuro"] .evidence-details-toggle > span i {
+    background: transparent !important;
+    color: inherit !important;
+}
+
+/* La flecha mantiene su propio color */
+:root[data-theme="oscuro"] .document-details-chevron,
 :root[data-theme="oscuro"] .evidence-details-chevron {
     color: #94a3b8 !important;
+}
+
+/* El desplegable no debe añadir una línea inferior */
+:root[data-theme="oscuro"] .document-assignment-details,
+:root[data-theme="oscuro"] .evidence-assignment-details {
+    border-top: 0 !important;
+}
+
+/* Uniformar grosor de las líneas de información */
+:root[data-theme="oscuro"] .document-assignment-dropdown,
+:root[data-theme="oscuro"] .evidence-assignment-dropdown {
+    border-top-width: 1px !important;
+    border-bottom: 0 !important;
+}
+
+:root[data-theme="oscuro"] .document-details-toggle,
+:root[data-theme="oscuro"] .evidence-details-toggle {
+    border: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+:root[data-theme="oscuro"] .document-assignment-details,
+:root[data-theme="oscuro"] .evidence-assignment-details {
+    border-top: 0 !important;
 }
