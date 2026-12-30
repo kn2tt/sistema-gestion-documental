@@ -190,9 +190,12 @@ function finalizarCargaBotonTipoActividad(
 
 async function cargarTiposActividades() {
 
-    window.SkeletonUI.mostrarTarjetas(tiposActividadesGrid, {
-        cantidad: 4
-    });
+    window.SkeletonUI.mostrarTarjetasInstalacion(
+        tiposActividadesGrid,
+        {
+            cantidad: 4
+        }
+    );
 
     try {
 

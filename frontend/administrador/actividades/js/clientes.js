@@ -171,7 +171,7 @@ function finalizarCargaBotonCliente(boton, estadoOriginal) {
 
 async function cargarClientes() {
 
-    window.SkeletonUI.mostrartarjetas(clientesGrid, {
+    window.SkeletonUI.mostrarTarjetasEntidad(clientesGrid, {
         cantidad: 4
     });
 

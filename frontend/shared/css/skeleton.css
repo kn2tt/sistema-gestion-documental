@@ -449,3 +449,167 @@
 .indicator-skeleton-alert .activities-skeleton-history-content {
     flex: 1;
 }
+
+
+/* =========================================================
+   SKELETONS CON ESTRUCTURA DE COMPONENTES REALES
+   ========================================================= */
+
+/* Animación compartida para los nuevos componentes */
+
+.skeleton-shape {
+    display: block;
+    flex-shrink: 0;
+    background-color: var(--skeleton-base) !important;
+    background-image: linear-gradient(
+        100deg,
+        var(--skeleton-base) 25%,
+        var(--skeleton-highlight) 45%,
+        var(--skeleton-base) 65%
+    ) !important;
+    background-size: 200% 100% !important;
+    animation: skeleton-shimmer
+        var(--skeleton-duration)
+        ease-in-out infinite !important;
+    border-radius: var(--skeleton-radius);
+    pointer-events: none;
+}
+
+/* =========================================================
+   CLIENTES: ENTITY CARD
+   ========================================================= */
+
+#panel-clientes .entity-card .skeleton-icon-square {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border-radius: 9px;
+}
+
+#panel-clientes .entity-card-content .skeleton-text-title {
+    width: 65%;
+    height: 13px;
+    margin-bottom: 8px;
+}
+
+#panel-clientes .entity-card-content .skeleton-text {
+    width: 75%;
+    height: 10px;
+    margin-bottom: 6px;
+}
+
+#panel-clientes .entity-card-content .skeleton-text-short {
+    width: 38%;
+    height: 10px;
+}
+
+#panel-clientes .skeleton-action {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+}
+
+/* =========================================================
+   TIPOS DE ACTIVIDADES: INSTALLATION CARD
+   ========================================================= */
+
+#panel-tipos-actividades .installation-card {
+    min-height: 115px;
+}
+
+#panel-tipos-actividades .skeleton-icon-square {
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+}
+
+#panel-tipos-actividades .skeleton-text-title {
+    width: 65%;
+    height: 13px;
+    margin-bottom: 8px;
+}
+
+#panel-tipos-actividades .skeleton-text {
+    width: 85%;
+    height: 10px;
+    margin-bottom: 6px;
+}
+
+#panel-tipos-actividades .skeleton-text-short {
+    width: 38%;
+    height: 10px;
+}
+
+#panel-tipos-actividades .skeleton-action {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+}
+
+/* =========================================================
+   PROYECTOS Y SITES: TARJETA AGRUPADA
+   ========================================================= */
+
+.client-project-card .skeleton-client-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+}
+
+.client-project-card .skeleton-project-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.client-project-card .skeleton-text-title {
+    width: 145px;
+    max-width: 100%;
+    height: 13px;
+    margin-bottom: 7px;
+}
+
+.client-project-card .skeleton-text {
+    width: 105px;
+    max-width: 85%;
+    height: 10px;
+}
+
+.client-project-card .skeleton-status {
+    width: 45px;
+    height: 12px;
+    border-radius: 5px;
+}
+
+.client-project-card .skeleton-action {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+}
+
+.client-project-card .skeleton-action-button {
+    width: 78px;
+    height: 29px;
+    border-radius: 6px;
+}
+
+/* Elementos internos */
+
+.client-project-card .skeleton-project-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+}
+
+.client-project-card .project-item-header {
+    min-height: 62px;
+}
+
+/* =========================================================
+   ACCESIBILIDAD
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton-shape {
+        animation: none !important;
+    }
+}

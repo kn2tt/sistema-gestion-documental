@@ -191,9 +191,13 @@ function obtenerNombreClienteProyecto(clienteId) {
 
 async function cargarProyectos() {
 
-    window.SkeletonUI.mostrarTarjetas(proyectosPorCliente, {
-        cantidad: 4
-    });
+    window.SkeletonUI.mostrarTarjetasAgrupadas(
+        proyectosPorCliente,
+        {
+            cantidad: 4,
+            elementosInternos: 2
+        }
+    );
 
     try {
 

@@ -148,9 +148,13 @@ function finalizarCargaBotonSite(boton, estadoOriginal) {
 
 async function cargarSites() {
 
-    window.SkeletonUI.mostrarTarjetas(sitesPorCliente, {
-        cantidad: 4
-    });
+    window.SkeletonUI.mostrarTarjetasAgrupadas(
+        sitesPorCliente,
+        {
+            cantidad: 4,
+            elementosInternos: 2
+        }
+    );
 
     try {
 
