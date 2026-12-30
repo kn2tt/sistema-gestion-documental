@@ -4757,3 +4757,395 @@
     border-bottom: 0;
 }
 
+/* =========================================================
+   DETALLE DE EVIDENCIAS
+   Técnico y administrador
+   Correcciones para tema oscuro
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. FRANJA DE EDICIÓN Y ENVÍO DEL CHECKLIST DEL TÉCNICO
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] #checklistPanel .technician-checklist-submit {
+    background: #172437 !important;
+    border: 1px solid #334155 !important;
+    color: #e2e8f0 !important;
+    box-shadow: none !important;
+}
+
+:root[data-theme="oscuro"] #checklistPanel .technician-checklist-submit strong {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] #checklistPanel .technician-checklist-submit p {
+    color: #aebed0 !important;
+}
+
+/* ---------------------------------------------------------
+   2. CAMPO DESPLEGABLE DE CONSULTAR EVIDENCIAS
+   Aplicado tanto al técnico como al administrador
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] #checklistPanel .technician-evidence-list {
+    background: #172437 !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+    box-shadow: none !important;
+}
+
+/* Mensaje cuando no existen fotografías */
+
+:root[data-theme="oscuro"] #checklistPanel .technician-evidence-empty {
+    color: #aebed0 !important;
+}
+
+/* Galería de fotografías */
+
+:root[data-theme="oscuro"] #checklistPanel .technician-evidence-preview {
+    background: #0f172a !important;
+    border-color: #334155 !important;
+}
+
+/* Elementos sin vista previa */
+
+:root[data-theme="oscuro"] #checklistPanel .technician-evidence-no-preview {
+    background: #172437 !important;
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] #checklistPanel .technician-evidence-no-preview.archived {
+    background: #26364b !important;
+    color: #cbd5e1 !important;
+}
+
+:root[data-theme="oscuro"] #checklistPanel .technician-evidence-no-preview i {
+    color: #94a3b8 !important;
+}
+
+/* ---------------------------------------------------------
+   3. SEPARADOR DEL PIE DEL CHECKLIST DEL ADMINISTRADOR
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] #checklistPanel .checklist-footer-actions {
+    background: transparent !important;
+    border-top-color: #334155 !important;
+    box-shadow: none !important;
+}
+
+
+/* =========================================================
+   DOCUMENTADOR - DETALLE DE ASIGNACIÓN
+   Unificación visual del tema oscuro
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. RECURSOS: PLANTILLA Y GOOGLE DRIVE
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-resource-card {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .resource-description strong {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .resource-description span {
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .resource-header-icon {
+    color: #94a3b8 !important;
+}
+
+/* Icono de plantilla */
+:root[data-theme="oscuro"] .documentador-detail-page .template-icon {
+    background: #263f60 !important;
+    color: #93c5fd !important;
+}
+
+/* Icono de Google Drive */
+:root[data-theme="oscuro"] .documentador-detail-page .drive-icon {
+    background: #123b30 !important;
+    color: #86efac !important;
+}
+
+/* Botones de descarga y acceso a Drive */
+:root[data-theme="oscuro"] .documentador-detail-page .document-resource-card .btn-outline-primary {
+    background: #26364b !important;
+    border-color: #475569 !important;
+    color: #bfdbfe !important;
+    font-family: inherit !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-resource-card .btn-outline-primary:hover:not(.disabled):not(:disabled) {
+    background: #334b6b !important;
+    border-color: #64748b !important;
+    color: #f8fafc !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-resource-card .btn-outline-primary.disabled,
+:root[data-theme="oscuro"] .documentador-detail-page .document-resource-card .btn-outline-primary:disabled {
+    background: #263247 !important;
+    border-color: #334155 !important;
+    color: #94a3b8 !important;
+    opacity: 0.75 !important;
+}
+
+/* ---------------------------------------------------------
+   2. FECHAS E HISTORIAL
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-dates-card,
+:root[data-theme="oscuro"] .documentador-detail-page .document-history-panel {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .date-row {
+    background: transparent !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .date-row strong,
+:root[data-theme="oscuro"] .documentador-detail-page .document-history-content strong {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .date-row span,
+:root[data-theme="oscuro"] .documentador-detail-page .document-history-content > span {
+    color: #cbd5e1 !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-history-content small,
+:root[data-theme="oscuro"] .documentador-detail-page .document-history-content p,
+:root[data-theme="oscuro"] .documentador-detail-page .document-history-empty {
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-history-item + .document-history-item {
+    border-top-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-history-icon {
+    background: #263f60 !important;
+    color: #93c5fd !important;
+}
+
+/* ---------------------------------------------------------
+   3. CHECKLIST DOCUMENTAL
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-checklist-panel {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+/* Encabezado y resumen */
+:root[data-theme="oscuro"] .documentador-detail-page .document-checklist-header {
+    background: transparent !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-checklist-header h2 {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-checklist-header p,
+:root[data-theme="oscuro"] .documentador-detail-page .document-checklist-summary,
+:root[data-theme="oscuro"] .documentador-detail-page .document-checklist-progress span {
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-checklist-progress strong {
+    color: #93c5fd !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-progress-track {
+    background: #334155 !important;
+}
+
+/* Grupos de requisitos */
+:root[data-theme="oscuro"] .documentador-detail-page .document-checklist-group {
+    background: #172437 !important;
+    border-color: #334155 !important;
+    box-shadow: none !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-checklist-group-header {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-checklist-group-header strong {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-checklist-group-header span {
+    color: #aebed0 !important;
+}
+
+/* Ítems */
+:root[data-theme="oscuro"] .documentador-detail-page .document-checklist-item {
+    background: transparent !important;
+    color: #e2e8f0 !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-checklist-item + .document-checklist-item {
+    border-top-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-checklist-item:hover {
+    background: #26364b !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-checklist-item-content strong {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-checklist-item-content > span {
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-checklist-required {
+    color: #fbbf24 !important;
+}
+
+/* Estados de los ítems */
+:root[data-theme="oscuro"] .documentador-detail-page .document-checklist-item-state.pending {
+    background: #422f16 !important;
+    color: #fcd34d !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-checklist-item-state.completed {
+    background: #123b30 !important;
+    color: #86efac !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-checklist-item-state.saving {
+    background: #263f60 !important;
+    color: #93c5fd !important;
+}
+
+/* Estado vacío */
+:root[data-theme="oscuro"] .documentador-detail-page .document-checklist-empty {
+    background: #172437 !important;
+    border: 1px dashed #475569 !important;
+    border-radius: 10px !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-checklist-empty > i {
+    color: #93c5fd !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-checklist-empty strong {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-checklist-empty span {
+    color: #aebed0 !important;
+}
+
+/* ---------------------------------------------------------
+   4. DOCUMENTO ELABORADO
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-file-panel {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-file-status {
+    background: #26364b !important;
+    color: #cbd5e1 !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-file-status.uploaded {
+    background: #123b30 !important;
+    color: #86efac !important;
+}
+
+/* Archivo cargado */
+:root[data-theme="oscuro"] .documentador-detail-page .document-current-file {
+    background: #172437 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-current-icon {
+    background: #263f60 !important;
+    color: #93c5fd !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-current-info strong {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-current-info span {
+    color: #aebed0 !important;
+}
+
+/* Zona de carga */
+:root[data-theme="oscuro"] .documentador-detail-page .document-upload-area.upload-area {
+    background: #172437 !important;
+    border-color: #475569 !important;
+    color: #e2e8f0 !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-upload-area .upload-icon {
+    background: #263f60 !important;
+    color: #93c5fd !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-upload-area > strong {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-upload-area > span,
+:root[data-theme="oscuro"] .documentador-detail-page .document-upload-help {
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-upload-area .file-label {
+    background: #26364b !important;
+    border-color: #475569 !important;
+    color: #bfdbfe !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .document-upload-area .file-label:hover {
+    background: #334b6b !important;
+    color: #f8fafc !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page #documentSelectedFile {
+    color: #cbd5e1 !important;
+}
+
+/* Campos de formulario */
+:root[data-theme="oscuro"] .documentador-detail-page .form-control {
+    background-color: #0f172a !important;
+    border-color: #475569 !important;
+    color: #e2e8f0 !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .form-control:focus {
+    border-color: #60a5fa !important;
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.12) !important;
+}
+
+/* ---------------------------------------------------------
+   5. MENSAJES DE ERROR
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .documentador-detail-page .detail-error {
+    background: #451f2a !important;
+    border-color: #7f3344 !important;
+    color: #fecdd3 !important;
+}
+
+:root[data-theme="oscuro"] .documentador-detail-page .detail-error p {
+    color: #fda4af !important;
+}
