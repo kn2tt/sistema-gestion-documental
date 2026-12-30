@@ -147,14 +147,10 @@ function finalizarCargaBotonMaterial(boton, estadoOriginal) {
 
 async function cargarMateriales() {
 
-    materialesTablaBody.innerHTML = `
-        <tr>
-            <td colspan="4" class="text-center py-4 text-muted">
-                <span class="spinner-border spinner-border-sm me-2"></span>
-                Cargando materiales...
-            </td>
-        </tr>
-    `;
+    window.SkeletonUI.mostrarTabla(materialesTablaBody, {
+        filas: 4,
+        columnas: 4
+    });
 
     try {
 
@@ -178,17 +174,13 @@ async function cargarMateriales() {
         actualizarResumenMateriales();
         renderizarMateriales();
 
+        window.SkeletonUI.establecerCarga(materialesTablaBody, false);
+
     } catch (error) {
 
         console.error("Error al cargar materiales:", error);
 
-        materialesTablaBody.innerHTML = `
-            <tr>
-                <td colspan="4" class="text-center py-4 text-muted">
-                    No se pudieron cargar los materiales.
-                </td>
-            </tr>
-        `;
+        window.SkeletonUI.establecerCarga(materialesTablaBody, false);
 
         contadorMateriales.textContent = "0 registros";
 

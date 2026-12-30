@@ -232,6 +232,7 @@
             $("detalleActividad").innerHTML = `
                 <div class="configuration-card p-4">No se indicó el registro que deseas consultar.</div>
             `;
+            $("detalleActividad").setAttribute("aria-busy", "false");
             return;
         }
 
@@ -243,6 +244,8 @@
 
             actualizarUsuario(usuario);
             renderizarRegistro(registro);
+
+            $("detalleActividad").setAttribute("aria-busy", "false");
         } catch (error) {
             console.error(error);
             $("detalleActividad").innerHTML = `
@@ -250,6 +253,9 @@
                     ${escaparHTML(error.message || "No se pudo cargar el registro.")}
                 </div>
             `;
+
+            $("detalleActividad").setAttribute("aria-busy", "false");
+
             notificar(error.message || "No se pudo cargar el registro.", "error");
         }
     }

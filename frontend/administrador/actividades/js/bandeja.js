@@ -13,6 +13,11 @@
     const $ = id => document.getElementById(id);
     const tbody = $("registrosTablaBody");
 
+    window.SkeletonUI?.mostrarTabla(tbody, {
+        filas: 4,
+        columnas: 7
+    });
+
     function escaparHTML(valor) {
         return String(valor ?? "").replace(/[&<>"']/g, caracter => ({
             "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
@@ -64,6 +69,14 @@
         $("totalTecnicos").textContent = new Set(
             registros.map(item => item.usuario_id)
         ).size;
+
+        [
+            "totalRegistros",
+            "totalEvidencias",
+            "totalTecnicos"
+        ].forEach(id => {
+            $(id)?.classList.remove("skeleton-value");
+        });
     }
 
     function renderizar() {
@@ -152,6 +165,9 @@
 
         $("totalResultados").textContent =
             `${filtrados.length} registro${filtrados.length === 1 ? "" : "s"} encontrado${filtrados.length === 1 ? "" : "s"}`;
+
+        tbody.setAttribute("aria-busy", "false");
+        $("totalResultados").classList.remove("skeleton-line-text");
     }
 
     async function iniciar() {
@@ -170,6 +186,19 @@
                     ${escaparHTML(error.message || "No se pudieron cargar los registros.")}
                 </td></tr>
             `;
+
+            tbody.setAttribute("aria-busy", "false");
+
+            [
+                "totalRegistros",
+                "totalEvidencias",
+                "totalTecnicos"
+            ].forEach(id => {
+                $(id)?.classList.remove("skeleton-value");
+            });
+
+            $("totalResultados").classList.remove("skeleton-line-text");
+
             notificar(error.message || "No se pudieron cargar los registros.", "error");
         }
     }

@@ -171,12 +171,9 @@ function finalizarCargaBotonCliente(boton, estadoOriginal) {
 
 async function cargarClientes() {
 
-    clientesGrid.innerHTML = `
-        <div class="text-center py-4 text-muted">
-            <span class="spinner-border spinner-border-sm me-2"></span>
-            Cargando clientes...
-        </div>
-    `;
+    window.SkeletonUI.mostrartarjetas(clientesGrid, {
+        cantidad: 4
+    });
 
     try {
 
@@ -198,15 +195,13 @@ async function cargarClientes() {
         actualizarResumenClientes();
         renderizarClientes();
 
+        window.SkeletonUI.establecerCarga(clientesGrid, false);
+
     } catch (error) {
 
         console.error("Error al cargar clientes:", error);
 
-        clientesGrid.innerHTML = `
-            <div class="text-center py-4 text-muted">
-                No se pudo cargar el catálogo de clientes.
-            </div>
-        `;
+        window.SkeletonUI.establecerCarga(clientesGrid, false);
 
         mostrarNotificacion(
             error.message || "No se pudieron consultar los clientes.",

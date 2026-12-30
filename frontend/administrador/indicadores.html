@@ -22,6 +22,7 @@
     <link rel="stylesheet" href="css/indicadores.css">
     <link rel="stylesheet" href="../shared/css/notificaciones.css">
     <link rel="stylesheet" href="../shared/css/logout.css">
+    <link rel="stylesheet" href="../shared/css/skeleton.css">
 </head>
 
 <body>
@@ -226,7 +227,7 @@
                         <span class="indicator-tag">General</span>
                     </div>
 
-                    <strong class="indicator-value" id="totalAssignments">—</strong>
+                    <strong class="indicator-value skeleton-value" id="totalAssignments">—</strong>
                     <span class="indicator-label">Total de asignaciones</span>
                     <span class="indicator-description">
                         Registros considerados en la consulta
@@ -242,7 +243,7 @@
                         <span class="indicator-tag">En curso</span>
                     </div>
 
-                    <strong class="indicator-value" id="activeAssignments">—</strong>
+                    <strong class="indicator-value skeleton-value" id="activeAssignments">—</strong>
                     <span class="indicator-label">Asignaciones activas</span>
                     <span class="indicator-description">
                         Procesos aún no completados
@@ -258,7 +259,7 @@
                         <span class="indicator-tag">Finalizadas</span>
                     </div>
 
-                    <strong class="indicator-value" id="completedAssignments">—</strong>
+                    <strong class="indicator-value skeleton-value" id="completedAssignments">—</strong>
                     <span class="indicator-label">Asignaciones completadas</span>
                     <span class="indicator-description">
                         Procesos con estado completado
@@ -274,7 +275,7 @@
                         <span class="indicator-tag">Atención</span>
                     </div>
 
-                    <strong class="indicator-value" id="overdueAssignments">—</strong>
+                    <strong class="indicator-value skeleton-value" id="overdueAssignments">—</strong>
                     <span class="indicator-label">Asignaciones vencidas</span>
                     <span class="indicator-description">
                         Fecha límite superada
@@ -290,7 +291,7 @@
                         <span class="indicator-tag">Documentación</span>
                     </div>
 
-                    <strong class="indicator-value" id="uploadedDocuments">—</strong>
+                    <strong class="indicator-value skeleton-value" id="uploadedDocuments">—</strong>
                     <span class="indicator-label">Documentos cargados</span>
                     <span class="indicator-description">
                         Documentos registrados en el sistema
@@ -306,7 +307,7 @@
                         <span class="indicator-tag">Pendientes</span>
                     </div>
 
-                    <strong class="indicator-value" id="missingDocuments">—</strong>
+                    <strong class="indicator-value skeleton-value" id="missingDocuments">—</strong>
                     <span class="indicator-label">Asignaciones sin documento</span>
                     <span class="indicator-description">
                         Asignaciones sin documento cargado
@@ -332,7 +333,7 @@
                         </span>
                     </div>
 
-                    <div class="chart-container chart-doughnut">
+                    <div class="chart-container chart-doughnut" is-loading>
                         <canvas id="assignmentsChart"></canvas>
                     </div>
 
@@ -354,7 +355,7 @@
                         </span>
                     </div>
 
-                    <div class="chart-container chart-doughnut">
+                    <div class="chart-container chart-doughnut is-loading">
                         <canvas id="documentsChart"></canvas>
                     </div>
 
@@ -381,7 +382,7 @@
                         </span>
                     </div>
 
-                    <div class="chart-container chart-bar">
+                    <div class="chart-container chart-bar is-loading">
                         <canvas id="clientsChart"></canvas>
                     </div>
 
@@ -401,7 +402,7 @@
                         </span>
                     </div>
 
-                    <div class="chart-container chart-bar">
+                    <div class="chart-container chart-bar is-loading">
                         <canvas id="projectsChart"></canvas>
                     </div>
 
@@ -431,12 +432,21 @@
 
                         <div class="document-summary-main">
                             <span>Total de documentos</span>
-                            <strong id="documentsTotal">—</strong>
+                            <strong id="documentsTotal" class="skeleton-value">—</strong>
                         </div>
 
                         <div class="document-summary-list" id="documentsByType">
-                            <div class="empty-state compact">
-                                No hay información disponible.
+                            <div class="indicator-skeleton-row">
+                                <div class="skeleton-line" style="width: 65%;"></div>
+                                <div class="skeleton-value"></div>
+                            </div>
+                            <div class="indicator-skeleton-row">
+                                <div class="skeleton-line" style="width: 50%;"></div>
+                                <div class="skeleton-value"></div>
+                            </div>
+                            <div class="indicator-skeleton-row">
+                                <div class="skeleton-line" style="width: 75%;"></div>
+                                <div class="skeleton-value"></div>
                             </div>
                         </div>
 
@@ -463,16 +473,16 @@
 
                         <div class="evidence-progress-heading">
                             <div>
-                                <strong id="evidencePercentage">—%</strong>
+                                <strong id="evidencePercentage" class="skeleton-value">—%</strong>
                                 <span>de cumplimiento</span>
                             </div>
 
-                            <span class="evidence-total" id="evidenceTotal">
+                            <span class="evidence-total" id="evidenceTotal" class="skeleton-value">
                                 — ítems
                             </span>
                         </div>
 
-                        <div class="evidence-progress-track">
+                        <div class="evidence-progress-track is-loading">
                             <div
                                 class="evidence-progress-fill"
                                 id="evidenceProgressFill"
@@ -485,7 +495,7 @@
                             <div class="evidence-stat completed">
                                 <span class="evidence-stat-dot"></span>
                                 <div>
-                                    <strong id="evidenceCompleted">—</strong>
+                                    <strong id="evidenceCompleted" class="skeleton-value">—</strong>
                                     <span>Completados</span>
                                 </div>
                             </div>
@@ -493,7 +503,7 @@
                             <div class="evidence-stat pending">
                                 <span class="evidence-stat-dot"></span>
                                 <div>
-                                    <strong id="evidencePending">—</strong>
+                                    <strong id="evidencePending" class="skeleton-value">—</strong>
                                     <span>Pendientes</span>
                                 </div>
                             </div>
@@ -539,9 +549,22 @@
 
                         <tbody id="responsiblesTable">
                             <tr>
-                                <td colspan="4" class="table-empty">
-                                    Esperando información...
-                                </td>
+                                <td><div class="skeleton-cell"></div></td>
+                                <td><div class="skeleton-cell"></div></td>
+                                <td><div class="skeleton-cell"></div></td>
+                                <td><div class="skeleton-cell"></div></td>
+                            </tr>
+                            <tr>
+                                <td><div class="skeleton-cell"></div></td>
+                                <td><div class="skeleton-cell"></div></td>
+                                <td><div class="skeleton-cell"></div></td>
+                                <td><div class="skeleton-cell"></div></td>
+                            </tr>
+                            <tr>
+                                <td><div class="skeleton-cell"></div></td>
+                                <td><div class="skeleton-cell"></div></td>
+                                <td><div class="skeleton-cell"></div></td>
+                                <td><div class="skeleton-cell"></div></td>
                             </tr>
                         </tbody>
 
@@ -568,8 +591,22 @@
 
 
                 <div class="alerts-list" id="alertsList">
-                    <div class="empty-state">
-                        Esperando información...
+                    <div class="indicator-skeleton-alert">
+                        <div class="skeleton-circle"></div>
+                        <div class="activities-skeleton-history-content">
+                            <div class="skeleton-line" style="width: 65%;"></div>
+                            <div class="skeleton-line" style="width: 90%;"></div>
+                            <div class="skeleton-line" style="width: 45%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="indicator-skeleton-alert">
+                        <div class="skeleton-circle"></div>
+                        <div class="activities-skeleton-history-content">
+                            <div class="skeleton-line" style="width: 55%;"></div>
+                            <div class="skeleton-line" style="width: 80%;"></div>
+                            <div class="skeleton-line" style="width: 40%;"></div>
+                        </div>
                     </div>
                 </div>
 

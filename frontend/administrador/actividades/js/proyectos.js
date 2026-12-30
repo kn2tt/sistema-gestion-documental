@@ -191,16 +191,9 @@ function obtenerNombreClienteProyecto(clienteId) {
 
 async function cargarProyectos() {
 
-    proyectosPorCliente.innerHTML = `
-        <div class="text-center py-4 text-muted">
-            <span
-                class="spinner-border spinner-border-sm me-2"
-                role="status"
-                aria-hidden="true">
-            </span>
-            Cargando proyectos...
-        </div>
-    `;
+    window.SkeletonUI.mostrarTarjetas(proyectosPorCliente, {
+        cantidad: 4
+    });
 
     try {
 
@@ -245,6 +238,8 @@ async function cargarProyectos() {
         actualizarResumenProyectos();
         renderizarProyectos();
 
+        window.SkeletonUI.establecerCarga(proyectosPorCliente, false);
+
     } catch (error) {
 
         console.error(
@@ -252,11 +247,7 @@ async function cargarProyectos() {
             error
         );
 
-        proyectosPorCliente.innerHTML = `
-            <div class="text-center py-4 text-muted">
-                No se pudo cargar el catálogo de proyectos.
-            </div>
-        `;
+        window.SkeletonUI.establecerCarga(proyectosPorCliente, false);
 
         mostrarNotificacion(
             error.message || "No se pudieron consultar los proyectos.",

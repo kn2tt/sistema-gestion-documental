@@ -190,12 +190,9 @@ function finalizarCargaBotonTipoActividad(
 
 async function cargarTiposActividades() {
 
-    tiposActividadesGrid.innerHTML = `
-        <div class="text-center py-4 text-muted">
-            <span class="spinner-border spinner-border-sm me-2"></span>
-            Cargando tipos de actividades...
-        </div>
-    `;
+    window.SkeletonUI.mostrarTarjetas(tiposActividadesGrid, {
+        cantidad: 4
+    });
 
     try {
 
@@ -219,6 +216,8 @@ async function cargarTiposActividades() {
         actualizarResumenTiposActividades();
         renderizarTiposActividades();
 
+        window.SkeletonUI.establecerCarga(tiposActividadesGrid, false);
+
     } catch (error) {
 
         console.error(
@@ -226,11 +225,7 @@ async function cargarTiposActividades() {
             error
         );
 
-        tiposActividadesGrid.innerHTML = `
-            <div class="text-center py-4 text-muted">
-                No se pudo cargar el catálogo de tipos de actividades.
-            </div>
-        `;
+        window.SkeletonUI.establecerCarga(tiposActividadesGrid, false);
 
         contadorTiposActividades.textContent = "0 registros";
 

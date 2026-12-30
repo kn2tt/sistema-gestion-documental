@@ -85,6 +85,37 @@
 
     let cargando = false;
 
+    let skeletonInicialActivo = true;
+
+    function finalizarSkeletonIndicadores() {
+        if (!skeletonInicialActivo) return;
+
+        document.querySelectorAll(
+            ".indicator-value.skeleton-value, " +
+            "#documentsTotal.skeleton-value, " +
+            "#evidencePercentage.skeleton-value, " +
+            "#evidenceTotal.skeleton-value, " +
+            "#evidenceCompleted.skeleton-value, " +
+            "#evidencePending.skeleton-value"
+        ).forEach(elemento => {
+            elemento.classList.remove("skeleton-value");
+        });
+
+        document.querySelectorAll(
+            ".chart-container.is-loading, " +
+            ".evidence-progress-track.is-loading"
+        ).forEach(elemento => {
+            elemento.classList.remove("is-loading");
+        });
+
+        document.querySelectorAll(
+            "#responsiblesTable .skeleton-cell"
+        ).forEach(elemento => {
+            elemento.classList.remove("skeleton-cell");
+        });
+
+        skeletonInicialActivo = false;
+    }
 
     /* =====================================================
        UTILIDADES
@@ -911,10 +942,14 @@
 
         actualizarBotonCarga(true);
 
-        mostrarMensaje(
-            "Consultando los indicadores de gestión...",
-            "loading"
-        );
+        if (!skeletonInicialActivo) {
+            mostrarMensaje(
+                "Consultando los indicadores de gestión...",
+                "loading"
+            );
+        } else {
+            ocultarMensaje();
+        }
 
         try {
             const parametros = obtenerParametrosFiltros();
@@ -967,11 +1002,34 @@
                 error
             );
 
+            if (skeletonInicialActivo) {
+                elementos.documentsByType.innerHTML = `
+                    <div class="empty-state compact">
+                        No se pudo cargar la información.
+                    </div>
+                `;
+
+                elementos.responsiblesTable.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="table-empty">
+                            No se pudo cargar la información.
+                        </td>
+                    </tr>
+                `;
+
+                elementos.alertsList.innerHTML = `
+                    <div class="empty-state">
+                        No se pudieron cargar las alertas.
+                    </div>
+                `;
+            }
+
             mostrarMensaje(
                 error.message || "No fue posible obtener los indicadores."
             );
 
         } finally {
+            finalizarSkeletonIndicadores();
             actualizarBotonCarga(false);
         }
     }

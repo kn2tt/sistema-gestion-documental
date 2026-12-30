@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="../../tecnico/actividades/css/actividades.css">
 
     <link rel="stylesheet" href="../../shared/css/activities-theme.css">
+    <link rel="stylesheet" href="../../shared/css/skeleton.css">
 </head>
 <body>
 
@@ -73,11 +74,68 @@
 
             <div id="detalleEstado" class="activities-detail-status" hidden></div>
 
-            <div id="detalleActividad">
-                <div class="configuration-card">
-                    <div class="activities-loading">Cargando información de la actividad...</div>
+            <div id="detalleActividad" aria-busy="true">
+
+                <div class="configuration-card activities-detail-card activities-detail-skeleton"
+                    aria-hidden="true">
+
+                    <div class="activities-detail-header">
+                        <div class="activities-skeleton-field">
+                            <div class="skeleton-line" style="width: 180px; height: 17px;"></div>
+                            <div class="skeleton-line" style="width: 250px; height: 11px;"></div>
+                        </div>
+
+                        <div class="skeleton-status"></div>
+                    </div>
+
+                    <div class="activities-skeleton-fields">
+                        <div class="activities-skeleton-field">
+                            <div class="skeleton-line" style="width: 55%; height: 10px;"></div>
+                            <div class="skeleton-line" style="width: 85%;"></div>
+                        </div>
+                        <div class="activities-skeleton-field">
+                            <div class="skeleton-line" style="width: 45%; height: 10px;"></div>
+                            <div class="skeleton-line" style="width: 75%;"></div>
+                        </div>
+                        <div class="activities-skeleton-field">
+                            <div class="skeleton-line" style="width: 50%; height: 10px;"></div>
+                            <div class="skeleton-line" style="width: 90%;"></div>
+                        </div>
+                        <div class="activities-skeleton-field">
+                            <div class="skeleton-line" style="width: 55%; height: 10px;"></div>
+                            <div class="skeleton-line" style="width: 80%;"></div>
+                        </div>
+                        <div class="activities-skeleton-field">
+                            <div class="skeleton-line" style="width: 45%; height: 10px;"></div>
+                            <div class="skeleton-line" style="width: 70%;"></div>
+                        </div>
+                        <div class="activities-skeleton-field">
+                            <div class="skeleton-line" style="width: 40%; height: 10px;"></div>
+                            <div class="skeleton-line" style="width: 85%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="activities-skeleton-section">
+                        <div class="skeleton-line" style="width: 180px;"></div>
+                        <div class="skeleton-line" style="width: 85%;"></div>
+                        <div class="skeleton-line" style="width: 65%;"></div>
+                    </div>
+
+                    <div class="activities-skeleton-section">
+                        <div class="skeleton-line" style="width: 150px;"></div>
+                        <div class="skeleton-line" style="width: 90%;"></div>
+                        <div class="skeleton-line" style="width: 75%;"></div>
+                    </div>
+
+                    <div class="activities-skeleton-section">
+                        <div class="skeleton-line" style="width: 190px;"></div>
+                        <div class="skeleton-block" style="height: 75px;"></div>
+                    </div>
+
                 </div>
+
             </div>
+
 
             <div class="configuration-card activities-history-card mt-4">
                 <div class="activities-detail-header">
@@ -86,8 +144,27 @@
                         <p>Seguimiento de las decisiones y versiones del registro.</p>
                     </div>
                 </div>
-                <div id="historialActividad" class="activities-history-list">
-                    <div class="activities-loading">Cargando historial...</div>
+                <div id="historialActividad" class="activities-history-list activities-skeleton-history"
+                    aria-busy="true">
+
+                    <div class="activities-skeleton-history-item" aria-hidden="true">
+                        <div class="skeleton-circle"></div>
+                        <div class="activities-skeleton-history-content">
+                            <div class="skeleton-line" style="width: 180px;"></div>
+                            <div class="skeleton-line" style="width: 75%;"></div>
+                            <div class="skeleton-line" style="width: 120px; height: 10px;"></div>
+                        </div>
+                    </div>
+
+                    <div class="activities-skeleton-history-item" aria-hidden="true">
+                        <div class="skeleton-circle"></div>
+                        <div class="activities-skeleton-history-content">
+                            <div class="skeleton-line" style="width: 160px;"></div>
+                            <div class="skeleton-line" style="width: 65%;"></div>
+                            <div class="skeleton-line" style="width: 120px; height: 10px;"></div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </section>

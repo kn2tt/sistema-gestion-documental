@@ -208,19 +208,10 @@ function finalizarCargaBoton(
 
 async function cargarPersonal() {
 
-    personalTablaBody.innerHTML = `
-        <tr>
-            <td colspan="4" class="text-center py-4">
-                <span
-                    class="spinner-border spinner-border-sm me-2"
-                    role="status"
-                    aria-hidden="true">
-                </span>
-
-                Cargando personal...
-            </td>
-        </tr>
-    `;
+    window.SkeletonUI.mostrarTabla(personalTablaBody, {
+        filas: 4,
+        columnas: 4
+    });
 
     try {
 
@@ -244,6 +235,8 @@ async function cargarPersonal() {
         actualizarResumenPersonal();
         renderizarPersonal();
 
+        window.SkeletonUI.finalizarTabla(personalTablaBody);
+
     } catch (error) {
 
         console.error(
@@ -251,13 +244,7 @@ async function cargarPersonal() {
             error
         );
 
-        personalTablaBody.innerHTML = `
-            <tr>
-                <td colspan="4" class="text-center py-4 text-muted">
-                    No se pudo cargar el catálogo de personal.
-                </td>
-            </tr>
-        `;
+        window.SkeletonUI.finalizarTabla(personalTablaBody);
 
         mostrarNotificacion(
             error.message || "No se pudo consultar el personal.",

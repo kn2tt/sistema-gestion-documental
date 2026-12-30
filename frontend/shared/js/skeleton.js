@@ -1,10 +1,18 @@
-
 /* =========================================
    SKELETON LOADING - SISTEMA COMPARTIDO
    ========================================= */
 
 (function (window) {
     "use strict";
+
+    function establecerCarga(elemento, cargando) {
+        if (!elemento) return;
+
+        elemento.setAttribute(
+            "aria-busy",
+            cargando ? "true" : "false"
+        );
+    }
 
     /**
      * Muestra filas skeleton dentro de un tbody.
@@ -15,12 +23,12 @@
         const filas = opciones.filas ?? 4;
         const columnas = opciones.columnas ?? 7;
 
-        tbody.setAttribute("aria-busy", "true");
+        establecerCarga(tbody, true);
 
         tbody.innerHTML = Array.from(
             { length: filas },
             () => `
-                <tr class="skeleton-row">
+                <tr class="skeleton-row" aria-hidden="true">
                     ${Array.from(
                         { length: columnas },
                         () => `
@@ -35,20 +43,33 @@
     }
 
     /**
-     * Actualiza el estado de carga de un elemento.
+     * Muestra tarjetas skeleton para catálogos en cuadrícula.
      */
-    function establecerCarga(elemento, cargando) {
-        if (!elemento) return;
+    function mostrarTarjetas(contenedor, opciones = {}) {
+        if (!contenedor) return;
 
-        elemento.setAttribute(
-            "aria-busy",
-            cargando ? "true" : "false"
-        );
+        const cantidad = opciones.cantidad ?? 4;
+
+        establecerCarga(contenedor, true);
+
+        contenedor.innerHTML = Array.from(
+            { length: cantidad },
+            () => `
+                <div class="skeleton-catalog-card" aria-hidden="true">
+                    <div class="skeleton-circle"></div>
+
+                    <div class="skeleton-catalog-content">
+                        <div class="skeleton-block"></div>
+                        <div class="skeleton-block"></div>
+                        <div class="skeleton-block"></div>
+                    </div>
+                </div>
+            `
+        ).join("");
     }
 
     /**
-     * Retira el estado de carga de un tbody.
-     * El contenido real debe renderizarse previamente.
+     * Finaliza el estado de carga.
      */
     function finalizarTabla(tbody) {
         establecerCarga(tbody, false);
@@ -56,6 +77,7 @@
 
     window.SkeletonUI = {
         mostrarTabla,
+        mostrarTarjetas,
         establecerCarga,
         finalizarTabla
     };

@@ -10,6 +10,11 @@
     const $ = id => document.getElementById(id);
     const tbody = $("registrosTablaBody");
 
+    window.SkeletonUI?.mostrarTabla(tbody, {
+        filas: 4,
+        columnas: 7
+    });
+
     function escaparHTML(valor) {
         return String(valor ?? "").replace(/[&<>"']/g, caracter => ({
             "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
@@ -81,6 +86,15 @@
         $("totalPendientes").textContent = cantidad("pendiente");
         $("totalObservadas").textContent = cantidad("observado");
         $("totalAprobadas").textContent = cantidad("aprobado");
+
+        [
+            "totalRegistros",
+            "totalPendientes",
+            "totalObservadas",
+            "totalAprobadas"
+        ].forEach(id => {
+            $(id)?.classList.remove("skeleton-value");
+        });
     }
 
     function renderizar() {
@@ -150,6 +164,9 @@
 
         $("totalResultados").textContent =
             `${filtrados.length} registro${filtrados.length === 1 ? "" : "s"} encontrado${filtrados.length === 1 ? "" : "s"}`;
+
+        tbody.setAttribute("aria-busy", "false");
+        $("totalResultados").classList.remove("skeleton-line-text");
     }
 
     async function iniciar() {
@@ -172,6 +189,20 @@
                     ${escaparHTML(error.message || "No se pudieron cargar tus registros.")}
                 </td></tr>
             `;
+
+            tbody.setAttribute("aria-busy", "false");
+
+            [
+                "totalRegistros",
+                "totalPendientes",
+                "totalObservadas",
+                "totalAprobadas"
+            ].forEach(id => {
+                $(id)?.classList.remove("skeleton-value");
+            });
+
+            $("totalResultados").classList.remove("skeleton-line-text");
+
             notificar(error.message || "No se pudieron cargar tus registros.", "error");
         }
     }

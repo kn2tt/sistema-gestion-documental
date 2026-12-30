@@ -139,14 +139,10 @@ function finalizarCargaBotonEquipo(boton, estadoOriginal) {
 
 async function cargarEquipos() {
 
-    equiposTablaBody.innerHTML = `
-        <tr>
-            <td colspan="4" class="text-center py-4 text-muted">
-                <span class="spinner-border spinner-border-sm me-2"></span>
-                Cargando equipos...
-            </td>
-        </tr>
-    `;
+    window.SkeletonUI.mostrarTabla(equiposTablaBody, {
+        filas: 4,
+        columnas: 4
+    });
 
     try {
 
@@ -166,17 +162,13 @@ async function cargarEquipos() {
         actualizarResumenEquipos();
         renderizarEquipos();
 
+        window.SkeletonUI.establecerCarga(equiposTablaBody, false);
+
     } catch (error) {
 
         console.error("Error al cargar equipos:", error);
 
-        equiposTablaBody.innerHTML = `
-            <tr>
-                <td colspan="4" class="text-center py-4 text-muted">
-                    No se pudieron cargar los equipos.
-                </td>
-            </tr>
-        `;
+        window.SkeletonUI.establecerCarga(equiposTablaBody, false);
 
         contadorEquipos.textContent = "0 registros";
 

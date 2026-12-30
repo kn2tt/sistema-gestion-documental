@@ -148,16 +148,9 @@ function finalizarCargaBotonSite(boton, estadoOriginal) {
 
 async function cargarSites() {
 
-    sitesPorCliente.innerHTML = `
-        <div class="text-center py-4 text-muted">
-            <span
-                class="spinner-border spinner-border-sm me-2"
-                role="status"
-                aria-hidden="true">
-            </span>
-            Cargando sites...
-        </div>
-    `;
+    window.SkeletonUI.mostrarTarjetas(sitesPorCliente, {
+        cantidad: 4
+    });
 
     try {
 
@@ -194,15 +187,13 @@ async function cargarSites() {
         actualizarResumenSites();
         renderizarSites();
 
+        window.SkeletonUI.establecerCarga(sitesPorCliente, false);
+
     } catch (error) {
 
         console.error("Error al cargar sites:", error);
 
-        sitesPorCliente.innerHTML = `
-            <div class="text-center py-4 text-muted">
-                No se pudo cargar el catálogo de sites.
-            </div>
-        `;
+        window.SkeletonUI.establecerCarga(sitesPorCliente, false);
 
         mostrarNotificacion(
             error.message || "No se pudieron consultar los sites.",

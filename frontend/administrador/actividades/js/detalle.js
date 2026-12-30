@@ -967,9 +967,15 @@
             renderizarRegistro(registro);
             renderizarHistorial(historial);
 
+            $("detalleActividad").setAttribute("aria-busy", "false");
+            $("historialActividad").setAttribute("aria-busy", "false");
+
             if (registro.estado === "aprobado") {
                 $("btnVolverBandeja").href = "aprobadas.html";
                 $("btnVolverBandeja").innerHTML = '<i class="bi bi-arrow-left"></i> Volver a aprobadas';
+                $("historialActividad").innerHTML = "";
+                $("historialActividad").setAttribute("aria-busy", "false");
+                $("detalleActividad").setAttribute("aria-busy", "false");
             }
         } catch (error) {
             console.error(error);
@@ -979,6 +985,10 @@
                 </div>
             `;
             $("historialActividad").innerHTML = "";
+
+            $("detalleActividad").setAttribute("aria-busy", "false");
+            $("historialActividad").setAttribute("aria-busy", "false");
+
             notificar(error.message || "No se pudo cargar la actividad.", "error");
         }
     }
