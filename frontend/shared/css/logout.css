@@ -3310,3 +3310,1307 @@
     background: #475569 !important;
     color: #ffffff !important;
 }
+
+
+/* =========================================================
+   GESTIÓN DOCUMENTAL
+   AJUSTES INTEGRALES DEL TEMA OSCURO - ADMINISTRADOR
+   ========================================================= */
+
+:root[data-theme="oscuro"] {
+    --gd-bg: #0f172a;
+    --gd-surface: #1e293b;
+    --gd-surface-raised: #243247;
+    --gd-surface-soft: #172437;
+
+    --gd-border: #334155;
+    --gd-border-strong: #475569;
+
+    --gd-text: #e2e8f0;
+    --gd-text-strong: #f8fafc;
+    --gd-text-secondary: #b6c4d6;
+    --gd-text-muted: #94a3b8;
+
+    --gd-primary: #60a5fa;
+    --gd-primary-soft: #1e3a5f;
+}
+
+/* ---------------------------------------------------------
+   1. DASHBOARD - SCROLL DE ASIGNACIONES RECIENTES
+   Mismo diseño que el scroll del menú lateral.
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .assignments-card > .table-responsive {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.38) transparent;
+}
+
+:root[data-theme="oscuro"] .assignments-card > .table-responsive::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+:root[data-theme="oscuro"] .assignments-card > .table-responsive::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+:root[data-theme="oscuro"] .assignments-card > .table-responsive::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: rgba(148, 163, 184, 0.38);
+}
+
+:root[data-theme="oscuro"] .assignments-card > .table-responsive::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.58);
+}
+
+/* ---------------------------------------------------------
+   2. ASIGNACIONES - CÓDIGO Y DOCUMENTADOR
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .assignments-table .assignment-code {
+    background: transparent !important;
+    color: var(--gd-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .assignments-table .mini-avatar {
+    border-color: var(--gd-surface) !important;
+}
+
+:root[data-theme="oscuro"] .assignments-table .responsible-list > span,
+:root[data-theme="oscuro"] .assignments-table .documenter-name {
+    color: var(--gd-text-secondary) !important;
+}
+
+/* ---------------------------------------------------------
+   3. DETALLE DE ASIGNACIÓN
+   CHECKLIST CON EL MISMO CRITERIO VISUAL DEL DOCUMENTAL
+   --------------------------------------------------------- */
+
+/* Superficie principal */
+
+:root[data-theme="oscuro"] .checklist-panel {
+    background: var(--gd-surface) !important;
+    color: var(--gd-text) !important;
+    border-color: var(--gd-border) !important;
+}
+
+/* Cabecera */
+
+:root[data-theme="oscuro"] .checklist-panel > .checklist-header,
+:root[data-theme="oscuro"] .checklist-panel > .panel-header {
+    background: var(--gd-surface) !important;
+    border-color: var(--gd-border) !important;
+}
+
+:root[data-theme="oscuro"] .checklist-panel .checklist-header h2,
+:root[data-theme="oscuro"] .checklist-panel .panel-header h2 {
+    color: var(--gd-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] .checklist-panel .checklist-header p,
+:root[data-theme="oscuro"] .checklist-panel .panel-header p {
+    color: var(--gd-text-secondary) !important;
+}
+
+/* Progreso */
+
+:root[data-theme="oscuro"] .checklist-panel .progress,
+:root[data-theme="oscuro"] .checklist-panel .progress-track,
+:root[data-theme="oscuro"] .checklist-panel .document-progress-track {
+    background: var(--gd-surface-raised) !important;
+}
+
+:root[data-theme="oscuro"] .checklist-panel .progress-info span,
+:root[data-theme="oscuro"] .checklist-panel .checklist-summary {
+    color: var(--gd-text-muted) !important;
+}
+
+:root[data-theme="oscuro"] .checklist-panel .progress-info strong,
+:root[data-theme="oscuro"] .checklist-panel .progress-summary strong,
+:root[data-theme="oscuro"] .checklist-panel .document-checklist-progress strong {
+    color: var(--gd-primary) !important;
+}
+
+/* Elementos del checklist: sin tarjetas blancas independientes */
+
+:root[data-theme="oscuro"] .checklist-panel .checklist {
+    background: transparent !important;
+}
+
+:root[data-theme="oscuro"] .checklist-panel .checklist-item {
+    background: transparent !important;
+    border-color: var(--gd-border) !important;
+    color: var(--gd-text) !important;
+}
+
+:root[data-theme="oscuro"] .checklist-panel .checklist-item.pending {
+    background: transparent !important;
+    border-color: var(--gd-border) !important;
+}
+
+:root[data-theme="oscuro"] .checklist-panel .check-title-row strong,
+:root[data-theme="oscuro"] .checklist-panel .check-content strong,
+:root[data-theme="oscuro"] .checklist-panel .generated-checklist-item-content > strong {
+    color: var(--gd-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] .checklist-panel .check-content p,
+:root[data-theme="oscuro"] .checklist-panel .generated-checklist-item-content > p {
+    color: var(--gd-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .checklist-panel .check-content span {
+    color: var(--gd-text-muted) !important;
+}
+
+/* Checklist publicado y sus grupos */
+
+:root[data-theme="oscuro"] .checklist-panel .generated-checklist-status {
+    background: transparent !important;
+    border-color: var(--gd-border) !important;
+}
+
+:root[data-theme="oscuro"] .checklist-panel .generated-checklist-group {
+    margin: 0;
+    padding: 18px 24px 6px;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+:root[data-theme="oscuro"] .checklist-panel .generated-checklist-group + .generated-checklist-group {
+    border-top: 1px solid var(--gd-border) !important;
+}
+
+:root[data-theme="oscuro"] .checklist-panel .generated-checklist-group-header {
+    border-color: var(--gd-border) !important;
+}
+
+:root[data-theme="oscuro"] .checklist-panel .generated-checklist-group-info h3 {
+    color: var(--gd-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] .checklist-panel .generated-checklist-group-info p {
+    color: var(--gd-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .checklist-panel .generated-checklist-item {
+    background: transparent !important;
+    border-color: var(--gd-border) !important;
+}
+
+:root[data-theme="oscuro"] .checklist-panel .generated-checklist-item-content,
+:root[data-theme="oscuro"] .checklist-panel .generated-checklist-item-content span {
+    color: var(--gd-text-secondary) !important;
+}
+
+/* Estado Publicado */
+
+:root[data-theme="oscuro"] .checklist-panel .generated-checklist-status span {
+    border-color: var(--gd-border) !important;
+    background: var(--gd-surface-raised) !important;
+    color: var(--gd-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .checklist-panel .generated-checklist-status span.is-published {
+    border-color: #16634d !important;
+    background: #123b30 !important;
+    color: #86efac !important;
+}
+
+/* Iconos de los ítems */
+
+:root[data-theme="oscuro"] .checklist-panel .check-icon {
+    background: var(--gd-surface-raised) !important;
+    color: var(--gd-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .checklist-panel .completed .check-icon {
+    background: #123b30 !important;
+    color: #86efac !important;
+}
+
+:root[data-theme="oscuro"] .checklist-panel .pending .check-icon {
+    background: #422b16 !important;
+    color: #fdba74 !important;
+}
+
+/* ---------------------------------------------------------
+   4. DETALLE DE DOCUMENTOS Y EVIDENCIAS
+   La franja no debe iluminarse completa al pasar el cursor.
+   Solo se resalta el título.
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .section-header,
+:root[data-theme="oscuro"] .section-header:hover,
+:root[data-theme="oscuro"] .panel-header,
+:root[data-theme="oscuro"] .panel-header:hover {
+    background: transparent !important;
+    border-color: var(--gd-border) !important;
+}
+
+:root[data-theme="oscuro"] .section-header h2,
+:root[data-theme="oscuro"] .panel-header h2 {
+    color: var(--gd-text-strong) !important;
+    transition: color 0.2s ease;
+}
+
+:root[data-theme="oscuro"] .section-header h2:hover,
+:root[data-theme="oscuro"] .panel-header h2:hover {
+    color: var(--gd-primary) !important;
+}
+
+:root[data-theme="oscuro"] .section-header p,
+:root[data-theme="oscuro"] .panel-header p {
+    color: var(--gd-text-secondary) !important;
+}
+
+/* Mantener las superficies de documentos y evidencias uniformes */
+
+:root[data-theme="oscuro"] .document-card,
+:root[data-theme="oscuro"] .checklist-card,
+:root[data-theme="oscuro"] .evidence-assignment,
+:root[data-theme="oscuro"] .panel-card {
+    background: var(--gd-surface) !important;
+    color: var(--gd-text) !important;
+    border-color: var(--gd-border) !important;
+}
+
+/* ---------------------------------------------------------
+   5. INDICADORES DE GESTIÓN
+   Títulos, tablas y valores con contraste suficiente.
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .indicators-page .filters-heading h2,
+:root[data-theme="oscuro"] .indicators-page .card-heading h2,
+:root[data-theme="oscuro"] .indicators-page .table-card-heading h2 {
+    color: var(--gd-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] .indicators-page .filters-heading span,
+:root[data-theme="oscuro"] .indicators-page .card-heading p {
+    color: var(--gd-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .indicators-page .indicator-label {
+    color: var(--gd-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] .indicators-page .indicator-value {
+    color: var(--gd-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] .indicators-page .indicator-description {
+    color: var(--gd-text-muted) !important;
+}
+
+/* Tabla de carga de trabajo */
+
+:root[data-theme="oscuro"] .indicators-page .indicators-table {
+    background: var(--gd-surface) !important;
+    color: var(--gd-text) !important;
+    border-color: var(--gd-border) !important;
+}
+
+:root[data-theme="oscuro"] .indicators-page .indicators-table thead,
+:root[data-theme="oscuro"] .indicators-page .indicators-table th {
+    background: var(--gd-surface-soft) !important;
+    color: var(--gd-text-muted) !important;
+    border-color: var(--gd-border) !important;
+}
+
+:root[data-theme="oscuro"] .indicators-page .indicators-table td {
+    background: transparent !important;
+    color: var(--gd-text-secondary) !important;
+    border-color: var(--gd-border) !important;
+}
+
+:root[data-theme="oscuro"] .indicators-page .indicators-table tbody tr:hover {
+    background: var(--gd-surface-raised) !important;
+}
+
+:root[data-theme="oscuro"] .indicators-page .responsible-name {
+    color: var(--gd-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] .indicators-page .responsible-avatar {
+    background: var(--gd-primary-soft) !important;
+    color: #bfdbfe !important;
+}
+
+:root[data-theme="oscuro"] .indicators-page .role-badge {
+    background: var(--gd-surface-raised) !important;
+    color: var(--gd-text-secondary) !important;
+    border: 1px solid var(--gd-border);
+}
+
+:root[data-theme="oscuro"] .indicators-page .workload-number {
+    color: var(--gd-text-strong) !important;
+    font-weight: 700;
+}
+
+:root[data-theme="oscuro"] .indicators-page .workload-bar {
+    background: var(--gd-surface-raised) !important;
+}
+
+/* Documentación, cumplimiento y alertas */
+
+:root[data-theme="oscuro"] .indicators-page .document-summary-main,
+:root[data-theme="oscuro"] .indicators-page .evidence-stat,
+:root[data-theme="oscuro"] .indicators-page .alert-item {
+    background: var(--gd-surface-soft) !important;
+    border-color: var(--gd-border) !important;
+}
+
+:root[data-theme="oscuro"] .indicators-page .document-summary-main span,
+:root[data-theme="oscuro"] .indicators-page .document-type-name,
+:root[data-theme="oscuro"] .indicators-page .evidence-stat span:last-child,
+:root[data-theme="oscuro"] .indicators-page .alert-content span,
+:root[data-theme="oscuro"] .indicators-page .alert-date {
+    color: var(--gd-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .indicators-page .document-summary-main strong,
+:root[data-theme="oscuro"] .indicators-page .document-type-count,
+:root[data-theme="oscuro"] .indicators-page .evidence-stat strong,
+:root[data-theme="oscuro"] .indicators-page .alert-content strong {
+    color: var(--gd-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] .indicators-page .legend-item {
+    color: var(--gd-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .indicators-page .legend-item strong {
+    color: var(--gd-text-strong) !important;
+}
+
+/* ---------------------------------------------------------
+   6. CONFIGURACIÓN - REQUISITOS
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .requirement-list {
+    background: var(--gd-surface) !important;
+    border-color: var(--gd-border) !important;
+}
+
+:root[data-theme="oscuro"] .requirement-item {
+    background: transparent !important;
+    border-color: var(--gd-border) !important;
+    color: var(--gd-text) !important;
+}
+
+:root[data-theme="oscuro"] .requirement-number {
+    background: var(--gd-surface-raised) !important;
+    color: var(--gd-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .requirement-content strong {
+    color: var(--gd-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] .requirement-content span {
+    color: var(--gd-text-secondary) !important;
+}
+
+/* ---------------------------------------------------------
+   7. CONFIGURACIÓN - ALCANCES DE PLANTILLAS
+   Crear, editar y configurar.
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .scope-selection {
+    color: var(--gd-text) !important;
+}
+
+:root[data-theme="oscuro"] .scope-option {
+    background: var(--gd-surface-soft) !important;
+    border-color: var(--gd-border) !important;
+    color: var(--gd-text) !important;
+    font-family: inherit !important;
+}
+
+:root[data-theme="oscuro"] .scope-option:hover {
+    background: var(--gd-surface-raised) !important;
+    border-color: var(--gd-border-strong) !important;
+}
+
+:root[data-theme="oscuro"] .scope-option:has(input:checked) {
+    background: var(--gd-primary-soft) !important;
+    border-color: #31577f !important;
+}
+
+:root[data-theme="oscuro"] .scope-option-icon {
+    background: var(--gd-surface-raised) !important;
+    color: var(--gd-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .scope-option-content strong {
+    color: var(--gd-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] .scope-option-content small {
+    color: var(--gd-text-secondary) !important;
+}
+
+/* Contexto de subproyectos */
+
+:root[data-theme="oscuro"] .subproject-context {
+    background: var(--gd-surface-soft) !important;
+    border-color: var(--gd-border) !important;
+}
+
+:root[data-theme="oscuro"] .subproject-context span,
+:root[data-theme="oscuro"] .subproject-section-header p {
+    color: var(--gd-text-muted) !important;
+}
+
+:root[data-theme="oscuro"] .subproject-context strong,
+:root[data-theme="oscuro"] .subproject-section-header h6 {
+    color: var(--gd-text-strong) !important;
+}
+
+/* ---------------------------------------------------------
+   8. CONFIGURACIÓN - TIPOS DE DOCUMENTO
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] #requisitoTiposDocumento .document-type-option,
+:root[data-theme="oscuro"] #editarRequisitoTiposDocumento .document-type-option {
+    background: var(--gd-surface-soft) !important;
+    border-color: var(--gd-border) !important;
+    color: var(--gd-text) !important;
+    font-family: inherit !important;
+}
+
+:root[data-theme="oscuro"] #requisitoTiposDocumento .document-type-option:hover,
+:root[data-theme="oscuro"] #editarRequisitoTiposDocumento .document-type-option:hover {
+    background: var(--gd-surface-raised) !important;
+    border-color: var(--gd-border-strong) !important;
+}
+
+:root[data-theme="oscuro"] #requisitoTiposDocumento .document-type-option:has(input:checked),
+:root[data-theme="oscuro"] #editarRequisitoTiposDocumento .document-type-option:has(input:checked) {
+    background: var(--gd-primary-soft) !important;
+    border-color: var(--gd-primary) !important;
+}
+
+:root[data-theme="oscuro"] #requisitoTiposDocumento .document-type-icon,
+:root[data-theme="oscuro"] #editarRequisitoTiposDocumento .document-type-icon {
+    background: var(--gd-surface-raised) !important;
+    color: var(--gd-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] #requisitoTiposDocumento .document-type-content strong,
+:root[data-theme="oscuro"] #editarRequisitoTiposDocumento .document-type-content strong {
+    color: var(--gd-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] #requisitoTiposDocumento .document-type-content small,
+:root[data-theme="oscuro"] #editarRequisitoTiposDocumento .document-type-content small {
+    color: var(--gd-text-secondary) !important;
+}
+
+/* ---------------------------------------------------------
+   9. CONFIGURACIÓN - LISTADO DE PLANTILLAS
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] #panel-plantillas .template-client-group {
+    background: var(--gd-surface) !important;
+    border-color: var(--gd-border) !important;
+}
+
+:root[data-theme="oscuro"] #panel-plantillas .template-client-heading {
+    background: var(--gd-surface) !important;
+    border-color: var(--gd-border) !important;
+}
+
+:root[data-theme="oscuro"] #panel-plantillas .template-client-heading h4 {
+    color: var(--gd-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] #panel-plantillas .template-client-heading small {
+    color: var(--gd-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] #panel-plantillas .template-client-content {
+    background: var(--gd-surface-soft) !important;
+}
+
+:root[data-theme="oscuro"] #panel-plantillas .template-type-group {
+    background: var(--gd-surface) !important;
+    border-color: var(--gd-border) !important;
+}
+
+:root[data-theme="oscuro"] #panel-plantillas .template-type-group + .template-type-group {
+    border-color: var(--gd-border) !important;
+}
+
+:root[data-theme="oscuro"] #panel-plantillas .template-type-heading {
+    background: var(--gd-surface-raised) !important;
+    border-color: var(--gd-border) !important;
+    color: var(--gd-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] #panel-plantillas .template-type-heading > i {
+    color: var(--gd-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] #panel-plantillas .template-type-heading .badge {
+    background: var(--gd-surface-soft) !important;
+    border-color: var(--gd-border) !important;
+    color: var(--gd-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] #panel-plantillas .template-group-items {
+    background: var(--gd-surface) !important;
+}
+
+:root[data-theme="oscuro"] #panel-plantillas .template-group-items .template-card {
+    background: transparent !important;
+    border-color: var(--gd-border) !important;
+    color: var(--gd-text) !important;
+    font-family: inherit !important;
+}
+
+:root[data-theme="oscuro"] #panel-plantillas .template-group-items .template-card:hover {
+    background: var(--gd-surface-raised) !important;
+}
+
+:root[data-theme="oscuro"] #panel-plantillas .template-card .template-icon {
+    background: var(--gd-primary-soft) !important;
+    color: #93c5fd !important;
+}
+
+:root[data-theme="oscuro"] #panel-plantillas .template-card .template-content > strong {
+    color: var(--gd-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] #panel-plantillas .template-card .template-content > span {
+    color: #93c5fd !important;
+}
+
+:root[data-theme="oscuro"] #panel-plantillas .template-card .template-content > small,
+:root[data-theme="oscuro"] #panel-plantillas .template-card .template-content > small strong {
+    color: var(--gd-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] #panel-plantillas .template-card .template-action {
+    color: var(--gd-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] #panel-plantillas .template-card .template-action:hover {
+    background: var(--gd-primary-soft) !important;
+    border-color: #31577f !important;
+    color: #bfdbfe !important;
+}
+
+/* ---------------------------------------------------------
+   10. CONFIGURACIÓN - HISTORIAL DE PLANTILLAS
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] #historialPlantillasModal .template-history-heading-icon {
+    background: var(--gd-primary-soft) !important;
+    color: #93c5fd !important;
+}
+
+:root[data-theme="oscuro"] #historialPlantillasModal .modal-header p {
+    color: var(--gd-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] #historialPlantillasModal .template-version-item {
+    background: var(--gd-surface-soft) !important;
+    border-color: var(--gd-border) !important;
+    color: var(--gd-text) !important;
+}
+
+:root[data-theme="oscuro"] #historialPlantillasModal .template-version-item:hover {
+    background: var(--gd-surface-raised) !important;
+    border-color: var(--gd-border-strong) !important;
+}
+
+:root[data-theme="oscuro"] #historialPlantillasModal .template-version-icon {
+    background: var(--gd-surface-raised) !important;
+    color: var(--gd-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] #historialPlantillasModal .template-version-title {
+    color: var(--gd-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] #historialPlantillasModal .template-version-info small {
+    color: var(--gd-text-secondary) !important;
+}
+
+/* ---------------------------------------------------------
+   11. MODALES Y FUENTES
+   Unificar la tipografía y las superficies con Actividades.
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .modal-content {
+    background: var(--gd-surface) !important;
+    color: var(--gd-text) !important;
+    border-color: var(--gd-border) !important;
+}
+
+:root[data-theme="oscuro"] .modal-header,
+:root[data-theme="oscuro"] .modal-footer {
+    background: var(--gd-surface) !important;
+    border-color: var(--gd-border) !important;
+}
+
+:root[data-theme="oscuro"] .modal-body {
+    background: var(--gd-surface) !important;
+    color: var(--gd-text) !important;
+}
+
+:root[data-theme="oscuro"] .modal-title,
+:root[data-theme="oscuro"] .modal-header h5 {
+    color: var(--gd-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] .modal p,
+:root[data-theme="oscuro"] .modal small,
+:root[data-theme="oscuro"] .modal .text-muted,
+:root[data-theme="oscuro"] .modal .form-label {
+    color: var(--gd-text-secondary) !important;
+}
+
+/* Tipografía consistente en las tarjetas de selección y modales */
+
+:root[data-theme="oscuro"] .scope-option,
+:root[data-theme="oscuro"] .requirement-item,
+:root[data-theme="oscuro"] .template-card,
+:root[data-theme="oscuro"] .template-version-item,
+:root[data-theme="oscuro"] .document-type-option,
+:root[data-theme="oscuro"] .modal,
+:root[data-theme="oscuro"] .modal button,
+:root[data-theme="oscuro"] .modal input,
+:root[data-theme="oscuro"] .modal select,
+:root[data-theme="oscuro"] .modal textarea {
+    font-family: inherit !important;
+}
+
+/* Controles de formularios */
+
+:root[data-theme="oscuro"] .modal .form-control,
+:root[data-theme="oscuro"] .modal .form-select,
+:root[data-theme="oscuro"] .modal textarea,
+:root[data-theme="oscuro"] .modal input:not([type="checkbox"]):not([type="radio"]):not([type="file"]) {
+    background: var(--gd-bg) !important;
+    color: var(--gd-text) !important;
+    border-color: var(--gd-border-strong) !important;
+}
+
+:root[data-theme="oscuro"] .modal .form-control:focus,
+:root[data-theme="oscuro"] .modal .form-select:focus,
+:root[data-theme="oscuro"] .modal textarea:focus {
+    background: var(--gd-bg) !important;
+    color: var(--gd-text-strong) !important;
+    border-color: var(--gd-primary) !important;
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.15) !important;
+}
+
+:root[data-theme="oscuro"] .modal option {
+    background: var(--gd-surface) !important;
+    color: var(--gd-text) !important;
+}
+
+/* Botones secundarios: mismo acabado oscuro que Actividades */
+
+:root[data-theme="oscuro"] .modal .btn-light,
+:root[data-theme="oscuro"] .modal .btn-secondary {
+    background: #334155 !important;
+    border-color: #475569 !important;
+    color: var(--gd-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] .modal .btn-light:hover,
+:root[data-theme="oscuro"] .modal .btn-secondary:hover {
+    background: #475569 !important;
+    border-color: #64748b !important;
+    color: #ffffff !important;
+}
+
+/* Asteriscos de campos obligatorios */
+
+:root[data-theme="oscuro"] .required-field-indicator,
+:root[data-theme="oscuro"] .required-indicator,
+:root[data-theme="oscuro"] .required-asterisk {
+    color: var(--gd-text-muted) !important;
+}
+
+/* ---------------------------------------------------------
+   12. MENÚ DE TRES PUNTOS
+   Contenedor exterior + filas interiores diferenciadas.
+   Mismo patrón visual solicitado para los módulos.
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .client-actions-menu {
+    background: var(--gd-surface) !important;
+    border: 1px solid var(--gd-border) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28) !important;
+}
+
+:root[data-theme="oscuro"] .client-menu-item {
+    min-height: 38px;
+    margin: 2px 0;
+    border-radius: 7px !important;
+    background: var(--gd-surface-raised) !important;
+    color: var(--gd-text-secondary) !important;
+    font-family: inherit !important;
+    font-size: 12px;
+}
+
+:root[data-theme="oscuro"] .client-menu-item i {
+    color: var(--gd-text-muted) !important;
+}
+
+:root[data-theme="oscuro"] .client-menu-item:hover {
+    background: #334155 !important;
+    color: var(--gd-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] .client-menu-item:hover i {
+    color: var(--gd-primary) !important;
+}
+
+:root[data-theme="oscuro"] .client-menu-item:last-child {
+    color: #fda4af !important;
+}
+
+:root[data-theme="oscuro"] .client-menu-item:last-child i {
+    color: #fda4af !important;
+}
+
+:root[data-theme="oscuro"] .client-menu-item:last-child:hover {
+    background: #451f2a !important;
+    color: #fecdd3 !important;
+}
+
+/* ---------------------------------------------------------
+   13. TEXTOS Y SUPERFICIES SECUNDARIAS
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .template-filters,
+:root[data-theme="oscuro"] .template-client-content,
+:root[data-theme="oscuro"] .checklist-template-form-item,
+:root[data-theme="oscuro"] .checklist-template-empty,
+:root[data-theme="oscuro"] .checklist-selection-group {
+    background: var(--gd-surface-soft) !important;
+    border-color: var(--gd-border) !important;
+    color: var(--gd-text) !important;
+}
+
+:root[data-theme="oscuro"] .template-filters label,
+:root[data-theme="oscuro"] .checklist-template-form-item label,
+:root[data-theme="oscuro"] .checklist-template-form-item strong {
+    color: var(--gd-text-secondary) !important;
+}
+
+/* Evitar texto negro heredado en los módulos de configuración */
+
+:root[data-theme="oscuro"] .admin-page h1,
+:root[data-theme="oscuro"] .admin-page h2,
+:root[data-theme="oscuro"] .admin-page h3,
+:root[data-theme="oscuro"] .admin-page h4,
+:root[data-theme="oscuro"] .admin-page h5,
+:root[data-theme="oscuro"] .admin-page h6 {
+    color: var(--gd-text-strong);
+}
+
+:root[data-theme="oscuro"] .admin-page .text-dark,
+:root[data-theme="oscuro"] .admin-page .text-body {
+    color: var(--gd-text) !important;
+}
+
+
+/* =========================================================
+   AJUSTES FINALES - GESTIÓN DOCUMENTAL
+   Tema oscuro del administrador
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. PLANTILLAS: ALCANCES PARA CREAR Y EDITAR
+   Selectores reales de administracion.css
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] #plantillaAlcancesContainer .document-type-option,
+:root[data-theme="oscuro"] #editarPlantillaAlcancesContainer .document-type-option {
+    background: #172437 !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+    font-family: inherit !important;
+}
+
+:root[data-theme="oscuro"] #plantillaAlcancesContainer .document-type-option:hover,
+:root[data-theme="oscuro"] #editarPlantillaAlcancesContainer .document-type-option:hover {
+    background: #29394f !important;
+    border-color: #475569 !important;
+}
+
+:root[data-theme="oscuro"] #plantillaAlcancesContainer .document-type-option:has(input:checked),
+:root[data-theme="oscuro"] #editarPlantillaAlcancesContainer .document-type-option:has(input:checked) {
+    background: #1e3a5f !important;
+    border-color: #60a5fa !important;
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] #plantillaAlcancesContainer .document-type-option input,
+:root[data-theme="oscuro"] #editarPlantillaAlcancesContainer .document-type-option input {
+    accent-color: #60a5fa !important;
+}
+
+:root[data-theme="oscuro"] #plantillaAlcancesContainer .document-type-icon,
+:root[data-theme="oscuro"] #editarPlantillaAlcancesContainer .document-type-icon {
+    background: #334155 !important;
+    color: #93c5fd !important;
+}
+
+:root[data-theme="oscuro"] #plantillaAlcancesContainer .document-type-option:has(input:checked) .document-type-icon,
+:root[data-theme="oscuro"] #editarPlantillaAlcancesContainer .document-type-option:has(input:checked) .document-type-icon {
+    background: #263f60 !important;
+    color: #bfdbfe !important;
+}
+
+:root[data-theme="oscuro"] #plantillaAlcancesContainer .document-type-content,
+:root[data-theme="oscuro"] #editarPlantillaAlcancesContainer .document-type-content,
+:root[data-theme="oscuro"] #plantillaAlcancesContainer .document-type-content strong,
+:root[data-theme="oscuro"] #editarPlantillaAlcancesContainer .document-type-content strong {
+    color: #f1f5f9 !important;
+    font-family: inherit !important;
+}
+
+:root[data-theme="oscuro"] #plantillaAlcancesContainer .document-type-content small,
+:root[data-theme="oscuro"] #editarPlantillaAlcancesContainer .document-type-content small {
+    color: #aebed0 !important;
+    font-family: inherit !important;
+}
+
+:root[data-theme="oscuro"] #plantillaAlcancesContainer .document-type-option *,
+:root[data-theme="oscuro"] #editarPlantillaAlcancesContainer .document-type-option * {
+    font-family: inherit !important;
+}
+
+/* Mensajes de carga y ausencia de alcances */
+
+:root[data-theme="oscuro"] #plantillaAlcancesContainer > .text-muted,
+:root[data-theme="oscuro"] #editarPlantillaAlcancesContainer > .text-muted {
+    color: #aebed0 !important;
+}
+
+/* ---------------------------------------------------------
+   2. HISTORIAL DE PLANTILLAS
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] #historialPlantillasModal .modal-content,
+:root[data-theme="oscuro"] #historialPlantillasModal .modal-header,
+:root[data-theme="oscuro"] #historialPlantillasModal .modal-body,
+:root[data-theme="oscuro"] #historialPlantillasModal .modal-footer {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+    font-family: inherit !important;
+}
+
+:root[data-theme="oscuro"] #historialPlantillasModal .template-history-heading-icon {
+    background: #263f60 !important;
+    color: #93c5fd !important;
+}
+
+:root[data-theme="oscuro"] #historialPlantillasModal .template-history-heading p {
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] #historialPlantillasModal .template-version-item {
+    background: #172437 !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+    font-family: inherit !important;
+}
+
+:root[data-theme="oscuro"] #historialPlantillasModal .template-version-item:hover {
+    background: #29394f !important;
+    border-color: #475569 !important;
+}
+
+:root[data-theme="oscuro"] #historialPlantillasModal .template-version-icon {
+    background: #334155 !important;
+    color: #93c5fd !important;
+}
+
+:root[data-theme="oscuro"] #historialPlantillasModal .template-version-title,
+:root[data-theme="oscuro"] #historialPlantillasModal .template-version-title span {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] #historialPlantillasModal .template-version-info small {
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] #historialPlantillasModal .template-version-current {
+    background: #123b30 !important;
+    color: #86efac !important;
+}
+
+:root[data-theme="oscuro"] #historialPlantillasModal .template-version-download {
+    background: #26364b !important;
+    color: #cbd5e1 !important;
+}
+
+:root[data-theme="oscuro"] #historialPlantillasModal .template-version-download:hover {
+    background: #334b6b !important;
+    color: #bfdbfe !important;
+}
+
+:root[data-theme="oscuro"] #historialPlantillasModal .template-history-empty {
+    background: transparent !important;
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] #historialPlantillasModal .template-history-empty strong {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] #historialPlantillasModal .template-history-empty p {
+    color: #aebed0 !important;
+}
+
+/* ---------------------------------------------------------
+   3. CHECKLIST DE DETALLE DE ASIGNACIÓN
+   Referencia visual: checklist documental
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] #checklistPanel {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+/* Encabezado sin franja blanca o azul */
+
+:root[data-theme="oscuro"] #checklistPanel > .panel-header,
+:root[data-theme="oscuro"] #checklistPanel > .checklist-header {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] #checklistPanel > .panel-header h2,
+:root[data-theme="oscuro"] #checklistPanel > .checklist-header h2 {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] #checklistPanel > .panel-header p,
+:root[data-theme="oscuro"] #checklistPanel > .checklist-header p {
+    color: #aebed0 !important;
+}
+
+/* Estado borrador / publicado */
+
+:root[data-theme="oscuro"] #checklistPanel .generated-checklist-status {
+    background: transparent !important;
+    color: #cbd5e1 !important;
+}
+
+:root[data-theme="oscuro"] #checklistPanel .generated-checklist-status span {
+    background: #172437 !important;
+    border-color: #334155 !important;
+    color: #bfdbfe !important;
+}
+
+:root[data-theme="oscuro"] #checklistPanel .generated-checklist-status span.is-published {
+    background: #123b30 !important;
+    border-color: #16634d !important;
+    color: #86efac !important;
+}
+
+/* Superficie general del checklist */
+
+:root[data-theme="oscuro"] #checklistPanel #checklistItems,
+:root[data-theme="oscuro"] #checklistPanel .checklist {
+    background: transparent !important;
+    color: #e2e8f0 !important;
+}
+
+/* Grupos: eliminar tarjetas blancas independientes */
+
+:root[data-theme="oscuro"] #checklistPanel .generated-checklist-group {
+    margin: 0 !important;
+    padding: 18px 23px 6px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+:root[data-theme="oscuro"] #checklistPanel .generated-checklist-group + .generated-checklist-group {
+    border-top: 1px solid #334155 !important;
+}
+
+/* Títulos de los grupos */
+
+:root[data-theme="oscuro"] #checklistPanel .generated-checklist-group-header {
+    background: transparent !important;
+    border-color: #334155 !important;
+    border-left: 0 !important;
+}
+
+:root[data-theme="oscuro"] #checklistPanel .generated-checklist-group-info h3 {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] #checklistPanel .generated-checklist-group-info p {
+    color: #aebed0 !important;
+}
+
+/* Ítems */
+
+:root[data-theme="oscuro"] #checklistPanel .generated-checklist-items {
+    background: transparent !important;
+}
+
+:root[data-theme="oscuro"] #checklistPanel .generated-checklist-item,
+:root[data-theme="oscuro"] #checklistPanel .generated-checklist-item.technician-checklist-item {
+    background: transparent !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+:root[data-theme="oscuro"] #checklistPanel .generated-checklist-item-content > strong {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] #checklistPanel .generated-checklist-item-content > p,
+:root[data-theme="oscuro"] #checklistPanel .generated-checklist-item-required {
+    color: #aebed0 !important;
+}
+
+/* Botones de acciones del checklist */
+
+:root[data-theme="oscuro"] #checklistPanel .checklist-add-item-btn,
+:root[data-theme="oscuro"] #checklistPanel .checklist-item-action {
+    background: #26364b !important;
+    border-color: #475569 !important;
+    color: #cbd5e1 !important;
+}
+
+:root[data-theme="oscuro"] #checklistPanel .checklist-add-item-btn:hover,
+:root[data-theme="oscuro"] #checklistPanel .checklist-item-action:hover {
+    background: #334b6b !important;
+    border-color: #64748b !important;
+    color: #bfdbfe !important;
+}
+
+:root[data-theme="oscuro"] #checklistPanel .checklist-item-action.delete:hover {
+    background: #451f2a !important;
+    border-color: #7f3344 !important;
+    color: #fda4af !important;
+}
+
+/* Pie y estado vacío */
+
+:root[data-theme="oscuro"] #checklistPanel .generated-checklist-footer {
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] #checklistPanel .checklist-empty-state,
+:root[data-theme="oscuro"] #checklistPanel .document-checklist-empty {
+    background: #172437 !important;
+    border-color: #475569 !important;
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] #checklistPanel .checklist-empty-state h3,
+:root[data-theme="oscuro"] #checklistPanel .document-checklist-empty strong {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] #checklistPanel .checklist-empty-state p,
+:root[data-theme="oscuro"] #checklistPanel .document-checklist-empty span {
+    color: #aebed0 !important;
+}
+
+/* ---------------------------------------------------------
+   4. CHECKLIST DE DETALLE DE EVIDENCIAS
+   Mismo criterio visual que el checklist documental
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] #checklistPanel .document-checklist-header,
+:root[data-theme="oscuro"] #checklistPanel .document-checklist-groups {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] #checklistPanel .document-checklist-header h2 {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] #checklistPanel .document-checklist-header p,
+:root[data-theme="oscuro"] #checklistPanel .document-checklist-summary {
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] #checklistPanel .document-progress-track {
+    background: #334155 !important;
+}
+
+:root[data-theme="oscuro"] #checklistPanel .generated-checklist-group {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+:root[data-theme="oscuro"] #checklistPanel .generated-checklist-group-header {
+    background: transparent !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] #checklistPanel .generated-checklist-item.technician-checklist-item,
+:root[data-theme="oscuro"] #checklistPanel .technician-checklist-item-wrapper {
+    background: transparent !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] #checklistPanel .generated-checklist-group-info h3,
+:root[data-theme="oscuro"] #checklistPanel .generated-checklist-item-content > strong {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] #checklistPanel .generated-checklist-group-info p,
+:root[data-theme="oscuro"] #checklistPanel .generated-checklist-item-content > p,
+:root[data-theme="oscuro"] #checklistPanel .generated-checklist-item-required {
+    color: #aebed0 !important;
+}
+
+/* ---------------------------------------------------------
+   5. DOCUMENTOS Y EVIDENCIAS
+   Comportamiento uniforme del botón de información
+   --------------------------------------------------------- */
+
+/* La franja no debe iluminarse completa */
+
+:root[data-theme="oscuro"] .document-assignment-dropdown,
+:root[data-theme="oscuro"] .evidence-assignment-dropdown {
+    background: transparent !important;
+    border-color: #334155 !important;
+}
+
+/* Mismo comportamiento para ambos botones */
+
+:root[data-theme="oscuro"] .document-details-toggle,
+:root[data-theme="oscuro"] .evidence-details-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: #aebed0 !important;
+    font-family: inherit !important;
+    transition: color 0.2s ease;
+}
+
+/* Solo cambia el color del texto y su icono principal */
+
+:root[data-theme="oscuro"] .document-details-toggle:hover,
+:root[data-theme="oscuro"] .document-details-toggle:focus,
+:root[data-theme="oscuro"] .document-details-toggle[aria-expanded="true"],
+:root[data-theme="oscuro"] .evidence-details-toggle:hover,
+:root[data-theme="oscuro"] .evidence-details-toggle:focus,
+:root[data-theme="oscuro"] .evidence-details-toggle[aria-expanded="true"] {
+    background: transparent !important;
+    color: #60a5fa !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Evitar que se ilumine el contenedor interior */
+
+:root[data-theme="oscuro"] .document-details-toggle > span,
+:root[data-theme="oscuro"] .evidence-details-toggle > span {
+    background: transparent !important;
+    color: inherit !important;
+}
+
+:root[data-theme="oscuro"] .document-details-toggle > span i,
+:root[data-theme="oscuro"] .evidence-details-toggle > span i {
+    color: inherit !important;
+}
+
+:root[data-theme="oscuro"] .document-details-chevron,
+:root[data-theme="oscuro"] .evidence-details-chevron {
+    color: #94a3b8 !important;
+}
+
+/* ---------------------------------------------------------
+   6. MENÚ DE TRES PUNTOS
+   Mismo diseño que Configuración de Gestión Documental:
+   contenedor exterior + tres filas interiores.
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .client-actions-menu {
+    background: #172437 !important;
+    border: 1px solid #334155 !important;
+    border-radius: 10px !important;
+    padding: 6px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.30) !important;
+}
+
+:root[data-theme="oscuro"] .client-menu-item {
+    min-height: 38px;
+    margin: 2px 0;
+    padding: 8px 10px;
+    border: 0 !important;
+    border-radius: 7px !important;
+    background: #1e293b !important;
+    color: #cbd5e1 !important;
+    font-family: inherit !important;
+    font-size: 12px;
+}
+
+:root[data-theme="oscuro"] .client-menu-item i {
+    color: #94a3b8 !important;
+}
+
+:root[data-theme="oscuro"] .client-menu-item:hover {
+    background: #334155 !important;
+    color: #f8fafc !important;
+}
+
+:root[data-theme="oscuro"] .client-menu-item:hover i {
+    color: #93c5fd !important;
+}
+
+/* Acción de eliminar */
+
+:root[data-theme="oscuro"] .client-menu-item:last-child {
+    color: #fda4af !important;
+}
+
+:root[data-theme="oscuro"] .client-menu-item:last-child i {
+    color: #fda4af !important;
+}
+
+:root[data-theme="oscuro"] .client-menu-item:last-child:hover {
+    background: #451f2a !important;
+    color: #fecdd3 !important;
+}
+
+/* Aplicar el mismo menú a Tipos de actividades */
+
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-actions-menu {
+    background: #172437 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-menu-item {
+    background: #1e293b !important;
+    color: #cbd5e1 !important;
+}
+
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-menu-item:hover {
+    background: #334155 !important;
+    color: #f8fafc !important;
+}
