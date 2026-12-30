@@ -4664,12 +4664,13 @@
     color: #94a3b8 !important;
 }
 
+
 /* =========================================================
    DOCUMENTOS Y EVIDENCIAS
-   Desplegables uniformes en tema oscuro
+   Separadores uniformes en tema oscuro
    ========================================================= */
 
-/* La línea superior ocupa todo el ancho de la tarjeta */
+/* Separador superior de la información */
 :root[data-theme="oscuro"] .document-assignment-dropdown,
 :root[data-theme="oscuro"] .evidence-assignment-dropdown {
     margin: 0 !important;
@@ -4677,9 +4678,10 @@
     background: transparent !important;
     border-top: 1px solid #334155 !important;
     border-bottom: 0 !important;
+    box-shadow: none !important;
 }
 
-/* El botón no debe dibujar líneas ni fondos propios */
+/* Botones de información: sin bordes ni fondos propios */
 :root[data-theme="oscuro"] .document-details-toggle,
 :root[data-theme="oscuro"] .evidence-details-toggle {
     display: flex !important;
@@ -4691,14 +4693,13 @@
     padding: 0 22px !important;
     background: transparent !important;
     border: 0 !important;
-    border-bottom: 0 !important;
     box-shadow: none !important;
     color: #aebed0 !important;
     font-family: inherit !important;
     transition: color 0.2s ease;
 }
 
-/* Hover: solamente cambia el texto y el icono principal */
+/* Hover: únicamente cambia el texto y el icono informativo */
 :root[data-theme="oscuro"] .document-details-toggle:hover,
 :root[data-theme="oscuro"] .document-details-toggle:focus,
 :root[data-theme="oscuro"] .document-details-toggle:active,
@@ -4713,46 +4714,46 @@
     color: #60a5fa !important;
 }
 
-/* Evitar fondos en el texto y el icono */
+/* El texto y el icono principal heredan el color */
 :root[data-theme="oscuro"] .document-details-toggle > span,
-:root[data-theme="oscuro"] .evidence-details-toggle > span {
-    background: transparent !important;
-    color: inherit !important;
-}
-
+:root[data-theme="oscuro"] .evidence-details-toggle > span,
 :root[data-theme="oscuro"] .document-details-toggle > span i,
 :root[data-theme="oscuro"] .evidence-details-toggle > span i {
     background: transparent !important;
     color: inherit !important;
 }
 
-/* La flecha mantiene su propio color */
+/* La flecha conserva su color */
 :root[data-theme="oscuro"] .document-details-chevron,
 :root[data-theme="oscuro"] .evidence-details-chevron {
+    background: transparent !important;
     color: #94a3b8 !important;
 }
 
-/* El desplegable no debe añadir una línea inferior */
+/* El contenido desplegado no añade separadores */
 :root[data-theme="oscuro"] .document-assignment-details,
 :root[data-theme="oscuro"] .evidence-assignment-details {
     border-top: 0 !important;
-}
-
-/* Uniformar grosor de las líneas de información */
-:root[data-theme="oscuro"] .document-assignment-dropdown,
-:root[data-theme="oscuro"] .evidence-assignment-dropdown {
-    border-top-width: 1px !important;
-    border-bottom: 0 !important;
-}
-
-:root[data-theme="oscuro"] .document-details-toggle,
-:root[data-theme="oscuro"] .evidence-details-toggle {
-    border: 0 !important;
-    outline: none !important;
     box-shadow: none !important;
 }
 
-:root[data-theme="oscuro"] .document-assignment-details,
-:root[data-theme="oscuro"] .evidence-assignment-details {
-    border-top: 0 !important;
+/*
+ * CORRECCIÓN PRINCIPAL:
+ * Ambos pies utilizan exactamente el mismo separador
+ * que el diseño oscuro de Evidencias.
+ */
+:root[data-theme="oscuro"] .document-assignment-footer,
+:root[data-theme="oscuro"] .evidence-assignment-footer {
+    background: #1e293b !important;
+    border-top: 1px solid #334155 !important;
+    border-bottom: 0 !important;
+    box-shadow: none !important;
 }
+
+/* Evitar que elementos interiores dibujen líneas adicionales */
+:root[data-theme="oscuro"] .document-assignment-footer *,
+:root[data-theme="oscuro"] .evidence-assignment-footer * {
+    border-top: 0;
+    border-bottom: 0;
+}
+
