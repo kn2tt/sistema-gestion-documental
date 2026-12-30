@@ -550,8 +550,20 @@
         );
 
         function aplicarTema(tema) {
-            document.documentElement.dataset.theme = tema;
+            if (tema !== "oscuro" && tema !== "claro") {
+                return;
+            }
 
+            // Actualizar inmediatamente la apariencia.
+            if (typeof window.aplicarTemaQDT === "function") {
+                window.aplicarTemaQDT(tema);
+            } else {
+                document.documentElement.dataset.theme = tema;
+                document.documentElement.style.colorScheme =
+                    tema === "oscuro" ? "dark" : "light";
+            }
+
+            // Mantener una copia local para las siguientes navegaciones.
             try {
                 localStorage.setItem("qdt_tema", tema);
             } catch (error) {
@@ -565,6 +577,7 @@
                 );
             });
         }
+
 
         async function actualizarPreferencias(datos) {
             const csrfResponse = await fetch(
@@ -676,14 +689,18 @@
             button.addEventListener("click", async () => {
                 const tema = button.dataset.themeValue;
 
+                const temaAnterior =
+                    document.documentElement.dataset.theme || "claro";
+
                 themeButtons.forEach(item => {
                     item.disabled = true;
                 });
 
+                // Aplicar primero el cambio visual.
+                aplicarTema(tema);
+
                 try {
                     await actualizarPreferencias({ tema });
-
-                    aplicarTema(tema);
 
                     window.mostrarNotificacion?.(
                         "Tema actualizado correctamente.",
@@ -691,6 +708,9 @@
                     );
 
                 } catch (error) {
+                    // Si falla el servidor, recuperar el tema anterior.
+                    aplicarTema(temaAnterior);
+
                     window.mostrarNotificacion?.(
                         error.message,
                         "error"
@@ -703,6 +723,7 @@
                 }
             });
         });
+
 
         emailToggle.addEventListener("change", async () => {
             const valorAnterior = !emailToggle.checked;

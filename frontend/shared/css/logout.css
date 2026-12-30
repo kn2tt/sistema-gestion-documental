@@ -408,3 +408,220 @@
         width: min(285px, calc(100vw - 24px));
     }
 }
+
+
+/* =========================================================
+   TEMA OSCURO - SUPERFICIES DE GESTIÓN DOCUMENTAL
+   ========================================================= */
+
+:root[data-theme="oscuro"] .main-content {
+    background-color: #0f172a;
+    color: #e2e8f0;
+}
+
+/* Contenedores y tarjetas principales */
+
+:root[data-theme="oscuro"] .page-content,
+:root[data-theme="oscuro"] .admin-page,
+:root[data-theme="oscuro"] .assignments-page,
+:root[data-theme="oscuro"] .documents-page,
+:root[data-theme="oscuro"] .page-content {
+    background-color: #0f172a;
+    color: #e2e8f0;
+}
+
+:root[data-theme="oscuro"] .summary-card,
+:root[data-theme="oscuro"] .filters-card,
+:root[data-theme="oscuro"] .assignments-card,
+:root[data-theme="oscuro"] .content-card,
+:root[data-theme="oscuro"] .configuration-card,
+:root[data-theme="oscuro"] .admin-summary-card,
+:root[data-theme="oscuro"] .document-client-card,
+:root[data-theme="oscuro"] .document-status-card,
+:root[data-theme="oscuro"] .evidence-client-card,
+:root[data-theme="oscuro"] .evidence-table-card,
+:root[data-theme="oscuro"] .assignment-client-card {
+    background-color: #1e293b;
+    color: #e2e8f0;
+    border-color: #334155;
+}
+
+/* Cabeceras y separadores */
+
+:root[data-theme="oscuro"] .card-header,
+:root[data-theme="oscuro"] .filters-header,
+:root[data-theme="oscuro"] .table-header,
+:root[data-theme="oscuro"] .document-filter-header,
+:root[data-theme="oscuro"] .configuration-header,
+:root[data-theme="oscuro"] .activities-list-toolbar,
+:root[data-theme="oscuro"] .document-filter-footer,
+:root[data-theme="oscuro"] .activities-table-footer {
+    border-color: #334155;
+}
+
+/* Títulos y textos de Gestión Documental */
+
+:root[data-theme="oscuro"] .page-header h1,
+:root[data-theme="oscuro"] .page-header h2,
+:root[data-theme="oscuro"] .page-heading h1,
+:root[data-theme="oscuro"] .configuration-header h2,
+:root[data-theme="oscuro"] .card-header h2,
+:root[data-theme="oscuro"] .filters-header h2,
+:root[data-theme="oscuro"] .table-header h2,
+:root[data-theme="oscuro"] .admin-summary-card strong,
+:root[data-theme="oscuro"] .summary-card strong,
+:root[data-theme="oscuro"] .document-client-card strong,
+:root[data-theme="oscuro"] .assignment-client-card strong {
+    color: #e2e8f0;
+}
+
+:root[data-theme="oscuro"] .page-header p,
+:root[data-theme="oscuro"] .page-heading p,
+:root[data-theme="oscuro"] .admin-summary-card span,
+:root[data-theme="oscuro"] .summary-card span,
+:root[data-theme="oscuro"] .configuration-header p,
+:root[data-theme="oscuro"] .document-client-card p,
+:root[data-theme="oscuro"] .assignment-client-card p {
+    color: #94a3b8;
+}
+
+/* Tablas */
+
+:root[data-theme="oscuro"] .assignments-table,
+:root[data-theme="oscuro"] .admin-table,
+:root[data-theme="oscuro"] .document-table,
+:root[data-theme="oscuro"] .evidence-table,
+:root[data-theme="oscuro"] .data-table {
+    --bs-table-bg: #1e293b;
+    --bs-table-color: #e2e8f0;
+    --bs-table-border-color: #334155;
+    --bs-table-striped-bg: #243247;
+    --bs-table-striped-color: #e2e8f0;
+    --bs-table-hover-bg: #29394f;
+    --bs-table-hover-color: #ffffff;
+}
+
+:root[data-theme="oscuro"] .assignments-table thead th,
+:root[data-theme="oscuro"] .admin-table thead th,
+:root[data-theme="oscuro"] .document-table thead th,
+:root[data-theme="oscuro"] .evidence-table thead th,
+:root[data-theme="oscuro"] .data-table thead th {
+    background-color: #172437;
+    color: #94a3b8;
+    border-color: #334155;
+}
+
+:root[data-theme="oscuro"] .assignments-table tbody td,
+:root[data-theme="oscuro"] .admin-table tbody td,
+:root[data-theme="oscuro"] .document-table tbody td,
+:root[data-theme="oscuro"] .evidence-table tbody td,
+:root[data-theme="oscuro"] .data-table tbody td {
+    color: #e2e8f0;
+    border-color: #334155;
+}
+
+/* Filas y bloques secundarios */
+
+:root[data-theme="oscuro"] .document-group,
+:root[data-theme="oscuro"] .document-group-header,
+:root[data-theme="oscuro"] .document-group-body,
+:root[data-theme="oscuro"] .evidence-group,
+:root[data-theme="oscuro"] .evidence-group-header,
+:root[data-theme="oscuro"] .assignment-group,
+:root[data-theme="oscuro"] .assignment-group-header {
+    border-color: #334155;
+}
+
+:root[data-theme="oscuro"] .document-group-header,
+:root[data-theme="oscuro"] .evidence-group-header,
+:root[data-theme="oscuro"] .assignment-group-header {
+    background-color: #172437;
+    color: #e2e8f0;
+}
+
+/* Filtros y controles */
+
+:root[data-theme="oscuro"] .filter-search input,
+:root[data-theme="oscuro"] .filter-select,
+:root[data-theme="oscuro"] .filter-group input,
+:root[data-theme="oscuro"] .filter-group select,
+:root[data-theme="oscuro"] .document-filter-toggle,
+:root[data-theme="oscuro"] .search-input {
+    background-color: #0f172a;
+    color: #e2e8f0;
+    border-color: #475569;
+}
+
+:root[data-theme="oscuro"] .filter-search input::placeholder,
+:root[data-theme="oscuro"] .filter-group input::placeholder,
+:root[data-theme="oscuro"] .search-input::placeholder {
+    color: #94a3b8;
+}
+
+/* Paneles y elementos desplegables */
+
+:root[data-theme="oscuro"] .assignment-client-dropdown,
+:root[data-theme="oscuro"] .document-client-dropdown,
+:root[data-theme="oscuro"] .evidence-client-dropdown {
+    background-color: #172437;
+    color: #e2e8f0;
+    border-color: #334155;
+}
+
+/* Skeletons durante la carga */
+
+:root[data-theme="oscuro"] .skeleton-value,
+:root[data-theme="oscuro"] .skeleton-line-text,
+:root[data-theme="oscuro"] .skeleton-cell,
+:root[data-theme="oscuro"] .skeleton-block,
+:root[data-theme="oscuro"] .skeleton-circle {
+    background: linear-gradient(
+        100deg,
+        #263449 25%,
+        #334155 45%,
+        #263449 65%
+    );
+    background-size: 200% 100%;
+}
+
+/* Paginación */
+
+:root[data-theme="oscuro"] .pagination .page-link {
+    background-color: #1e293b;
+    color: #cbd5e1;
+    border-color: #334155;
+}
+
+:root[data-theme="oscuro"] .pagination .page-item.active .page-link {
+    background-color: #2563eb;
+    color: #ffffff;
+    border-color: #2563eb;
+}
+
+:root[data-theme="oscuro"] .pagination .page-item.disabled .page-link {
+    background-color: #172437;
+    color: #64748b;
+    border-color: #334155;
+}
+
+/* Detalles de asignación, documentos y evidencias */
+
+:root[data-theme="oscuro"] .assignment-detail-card,
+:root[data-theme="oscuro"] .detail-card,
+:root[data-theme="oscuro"] .document-detail-card,
+:root[data-theme="oscuro"] .evidence-detail-card,
+:root[data-theme="oscuro"] .assignment-section,
+:root[data-theme="oscuro"] .document-section,
+:root[data-theme="oscuro"] .evidence-section {
+    background-color: #1e293b;
+    color: #e2e8f0;
+    border-color: #334155;
+}
+
+/* Mantener legibles los separadores */
+
+:root[data-theme="oscuro"] .border,
+:root[data-theme="oscuro"] .border-bottom,
+:root[data-theme="oscuro"] .border-top {
+    border-color: #334155 !important;
+}
