@@ -1050,3 +1050,81 @@
 :root[data-theme="oscuro"] .activities-page .activities-loading {
     color: var(--activity-text-secondary) !important;
 }
+
+
+/* =========================================================
+   MENÚS DE CONFIGURACIÓN
+   Contenedor exterior y filas interiores diferenciadas.
+   Replica el menú de Gestión Documental.
+   ========================================================= */
+
+:root[data-theme="oscuro"] #panel-clientes .client-actions-menu,
+:root[data-theme="oscuro"] #panel-equipos .client-actions-menu,
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-actions-menu {
+    background: #172437 !important;
+    border: 1px solid #334155 !important;
+    border-radius: 10px !important;
+    padding: 6px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.30) !important;
+}
+
+/* Cada opción debe verse como una superficie independiente */
+
+:root[data-theme="oscuro"] #panel-clientes .client-menu-item,
+:root[data-theme="oscuro"] #panel-equipos .client-menu-item,
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-menu-item {
+    min-height: 38px !important;
+    margin: 2px 0 !important;
+    padding: 8px 10px !important;
+    border: 0 !important;
+    border-radius: 7px !important;
+    background: #1e293b !important;
+    color: #cbd5e1 !important;
+    font-family: inherit !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+}
+
+/* Iconos */
+
+:root[data-theme="oscuro"] #panel-clientes .client-menu-item i,
+:root[data-theme="oscuro"] #panel-equipos .client-menu-item i,
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-menu-item i {
+    color: #94a3b8 !important;
+}
+
+/* Hover de cada fila */
+
+:root[data-theme="oscuro"] #panel-clientes .client-menu-item:hover,
+:root[data-theme="oscuro"] #panel-equipos .client-menu-item:hover,
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-menu-item:hover {
+    background: #334155 !important;
+    color: #f8fafc !important;
+}
+
+:root[data-theme="oscuro"] #panel-clientes .client-menu-item:hover i,
+:root[data-theme="oscuro"] #panel-equipos .client-menu-item:hover i,
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-menu-item:hover i {
+    color: #93c5fd !important;
+}
+
+/* Acción de eliminar */
+
+:root[data-theme="oscuro"] #panel-clientes .client-menu-item:last-child,
+:root[data-theme="oscuro"] #panel-equipos .client-menu-item:last-child,
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-menu-item:last-child {
+    color: #fda4af !important;
+}
+
+:root[data-theme="oscuro"] #panel-clientes .client-menu-item:last-child i,
+:root[data-theme="oscuro"] #panel-equipos .client-menu-item:last-child i,
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-menu-item:last-child i {
+    color: #fda4af !important;
+}
+
+:root[data-theme="oscuro"] #panel-clientes .client-menu-item:last-child:hover,
+:root[data-theme="oscuro"] #panel-equipos .client-menu-item:last-child:hover,
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-menu-item:last-child:hover {
+    background: #451f2a !important;
+    color: #fecdd3 !important;
+}

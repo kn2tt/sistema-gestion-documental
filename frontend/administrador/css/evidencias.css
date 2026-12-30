@@ -1532,51 +1532,59 @@
    DESPLEGABLE DE INFORMACIÓN
    ========================================= */
 
+
+/* =========================================
+   DESPLEGABLE DE INFORMACIÓN DE EVIDENCIAS
+   Mismo diseño y comportamiento que Documentos.
+   ========================================= */
+
 .evidence-assignment-dropdown {
     margin: 0 22px;
+    border-top: 1px solid #edf0f4;
 }
 
 .evidence-details-toggle {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
     width: 100%;
     min-height: 45px;
-    padding: 10px 2px;
+    padding: 0 2px;
     border: 0;
-    border-top: 1px solid #edf0f4;
-    background: #ffffff;
-    color: #617086;
-    font-size: 11px;
+    background: transparent;
+    color: #566174;
+    font-family: inherit;
+    font-size: 12px;
     font-weight: 600;
     text-align: left;
-    text-decoration: none !important;
     cursor: pointer;
     transition: color 0.2s ease;
 }
 
 .evidence-details-toggle:hover,
-.evidence-details-toggle:focus,
-.evidence-details-toggle:active,
 .evidence-details-toggle[aria-expanded="true"] {
     color: #246bce;
-    text-decoration: none !important;
 }
 
 .evidence-details-toggle > span {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    text-decoration: none !important;
 }
 
 .evidence-details-toggle > span i {
-    font-size: 13px;
+    font-size: 14px;
 }
 
 .evidence-details-chevron {
-    font-size: 10px;
+    color: #8992a2;
+    font-size: 11px;
     transition: transform 0.2s ease;
+}
+
+.evidence-details-toggle[aria-expanded="true"] .evidence-details-chevron {
+    transform: rotate(180deg);
 }
 
 .evidence-details-toggle[aria-expanded="true"] .evidence-details-chevron {

@@ -4614,3 +4614,38 @@
     background: #334155 !important;
     color: #f8fafc !important;
 }
+
+
+/* Evidencias: hover únicamente en el texto y sus iconos */
+:root[data-theme="oscuro"] .evidence-details-toggle,
+:root[data-theme="oscuro"] .evidence-details-toggle:hover,
+:root[data-theme="oscuro"] .evidence-details-toggle:focus,
+:root[data-theme="oscuro"] .evidence-details-toggle:active,
+:root[data-theme="oscuro"] .evidence-details-toggle[aria-expanded="true"] {
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none;
+    border-top-color: #334155 !important;
+}
+
+/* El color cambia solamente en el contenido del título */
+:root[data-theme="oscuro"] .evidence-details-toggle {
+    color: #566174 !important;
+}
+
+:root[data-theme="oscuro"] .evidence-details-toggle:hover,
+:root[data-theme="oscuro"] .evidence-details-toggle:focus,
+:root[data-theme="oscuro"] .evidence-details-toggle[aria-expanded="true"] {
+    color: #60a5fa !important;
+}
+
+:root[data-theme="oscuro"] .evidence-details-toggle > span,
+:root[data-theme="oscuro"] .evidence-details-toggle > span i {
+    background: transparent !important;
+    color: inherit !important;
+}
+
+/* La flecha conserva su color independiente */
+:root[data-theme="oscuro"] .evidence-details-chevron {
+    color: #94a3b8 !important;
+}
