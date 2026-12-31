@@ -91,44 +91,49 @@
             <!-- INFORMACIÓN DE LA ASIGNACIÓN -->
             <div class="info-grid">
 
-                <div class="info-card">
+                <div class="info-card is-loading">
                     <div class="info-card-icon">
                         <i class="bi bi-folder2"></i>
                     </div>
-                    <div>
+                    <div class="info-card-content">
                         <span class="info-label">Proyecto</span>
-                        <strong id="infoProyecto">Cargando...</strong>
+                        <strong id="infoProyecto" class="info-card-value"></strong>
+                        <span class="info-skeleton-line"></span>
                     </div>
                 </div>
 
-                <div class="info-card">
+                <div class="info-card is-loading">
                     <div class="info-card-icon">
                         <i class="bi bi-geo-alt"></i>
                     </div>
-                    <div>
+                    <div class="info-card-content">
                         <span class="info-label">Site</span>
-                        <strong id="infoSite">Cargando...</strong>
+                        <strong id="infoSite" class="info-card-value"></strong>
+                        <span class="info-skeleton-line"></span>
                     </div>
                 </div>
 
-                <div class="info-card">
+                <div class="info-card is-loading">
                     <div class="info-card-icon">
                         <i class="bi bi-file-earmark-text"></i>
                     </div>
-                    <div>
+                    <div class="info-card-content">
                         <span class="info-label">Tipo de documento</span>
-                        <strong id="infoTipoDocumento">Cargando...</strong>
+                        <strong id="infoTipoDocumento" class="info-card-value"></strong>
+                        <span class="info-skeleton-line"></span>
                     </div>
                 </div>
 
-                <div class="info-card">
+                <div class="info-card is-loading">
                     <div class="info-card-icon">
                         <i class="bi bi-people"></i>
                     </div>
-                    <div>
+                    <div class="info-card-content">
                         <span class="info-label">Técnicos responsables</span>
-                        <div id="infoTecnicos" class="scope-list">
-                            <span class="scope-empty">Cargando...</span>
+                        <div id="infoTecnicos" class="scope-list info-card-value"></div>
+                        <div class="info-skeleton-technicians">
+                            <span class="info-skeleton-line"></span>
+                            <span class="info-skeleton-line"></span>
                         </div>
                     </div>
                 </div>
@@ -223,7 +228,7 @@
             <!-- RESUMEN DEL CHECKLIST DOCUMENTAL -->
             <div class="document-summary">
 
-                <div class="summary-card">
+                <div class="summary-card is-loading-summary">
                     <div class="summary-icon blue">
                         <i class="bi bi-list-check"></i>
                     </div>
@@ -233,7 +238,7 @@
                     </div>
                 </div>
 
-                <div class="summary-card">
+                <div class="summary-card is-loading-summary">
                     <div class="summary-icon orange">
                         <i class="bi bi-hourglass-split"></i>
                     </div>
@@ -243,7 +248,7 @@
                     </div>
                 </div>
 
-                <div class="summary-card">
+                <div class="summary-card is-loading-summary">
                     <div class="summary-icon green">
                         <i class="bi bi-check-circle"></i>
                     </div>

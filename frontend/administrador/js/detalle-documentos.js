@@ -324,6 +324,10 @@ function renderizarAsignacion(asignacion) {
             </div>
         `;
     }).join("");
+
+    document.querySelectorAll(".info-card.is-loading").forEach(card => {
+        card.classList.remove("is-loading");
+    });
 }
 
 /* =========================================
@@ -557,6 +561,10 @@ function actualizarResumenChecklist(items) {
 
     barra.style.width = `${progreso}%`;
     contenedor.setAttribute("aria-valuenow", progreso);
+
+    document.querySelectorAll(".summary-card.is-loading-summary").forEach(card => {
+        card.classList.remove("is-loading-summary");
+    });
 }
 
 
@@ -812,6 +820,13 @@ async function cargarDetalleDocumento() {
 
         document.getElementById("documentLoading").hidden = true;
         document.getElementById("checklistLoading").hidden = true;
+
+        document.querySelectorAll(".info-card.is-loading").forEach(card => {
+            card.classList.remove("is-loading");
+        });
+
+        actualizarResumenChecklist([]);
+
         document.getElementById("documentEmptyState").hidden = false;
         document.getElementById("checklistEmptyState").hidden = false;
 
