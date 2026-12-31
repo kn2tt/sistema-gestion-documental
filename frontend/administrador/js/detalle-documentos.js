@@ -275,6 +275,7 @@ async function cambiarEstadoAsignacion(estado) {
    INFORMACIÓN DE LA ASIGNACIÓN
    ========================================= */
 
+
 function renderizarAsignacion(asignacion) {
     mostrarTexto(
         "tituloAsignacion",
@@ -308,23 +309,24 @@ function renderizarAsignacion(asignacion) {
                 No hay técnicos asociados
             </span>
         `;
-        return;
+    } else {
+        contenedorTecnicos.innerHTML = tecnicos.map((tecnico, indice) => {
+            const nombre =
+                `${tecnico.nombre ?? ""} ${tecnico.apellido ?? ""}`.trim();
+
+            return `
+                <div class="scope-item">
+                    <span class="scope-number">${indice + 1}</span>
+                    <div class="scope-text">
+                        <strong>${escaparHTML(nombre || "Técnico sin nombre")}</strong>
+                    </div>
+                </div>
+            `;
+        }).join("");
     }
 
-    contenedorTecnicos.innerHTML = tecnicos.map((tecnico, indice) => {
-        const nombre =
-            `${tecnico.nombre ?? ""} ${tecnico.apellido ?? ""}`.trim();
-
-        return `
-            <div class="scope-item">
-                <span class="scope-number">${indice + 1}</span>
-                <div class="scope-text">
-                    <strong>${escaparHTML(nombre || "Técnico sin nombre")}</strong>
-                </div>
-            </div>
-        `;
-    }).join("");
-
+    // Finalizar la carga de las cuatro tarjetas informativas.
+    // Esta instrucción debe ejecutarse incluso si no existen técnicos.
     document.querySelectorAll(".info-card.is-loading").forEach(card => {
         card.classList.remove("is-loading");
     });
@@ -757,6 +759,7 @@ async function confirmarLiberacionArchivo() {
    CARGA DEL DETALLE
    ========================================= */
 
+
 async function cargarDetalleDocumento() {
     if (!assignmentId || !/^\d+$/.test(assignmentId)) {
         mostrarNotificacion(
@@ -768,6 +771,13 @@ async function cargarDetalleDocumento() {
         document.getElementById("checklistLoading").hidden = true;
         document.getElementById("documentEmptyState").hidden = false;
         document.getElementById("checklistEmptyState").hidden = false;
+
+        // Liberar los skeletons aunque el identificador sea inválido.
+        document.querySelectorAll(".info-card.is-loading").forEach(card => {
+            card.classList.remove("is-loading");
+        });
+
+        actualizarResumenChecklist([]);
 
         return;
     }
@@ -807,6 +817,9 @@ async function cargarDetalleDocumento() {
                 );
 
                 document.getElementById("checklistEmptyState").hidden = false;
+
+                // No dejar los contadores mostrando el skeleton.
+                actualizarResumenChecklist([]);
 
                 mostrarNotificacion(
                     errorChecklist.message || "No se pudo consultar el checklist documental.",
