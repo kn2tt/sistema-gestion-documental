@@ -1384,5 +1384,5 @@
 }
 
 .page-content.is-loading #evidenceDetailSkeleton {
-    display: flex;
+    display: flex !important;
 }
