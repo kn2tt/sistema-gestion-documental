@@ -1097,6 +1097,12 @@ async function cargarDetalleEvidencias() {
         "evidenceDetailSkeleton"
     );
 
+    const pageContent = skeleton?.parentElement;
+
+    if (pageContent) {
+        pageContent.classList.add("is-loading");
+    }
+
     if (skeleton) {
         skeleton.hidden = false;
     }
@@ -1114,6 +1120,10 @@ async function cargarDetalleEvidencias() {
 
         if (skeleton) {
             skeleton.hidden = true;
+        }
+
+        if (pageContent) {
+            pageContent.classList.remove("is-loading");
         }
 
         return;
@@ -1208,6 +1218,10 @@ async function cargarDetalleEvidencias() {
     } finally {
         if (skeleton) {
             skeleton.hidden = true;
+        }
+
+        if (pageContent) {
+            pageContent.classList.remove("is-loading");
         }
     }
 }

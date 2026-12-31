@@ -798,3 +798,12 @@
         display: none;
     }
 }
+
+/* =====================================================
+   CORRECCIÓN DE VISIBILIDAD DE LOS SKELETONS
+   ===================================================== */
+
+.document-loading[hidden],
+.checklist-loading[hidden] {
+    display: none !important;
+}

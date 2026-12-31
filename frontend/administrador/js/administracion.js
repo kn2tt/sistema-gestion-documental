@@ -13832,11 +13832,157 @@ document
         }
     });
 
+
+/* =========================================================
+   SKELETONS INICIALES DE CONFIGURACIÓN
+   ========================================================= */
+
+function mostrarSkeletonConfiguracion(idContenedor, tipo) {
+    const contenedor = document.getElementById(idContenedor);
+
+    if (!contenedor) {
+        return;
+    }
+
+    contenedor.setAttribute("aria-busy", "true");
+
+    const skeletonTarjeta = `
+        <div class="config-skeleton-card" aria-hidden="true">
+            <div class="skeleton-circle"></div>
+
+            <div class="config-skeleton-lines">
+                <div class="skeleton-placeholder config-skeleton-title"></div>
+                <div class="skeleton-placeholder config-skeleton-description"></div>
+                <div class="skeleton-placeholder config-skeleton-detail"></div>
+            </div>
+        </div>
+    `;
+
+    const skeletonLista = `
+        <div class="config-skeleton-list-item" aria-hidden="true">
+            <div class="skeleton-placeholder config-skeleton-icon"></div>
+
+            <div class="config-skeleton-lines">
+                <div class="skeleton-placeholder config-skeleton-title"></div>
+                <div class="skeleton-placeholder config-skeleton-description"></div>
+            </div>
+
+            <div class="skeleton-placeholder config-skeleton-status"></div>
+        </div>
+    `;
+
+    const skeletonArbol = `
+        <div class="config-skeleton-tree-item" aria-hidden="true">
+            <div class="skeleton-placeholder config-skeleton-icon"></div>
+
+            <div class="config-skeleton-lines">
+                <div class="skeleton-placeholder config-skeleton-title"></div>
+                <div class="skeleton-placeholder config-skeleton-description"></div>
+            </div>
+        </div>
+    `;
+
+    switch (tipo) {
+        case "tabla":
+            contenedor.innerHTML = Array.from(
+                { length: 5 },
+                () => `
+                    <tr class="config-skeleton-table-row" aria-hidden="true">
+                        <td><span class="skeleton-cell"></span></td>
+                        <td><span class="skeleton-cell"></span></td>
+                        <td><span class="skeleton-cell"></span></td>
+                        <td><span class="skeleton-cell"></span></td>
+                        <td><span class="skeleton-cell"></span></td>
+                        <td><span class="skeleton-cell"></span></td>
+                    </tr>
+                `
+            ).join("");
+            break;
+
+        case "tarjetas":
+            contenedor.innerHTML = `
+                <div class="config-skeleton-grid">
+                    ${skeletonTarjeta.repeat(3)}
+                </div>
+            `;
+            break;
+
+        case "arbol":
+            contenedor.innerHTML = `
+                <div class="config-skeleton-tree">
+                    ${skeletonArbol.repeat(3)}
+                </div>
+            `;
+            break;
+
+        case "lista":
+            contenedor.innerHTML = `
+                <div class="config-skeleton-list">
+                    ${skeletonLista.repeat(4)}
+                </div>
+            `;
+            break;
+
+        case "alcances":
+            contenedor.innerHTML = `
+                <div class="config-skeleton-grid">
+                    ${skeletonTarjeta.repeat(4)}
+                </div>
+            `;
+            break;
+
+        case "requisitos":
+            contenedor.innerHTML = `
+                <div class="config-skeleton-tree">
+                    ${skeletonArbol.repeat(3)}
+                </div>
+            `;
+            break;
+
+        default:
+            contenedor.innerHTML = "";
+    }
+}
+
 /* =========================================================
    20. INICIALIZACIÓN
    ========================================================= */
 
 configurarOrdenamientoUsuarios();
+
+/* MOSTRAR SKELETONS ANTES DE CONSULTAR LA API */
+
+mostrarSkeletonConfiguracion(
+    "usuariosTablaBody",
+    "tabla"
+);
+
+mostrarSkeletonConfiguracion(
+    "clientesGrid",
+    "tarjetas"
+);
+
+mostrarSkeletonConfiguracion(
+    "clientProjectList",
+    "arbol"
+);
+
+mostrarSkeletonConfiguracion(
+    "listaTiposDocumento",
+    "lista"
+);
+
+mostrarSkeletonConfiguracion(
+    "listaAlcances",
+    "alcances"
+);
+
+mostrarSkeletonConfiguracion(
+    "listaRequisitos",
+    "requisitos"
+);
+
+/* CARGAR INFORMACIÓN */
 
 cargarUsuarios();
 cargarClientes();

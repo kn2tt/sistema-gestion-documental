@@ -1067,43 +1067,6 @@
 
 
     /* =====================================================
-       SIDEBAR MOBILE
-       ===================================================== */
-
-    const sidebar = document.getElementById("sidebar");
-
-    const mobileMenuButton =
-        document.getElementById("mobileMenuButton");
-
-    const sidebarOverlay =
-        document.getElementById("sidebarOverlay");
-
-
-    function abrirSidebar() {
-        sidebar.classList.add("show");
-        sidebarOverlay.classList.add("show");
-    }
-
-
-    function cerrarSidebar() {
-        sidebar.classList.remove("show");
-        sidebarOverlay.classList.remove("show");
-    }
-
-
-    mobileMenuButton.addEventListener("click", abrirSidebar);
-
-    sidebarOverlay.addEventListener("click", cerrarSidebar);
-
-
-    document
-        .querySelectorAll(".sidebar .nav-item")
-        .forEach(item => {
-            item.addEventListener("click", cerrarSidebar);
-        });
-
-
-    /* =====================================================
        INICIALIZACIÓN
        ===================================================== */
 

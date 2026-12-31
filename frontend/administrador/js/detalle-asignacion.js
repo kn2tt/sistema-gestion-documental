@@ -697,6 +697,12 @@ async function cargarAsignacion() {
         "assignmentInitialSkeleton"
     );
 
+    const pageContent = skeleton?.parentElement;
+
+    if (pageContent) {
+        pageContent.classList.add("is-loading");
+    }
+
     if (skeleton) {
         skeleton.hidden = false;
     }
@@ -708,6 +714,10 @@ async function cargarAsignacion() {
 
         if (skeleton) {
             skeleton.hidden = true;
+        }
+
+        if (pageContent) {
+            pageContent.classList.remove("is-loading");
         }
 
         return;
@@ -757,6 +767,10 @@ async function cargarAsignacion() {
     } finally {
         if (skeleton) {
             skeleton.hidden = true;
+        }
+
+        if (pageContent) {
+            pageContent.classList.remove("is-loading");
         }
     }
 }

@@ -5081,3 +5081,15 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* =====================================================
+   MOSTRAR ÚNICAMENTE EL SKELETON DURANTE LA CARGA
+   ===================================================== */
+
+.page-content.is-loading > :not(#assignmentInitialSkeleton) {
+    display: none !important;
+}
+
+.page-content.is-loading #assignmentInitialSkeleton {
+    display: block;
+}
