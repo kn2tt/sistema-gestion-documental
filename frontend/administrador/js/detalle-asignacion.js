@@ -693,10 +693,23 @@ document.getElementById(
    ===================================================== */
 
 async function cargarAsignacion() {
+    const skeleton = document.getElementById(
+        "assignmentInitialSkeleton"
+    );
+
+    if (skeleton) {
+        skeleton.hidden = false;
+    }
+
     if (!assignmentId || !/^\d+$/.test(assignmentId)) {
         mostrarError(
             "No se indicó un identificador válido. Regresa a asignaciones y selecciona un registro."
         );
+
+        if (skeleton) {
+            skeleton.hidden = true;
+        }
+
         return;
     }
 
@@ -716,7 +729,9 @@ async function cargarAsignacion() {
         }
 
         const asignacion = await respuesta.json();
+
         window.asignacionDetalleActual = asignacion;
+
         actualizarBotonEdicionEvidencias(asignacion);
 
         console.log("Datos recibidos de la asignación:", asignacion);
@@ -738,6 +753,11 @@ async function cargarAsignacion() {
             error.message ||
             "No se pudo conectar con el servidor. Verifica que FastAPI esté ejecutándose."
         );
+
+    } finally {
+        if (skeleton) {
+            skeleton.hidden = true;
+        }
     }
 }
 

@@ -9451,9 +9451,47 @@ async function cargarPlantillas() {
     const contenedor = document.getElementById("listaPlantillas");
 
     contenedor.innerHTML = `
-        <div class="text-muted">
-            <i class="bi bi-arrow-repeat"></i>
-            Cargando plantillas...
+        <div class="template-loading-skeleton" aria-hidden="true">
+
+            <div class="template-loading-group">
+
+                <div class="skeleton-placeholder template-skeleton-heading"></div>
+
+                <div class="template-loading-row">
+                    <div class="skeleton-placeholder template-skeleton-icon"></div>
+
+                    <div class="template-skeleton-lines">
+                        <div class="skeleton-placeholder"></div>
+                        <div class="skeleton-placeholder"></div>
+                    </div>
+                </div>
+
+                <div class="template-loading-row">
+                    <div class="skeleton-placeholder template-skeleton-icon"></div>
+
+                    <div class="template-skeleton-lines">
+                        <div class="skeleton-placeholder"></div>
+                        <div class="skeleton-placeholder"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="template-loading-group">
+
+                <div class="skeleton-placeholder template-skeleton-heading"></div>
+
+                <div class="template-loading-row">
+                    <div class="skeleton-placeholder template-skeleton-icon"></div>
+
+                    <div class="template-skeleton-lines">
+                        <div class="skeleton-placeholder"></div>
+                        <div class="skeleton-placeholder"></div>
+                    </div>
+                </div>
+
+            </div>
+
         </div>
     `;
 

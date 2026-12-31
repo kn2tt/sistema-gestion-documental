@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="css/dashboard.css">
     <link rel="stylesheet" href="css/detalle-documentos.css">
     <link rel="stylesheet" href="../shared/css/notificaciones.css">
+    <link rel="stylesheet" href="../shared/css/skeleton.css">
     <link rel="stylesheet" href="../shared/css/logout.css">
 </head>
 <body>
@@ -206,9 +207,15 @@
                     <span>No se encontró un documento entregado para esta asignación.</span>
                 </div>
 
-                <div class="document-loading" id="documentLoading">
-                    <div class="spinner-border spinner-border-sm" role="status"></div>
-                    <span>Consultando documento...</span>
+                <div class="document-loading document-detail-skeleton" id="documentLoading" aria-hidden="true">
+                    <div class="skeleton-placeholder document-skeleton-icon"></div>
+
+                    <div class="document-skeleton-information">
+                        <div class="skeleton-placeholder document-skeleton-title"></div>
+                        <div class="skeleton-placeholder document-skeleton-description"></div>
+                    </div>
+
+                    <div class="skeleton-placeholder document-skeleton-button"></div>
                 </div>
 
             </section>
@@ -288,9 +295,37 @@
 
                 <div class="checklist-groups" id="checklistItems" hidden></div>
 
-                <div class="checklist-loading" id="checklistLoading">
-                    <div class="spinner-border spinner-border-sm" role="status"></div>
-                    <span>Consultando checklist documental...</span>
+                <div class="checklist-loading checklist-detail-skeleton" id="checklistLoading" aria-hidden="true">
+
+                    <div class="skeleton-placeholder checklist-skeleton-heading"></div>
+
+                    <div class="checklist-skeleton-row">
+                        <div class="skeleton-placeholder checklist-skeleton-icon"></div>
+                        <div class="checklist-skeleton-lines">
+                            <div class="skeleton-placeholder"></div>
+                            <div class="skeleton-placeholder"></div>
+                        </div>
+                        <div class="skeleton-placeholder checklist-skeleton-status"></div>
+                    </div>
+
+                    <div class="checklist-skeleton-row">
+                        <div class="skeleton-placeholder checklist-skeleton-icon"></div>
+                        <div class="checklist-skeleton-lines">
+                            <div class="skeleton-placeholder"></div>
+                            <div class="skeleton-placeholder"></div>
+                        </div>
+                        <div class="skeleton-placeholder checklist-skeleton-status"></div>
+                    </div>
+
+                    <div class="checklist-skeleton-row">
+                        <div class="skeleton-placeholder checklist-skeleton-icon"></div>
+                        <div class="checklist-skeleton-lines">
+                            <div class="skeleton-placeholder"></div>
+                            <div class="skeleton-placeholder"></div>
+                        </div>
+                        <div class="skeleton-placeholder checklist-skeleton-status"></div>
+                    </div>
+
                 </div>
 
             </section>

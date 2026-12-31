@@ -1107,8 +1107,11 @@
        INICIALIZACIÓN
        ===================================================== */
 
-    cargarUsuario();
+    async function inicializarIndicadores() {
+        await cargarUsuario();
+        await cargarIndicadores();
+    }
 
-    cargarIndicadores();
+    inicializarIndicadores();
 
 })();

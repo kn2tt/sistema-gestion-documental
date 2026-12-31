@@ -1093,13 +1093,28 @@ sidebarOverlay?.addEventListener("click", function () {
    ========================================= */
 
 async function cargarDetalleEvidencias() {
+    const skeleton = document.getElementById(
+        "evidenceDetailSkeleton"
+    );
+
+    if (skeleton) {
+        skeleton.hidden = false;
+    }
+
     if (!assignmentId || !/^\d+$/.test(assignmentId)) {
         checklistContainer.innerHTML = "";
         checklistContainer.setAttribute("aria-busy", "false");
 
+        checklistContent.hidden = true;
+        checklistEmpty.hidden = false;
+
         mostrarError(
             "No se recibió un identificador válido de asignación."
         );
+
+        if (skeleton) {
+            skeleton.hidden = true;
+        }
 
         return;
     }
@@ -1176,10 +1191,8 @@ async function cargarDetalleEvidencias() {
 
         renderizarChecklist(checklist.items || []);
 
-        checklistEmpty.hidden = false;
-        checklistContent.hidden = false;
-
         checklistEmpty.hidden = true;
+        checklistContent.hidden = false;
 
         mostrarTexto("generatedChecklistStatus", "Publicado");
 
@@ -1187,7 +1200,15 @@ async function cargarDetalleEvidencias() {
         checklistContainer.innerHTML = "";
         checklistContainer.setAttribute("aria-busy", "false");
 
+        checklistContent.hidden = true;
+        checklistEmpty.hidden = false;
+
         mostrarError(error.message);
+
+    } finally {
+        if (skeleton) {
+            skeleton.hidden = true;
+        }
     }
 }
 

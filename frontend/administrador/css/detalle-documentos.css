@@ -686,3 +686,115 @@
 .btn-observe-document:hover {
     background: #bb2d3b;
 }
+
+/* =========================================
+   SKELETON DE DETALLE DOCUMENTAL
+   ========================================= */
+
+.document-detail-skeleton {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 115px;
+    padding: 22px;
+}
+
+.document-skeleton-icon {
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    border-radius: 10px;
+}
+
+.document-skeleton-information {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.document-skeleton-title {
+    width: 45%;
+    height: 13px;
+    border-radius: 4px;
+}
+
+.document-skeleton-description {
+    width: 65%;
+    height: 10px;
+    border-radius: 4px;
+}
+
+.document-skeleton-button {
+    width: 145px;
+    height: 36px;
+    border-radius: 7px;
+}
+
+.checklist-detail-skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px 23px;
+}
+
+.checklist-skeleton-heading {
+    width: 35%;
+    height: 13px;
+    border-radius: 4px;
+    margin-bottom: 3px;
+}
+
+.checklist-skeleton-row {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 0;
+    border-top: 1px solid #f0f2f5;
+}
+
+.checklist-skeleton-icon {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    border-radius: 9px;
+}
+
+.checklist-skeleton-lines {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.checklist-skeleton-lines .skeleton-placeholder {
+    width: 75%;
+    height: 11px;
+    border-radius: 4px;
+}
+
+.checklist-skeleton-lines .skeleton-placeholder:last-child {
+    width: 45%;
+    height: 9px;
+}
+
+.checklist-skeleton-status {
+    width: 75px;
+    height: 23px;
+    border-radius: 15px;
+}
+
+@media (max-width: 600px) {
+    .document-detail-skeleton {
+        flex-wrap: wrap;
+    }
+
+    .document-skeleton-button {
+        margin-left: 60px;
+    }
+
+    .checklist-skeleton-status {
+        display: none;
+    }
+}

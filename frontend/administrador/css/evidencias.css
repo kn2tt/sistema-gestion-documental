@@ -1897,3 +1897,88 @@
         padding: 14px;
     }
 }
+
+/* =========================================
+   SKELETON COMPACTO DE EVIDENCIAS
+   ========================================= */
+
+.evidence-skeleton {
+    pointer-events: none;
+}
+
+.evidence-skeleton .evidence-assignment-header {
+    min-height: 92px;
+    padding: 18px 22px;
+    align-items: center;
+}
+
+.evidence-skeleton .evidence-assignment-footer {
+    min-height: 58px;
+    padding: 12px 22px;
+}
+
+.evidence-skeleton .skeleton-icon {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    border-radius: 10px;
+}
+
+.evidence-skeleton .skeleton-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 100%;
+}
+
+.evidence-skeleton .skeleton-code {
+    width: 75px;
+    height: 9px;
+    border-radius: 4px;
+}
+
+.evidence-skeleton .skeleton-title {
+    width: 210px;
+    max-width: 90%;
+    height: 13px;
+    border-radius: 4px;
+}
+
+.evidence-skeleton .skeleton-subtitle {
+    width: 155px;
+    max-width: 75%;
+    height: 9px;
+    border-radius: 4px;
+}
+
+.evidence-skeleton .skeleton-status {
+    width: 85px;
+    height: 25px;
+    border-radius: 20px;
+}
+
+.evidence-skeleton .skeleton-footer-text {
+    width: 190px;
+    height: 10px;
+    border-radius: 4px;
+}
+
+.evidence-skeleton .skeleton-button {
+    width: 115px;
+    height: 34px;
+    border-radius: 7px;
+}
+
+@media (max-width: 600px) {
+    .evidence-skeleton .evidence-assignment-header {
+        min-height: 85px;
+        padding: 16px 17px;
+        flex-direction: row;
+    }
+
+    .evidence-skeleton .evidence-assignment-footer {
+        min-height: 55px;
+        padding: 12px 17px;
+        flex-direction: row;
+    }
+}

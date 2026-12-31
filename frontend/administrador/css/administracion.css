@@ -2996,3 +2996,63 @@
 #panel-usuarios .user-sort-button i.bi-arrow-down {
     color: #2563eb;
 }
+
+/* =========================================
+   SKELETON DE PLANTILLAS
+   ========================================= */
+
+.template-loading-skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.template-loading-group {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding: 17px;
+    border: 1px solid #e8ebf1;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.template-skeleton-heading {
+    width: 35%;
+    height: 13px;
+    border-radius: 4px;
+    margin-bottom: 3px;
+}
+
+.template-loading-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+}
+
+.template-skeleton-icon {
+    width: 35px;
+    height: 35px;
+    flex: 0 0 35px;
+    border-radius: 8px;
+}
+
+.template-skeleton-lines {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.template-skeleton-lines .skeleton-placeholder {
+    width: 65%;
+    height: 11px;
+    border-radius: 4px;
+}
+
+.template-skeleton-lines .skeleton-placeholder:last-child {
+    width: 40%;
+    height: 9px;
+}
