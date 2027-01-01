@@ -1,6 +1,7 @@
-from sqlalchemy import Boolean, DateTime, String
-from sqlalchemy.orm import Mapped, mapped_column
 from datetime import datetime
+
+from sqlalchemy import Boolean, DateTime, String, text
+from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.database import Base
 
@@ -46,8 +47,23 @@ class User(Base):
         nullable=False
     )
 
+    tema: Mapped[str] = mapped_column(
+        String(10),
+        default="claro",
+        server_default=text("'claro'"),
+        nullable=False
+    )
+
+    correo_confirmacion_actividad: Mapped[bool] = mapped_column(
+        Boolean,
+        default=True,
+        server_default=text("true"),
+        nullable=False
+    )
+
     fecha_creacion: Mapped[datetime] = mapped_column(
         DateTime,
         default=datetime.utcnow,
         nullable=False
     )
+    

@@ -25,7 +25,11 @@ from app.core.storage import verificar_conexion_storage
 
 from app.core.database import engine, settings
 
-from app.core.auth import get_current_user, require_admin
+from app.core.auth import (
+    get_current_user,
+    require_admin,
+    require_csrf_for_unsafe,
+)
 
 from app.controllers.user_controller import router as user_router
 from app.controllers.auth_controller import router as auth_router
@@ -66,12 +70,48 @@ from app.controllers.indicator_controller import (
 from app.controllers.notification_controller import (
     router as notification_router,
 )
+from app.controllers.preferences_controller import (
+    router as preferences_router,
+)
 from app.controllers.mobile_auth_controller import (
     router as mobile_auth_router,
 )
 from app.controllers.mobile_evidence_controller import (
     router as mobile_evidence_router,
 )
+
+#
+# SISTEMA DE REGISTRO DE ACTIVIDADES
+#
+
+from app.controllers.activities.personal_controller import (
+    router as activities_personal_router,
+)
+from app.controllers.activities.cliente_controller import (
+    router as activities_cliente_router,
+)
+from app.controllers.activities.proyecto_controller import (
+    router as activities_proyecto_router,
+)
+from app.controllers.activities.site_controller import (
+    router as activities_site_router,
+)
+from app.controllers.activities.tipo_actividad_controller import (
+    router as activities_tipo_router,
+)
+from app.controllers.activities.equipo_controller import (
+    router as activities_equipo_router,
+)
+from app.controllers.activities.material_controller import (
+    router as activities_material_router,
+)
+from app.controllers.activities.registro_controller import (
+    router as activities_registro_router,
+)
+from app.controllers.activities.normalizacion_controller import (
+    router as activities_normalizacion_router,
+)
+
 
 scheduler = BackgroundScheduler(
     timezone=ZoneInfo("America/Lima")
@@ -172,6 +212,11 @@ app.add_middleware(
 
 app.include_router(auth_router)
 
+app.include_router(
+    preferences_router,
+    dependencies=[Depends(require_csrf_for_unsafe)],
+)
+
 app.include_router(mobile_auth_router)
 
 app.include_router(
@@ -266,6 +311,62 @@ app.include_router(
 )
 
 app.include_router(indicator_router)
+
+# =========================================================
+# MÓDULOS OPERATIVOS DEL SISTEMA DE REGISTRO DE ACTIVIDADES
+# =========================================================
+
+activities_router_dependencies = [
+    Depends(get_current_user),
+    Depends(require_csrf_for_unsafe),
+]
+
+app.include_router(
+    activities_personal_router,
+    dependencies=activities_router_dependencies
+)
+
+app.include_router(
+    activities_cliente_router,
+    dependencies=activities_router_dependencies
+)
+
+app.include_router(
+    activities_proyecto_router,
+    dependencies=activities_router_dependencies
+)
+
+app.include_router(
+    activities_site_router,
+    dependencies=activities_router_dependencies
+)
+
+app.include_router(
+    activities_tipo_router,
+    dependencies=activities_router_dependencies
+)
+
+app.include_router(
+    activities_equipo_router,
+    dependencies=activities_router_dependencies
+)
+
+app.include_router(
+    activities_material_router,
+    dependencies=activities_router_dependencies
+)
+
+app.include_router(
+    activities_registro_router,
+    dependencies=activities_router_dependencies
+)
+
+app.include_router(
+    activities_normalizacion_router,
+    dependencies=activities_router_dependencies,
+)
+
+# TEST
 
 @app.get("/")
 def inicio():

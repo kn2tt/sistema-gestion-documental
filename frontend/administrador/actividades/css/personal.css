@@ -1,0 +1,185 @@
+/* =========================================================
+   REGISTRO DE ACTIVIDADES
+   CONFIGURACIÓN - PERSONAL
+   ========================================================= */
+
+
+/* =========================================================
+   RESUMEN
+   Reutiliza las tarjetas de administración.
+   ========================================================= */
+
+.personal-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* =========================================================
+   BUSCADOR Y FILTROS
+   ========================================================= */
+
+.personal-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.personal-search {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.personal-search > i {
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    transform: translateY(-50%);
+    color: #8a92a0;
+    font-size: 14px;
+    pointer-events: none;
+}
+
+.personal-search .form-control {
+    height: 40px;
+    padding-left: 38px;
+    font-size: 13px;
+}
+
+.personal-filter {
+    width: 190px;
+    min-width: 190px;
+    height: 40px;
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   TABLA DE PERSONAL
+   Reutiliza admin-table y table-user.
+   ========================================================= */
+
+.personal-table {
+    min-width: 650px;
+}
+
+.personal-table th:last-child,
+.personal-table td:last-child {
+    width: 120px;
+}
+
+.personal-table .table-user {
+    min-width: 190px;
+}
+
+.personal-table .table-user strong {
+    color: #172033;
+}
+
+.personal-table .table-user span {
+    color: #8a92a0;
+}
+
+
+/* =========================================================
+   ACCIONES
+   Reutiliza table-action de administración.css.
+   ========================================================= */
+
+.personal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+}
+
+.personal-actions .table-action {
+    flex: 0 0 32px;
+}
+
+
+/* =========================================================
+   PIE DE TABLA
+   ========================================================= */
+
+.personal-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 13px 0 0;
+    color: #7a8291;
+    font-size: 12px;
+}
+
+
+
+/* =========================================================
+   MODALES
+   ========================================================= */
+
+#personalModal .modal-header p,
+#editarPersonalModal .modal-header p,
+#eliminarPersonalModal .modal-header p {
+    margin: 5px 0 0;
+    color: #7a8291;
+    font-size: 12px;
+}
+
+#personalModal .form-label,
+#editarPersonalModal .form-label {
+    color: #374151;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#personalModal .form-control,
+#editarPersonalModal .form-control,
+#editarPersonalModal .form-select {
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1200px) {
+
+    .personal-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .personal-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .personal-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .personal-filter {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .personal-card-footer {
+        padding-top: 12px;
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .personal-table {
+        min-width: 650px;
+    }
+
+}

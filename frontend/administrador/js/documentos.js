@@ -1,4 +1,4 @@
-const API_URL = "https://sistema-gestion-documental-dtnr.onrender.com";
+const API_URL = "http://127.0.0.1:8000";
 
 function apiFetch(url, opciones = {}) {
     return fetch(url, {
@@ -211,17 +211,67 @@ function iconoDocumento(nombreArchivo) {
    CARGA DE DOCUMENTOS
    ========================================= */
 
+    function mostrarSkeletonDocumentos(cantidad = 3) {
+        if (!contenedor) return;
+
+        contenedor.setAttribute("aria-busy", "true");
+
+        contenedor.innerHTML = Array.from(
+            { length: cantidad },
+            () => `
+                <article class="content-card document-assignment document-skeleton"
+                        aria-hidden="true">
+
+                    <div class="document-assignment-header">
+
+                        <div class="document-assignment-main">
+
+                            <div class="document-assignment-icon skeleton-icon"></div>
+
+                            <div class="document-assignment-title">
+
+                                <div class="document-assignment-code">
+                                    <div class="skeleton-short"></div>
+                                </div>
+
+                                <div class="skeleton-title"></div>
+
+                                <div class="skeleton-medium"></div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="skeleton-status"></div>
+
+                    </div>
+
+                    <div class="document-assignment-dropdown">
+                        <div class="skeleton-label"></div>
+                    </div>
+
+                    <div class="document-assignment-footer">
+
+                        <div class="skeleton-footer-text"></div>
+
+                        <div class="document-actions">
+                            <div class="skeleton-button"></div>
+                        </div>
+
+                    </div>
+
+                </article>
+            `
+        ).join("");
+    }
+
+
 async function cargarDocumentos() {
     if (!contenedor) return;
 
     const inicioCargaClientes = Date.now();
 
-    contenedor.innerHTML = `
-        <div class="content-card document-loading">
-            <div class="spinner-border spinner-border-sm" role="status"></div>
-            <span>Cargando documentos...</span>
-        </div>
-    `;
+    mostrarSkeletonDocumentos();
 
     try {
         const [documentos, asignaciones, clientes] = await Promise.all([
@@ -302,6 +352,8 @@ async function cargarDocumentos() {
             clienteCard.classList.remove("is-loading");
             clienteCard.setAttribute("aria-busy", "false");
         }
+
+        contenedor.setAttribute("aria-busy", "false");
     }
 }
 
@@ -960,6 +1012,8 @@ function aplicarFiltros() {
     contenedor.innerHTML = filtrados
         .map(htmlTarjeta)
         .join("");
+
+    contenedor.setAttribute("aria-busy", "false");
 }
 
 

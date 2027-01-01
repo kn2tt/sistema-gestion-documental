@@ -1,0 +1,2167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración | Registro de Actividades</title>
+
+    <script src="../../shared/js/tema-inicial.js"></script>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/administracion.css">
+    <link rel="stylesheet" href="css/personal.css">
+    <link rel="stylesheet" href="css/clientes.css">
+    <link rel="stylesheet" href="css/proyectos.css">
+    <link rel="stylesheet" href="css/sites.css">
+    <link rel="stylesheet" href="css/tipos-actividades.css">
+    <link rel="stylesheet" href="css/equipos.css">
+    <link rel="stylesheet" href="css/materiales.css">
+
+    <link rel="stylesheet" href="../../shared/css/notificaciones.css">
+    <link rel="stylesheet" href="../../shared/css/logout.css">
+
+    <link rel="stylesheet" href="../../shared/css/activities-theme.css">
+    <link rel="stylesheet" href="../../shared/css/skeleton.css">
+</head>
+
+<body>
+<div class="app-layout">
+
+    <div id="notificationContainer"
+         class="notification-container"
+         aria-live="polite"
+         aria-relevant="additions"></div>
+
+    <div id="sidebarMount"
+         data-sidebar-url="../../shared/sidebar-admin.html"
+         data-base="../"
+         data-active="activities-config"
+         data-login-url="../../index.html"
+         data-logout-script="../../shared/js/logout.js"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button type="button"
+                        class="mobile-menu-button"
+                        id="mobileMenuButton"
+                        aria-label="Abrir menú">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div class="breadcrumb-area">
+                    <span class="breadcrumb-section">Registro de Actividades</span>
+                    <i class="bi bi-chevron-right"></i>
+                    <strong>Configuración</strong>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="topbar-divider"></div>
+                <div class="topbar-user">
+                    <div class="topbar-avatar">AD</div>
+                    <div class="topbar-user-info">
+                        <strong>Administrador</strong>
+                        <span>Administrador del sistema</span>
+                    </div>
+                    <i class="bi bi-chevron-down topbar-chevron"></i>
+                </div>
+            </div>
+        </header>
+
+        <section class="admin-page">
+
+            <div class="page-header">
+                <div>
+                    <h1>Configuración</h1>
+                    <p>Administra los catálogos utilizados en el registro de actividades.</p>
+                </div>
+            </div>
+
+            <!-- RESUMEN PERSONAL -->
+            <div id="resumenPersonal" class="admin-summary personal-summary">
+                <div class="admin-summary-card">
+                    <div class="admin-summary-icon users">
+                        <i class="bi bi-people"></i>
+                    </div>
+                    <div>
+                        <span>Total de personal</span>
+                        <strong id="totalPersonal">0</strong>
+                    </div>
+                </div>
+
+                <div class="admin-summary-card">
+                    <div class="admin-summary-icon documents">
+                        <i class="bi bi-person-check"></i>
+                    </div>
+                    <div>
+                        <span>Personal activo</span>
+                        <strong id="personalActivo">0</strong>
+                    </div>
+                </div>
+
+                <div class="admin-summary-card">
+                    <div class="admin-summary-icon requirements">
+                        <i class="bi bi-person-dash"></i>
+                    </div>
+                    <div>
+                        <span>Personal inactivo</span>
+                        <strong id="personalInactivo">0</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESUMEN CLIENTES -->
+            <div id="resumenClientes" class="admin-summary personal-summary d-none">
+                <div class="admin-summary-card">
+                    <div class="admin-summary-icon users">
+                        <i class="bi bi-building"></i>
+                    </div>
+                    <div>
+                        <span>Total de clientes</span>
+                        <strong id="totalClientes">0</strong>
+                    </div>
+                </div>
+
+                <div class="admin-summary-card">
+                    <div class="admin-summary-icon documents">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+                    <div>
+                        <span>Clientes activos</span>
+                        <strong id="clientesActivos">0</strong>
+                    </div>
+                </div>
+
+                <div class="admin-summary-card">
+                    <div class="admin-summary-icon requirements">
+                        <i class="bi bi-pause-circle"></i>
+                    </div>
+                    <div>
+                        <span>Clientes inactivos</span>
+                        <strong id="clientesInactivos">0</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESUMEN PROYECTOS -->
+            <div id="resumenProyectos" class="admin-summary personal-summary d-none">
+                <div class="admin-summary-card">
+                    <div class="admin-summary-icon users">
+                        <i class="bi bi-folder2"></i>
+                    </div>
+                    <div>
+                        <span>Total de proyectos</span>
+                        <strong id="totalProyectos">0</strong>
+                    </div>
+                </div>
+
+                <div class="admin-summary-card">
+                    <div class="admin-summary-icon documents">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+                    <div>
+                        <span>Proyectos activos</span>
+                        <strong id="proyectosActivos">0</strong>
+                    </div>
+                </div>
+
+                <div class="admin-summary-card">
+                    <div class="admin-summary-icon requirements">
+                        <i class="bi bi-pause-circle"></i>
+                    </div>
+                    <div>
+                        <span>Proyectos inactivos</span>
+                        <strong id="proyectosInactivos">0</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESUMEN SITES -->
+            <div id="resumenSites" class="admin-summary personal-summary d-none">
+                <div class="admin-summary-card">
+                    <div class="admin-summary-icon users">
+                        <i class="bi bi-geo-alt"></i>
+                    </div>
+                    <div>
+                        <span>Total de sites</span>
+                        <strong id="totalSites">0</strong>
+                    </div>
+                </div>
+
+                <div class="admin-summary-card">
+                    <div class="admin-summary-icon documents">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+                    <div>
+                        <span>Sites activos</span>
+                        <strong id="sitesActivos">0</strong>
+                    </div>
+                </div>
+
+                <div class="admin-summary-card">
+                    <div class="admin-summary-icon requirements">
+                        <i class="bi bi-pause-circle"></i>
+                    </div>
+                    <div>
+                        <span>Sites inactivos</span>
+                        <strong id="sitesInactivos">0</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESUMEN TIPOS DE ACTIVIDADES -->
+            <div id="resumenTiposActividades" class="admin-summary personal-summary d-none">
+
+                <div class="admin-summary-card">
+                    <div class="admin-summary-icon users">
+                        <i class="bi bi-list-task"></i>
+                    </div>
+                    <div>
+                        <span>Total de tipos</span>
+                        <strong id="totalTiposActividades">0</strong>
+                    </div>
+                </div>
+
+                <div class="admin-summary-card">
+                    <div class="admin-summary-icon documents">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+                    <div>
+                        <span>Tipos activos</span>
+                        <strong id="tiposActividadesActivos">0</strong>
+                    </div>
+                </div>
+
+                <div class="admin-summary-card">
+                    <div class="admin-summary-icon requirements">
+                        <i class="bi bi-pause-circle"></i>
+                    </div>
+                    <div>
+                        <span>Tipos inactivos</span>
+                        <strong id="tiposActividadesInactivos">0</strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RESUMEN EQUIPOS -->
+            <div id="resumenEquipos" class="admin-summary personal-summary d-none">
+
+                <div class="admin-summary-card">
+                    <div class="admin-summary-icon users">
+                        <i class="bi bi-tools"></i>
+                    </div>
+                    <div>
+                        <span>Total de equipos</span>
+                        <strong id="totalEquipos">0</strong>
+                    </div>
+                </div>
+
+                <div class="admin-summary-card">
+                    <div class="admin-summary-icon documents">
+                        <i class="bi bi-upc-scan"></i>
+                    </div>
+                    <div>
+                        <span>Con número de serie</span>
+                        <strong id="equiposConSerial">0</strong>
+                    </div>
+                </div>
+
+                <div class="admin-summary-card">
+                    <div class="admin-summary-icon requirements">
+                        <i class="bi bi-upc"></i>
+                    </div>
+                    <div>
+                        <span>Sin número de serie</span>
+                        <strong id="equiposSinSerial">0</strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RESUMEN MATERIALES -->
+            <div id="resumenMateriales" class="admin-summary personal-summary d-none">
+
+                <div class="admin-summary-card">
+                    <div class="admin-summary-icon users">
+                        <i class="bi bi-box-seam"></i>
+                    </div>
+                    <div>
+                        <span>Total de materiales</span>
+                        <strong id="totalMateriales">0</strong>
+                    </div>
+                </div>
+
+                <div class="admin-summary-card">
+                    <div class="admin-summary-icon documents">
+                        <i class="bi bi-tags"></i>
+                    </div>
+                    <div>
+                        <span>Tipos registrados</span>
+                        <strong id="tiposMateriales">0</strong>
+                    </div>
+                </div>
+
+                <div class="admin-summary-card">
+                    <div class="admin-summary-icon requirements">
+                        <i class="bi bi-rulers"></i>
+                    </div>
+                    <div>
+                        <span>Unidades de medida</span>
+                        <strong id="unidadesMateriales">0</strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- CONFIGURACIÓN DE CATÁLOGOS -->
+            <div class="configuration-card configuration-card-overflow">
+
+                <div class="configuration-header">
+                    <h2>Catálogos del registro de actividades</h2>
+                    <p>Selecciona una categoría para administrar sus registros.</p>
+                </div>
+
+                <!-- NAVEGADOR -->
+                <div class="configuration-tabs" role="tablist">
+
+                    <button type="button"
+                            class="configuration-tab active"
+                            data-tab="personal"
+                            role="tab"
+                            aria-selected="true">
+                        <i class="bi bi-people"></i>
+                        Personal
+                    </button>
+
+                    <button type="button"
+                            class="configuration-tab"
+                            data-tab="clientes"
+                            role="tab"
+                            aria-selected="false">
+                        <i class="bi bi-building"></i>
+                        Clientes
+                    </button>
+
+                    <button type="button"
+                            class="configuration-tab"
+                            data-tab="proyectos"
+                            role="tab"
+                            aria-selected="false">
+                        <i class="bi bi-diagram-3"></i>
+                        Proyectos
+                    </button>
+
+                    <button type="button"
+                            class="configuration-tab"
+                            data-tab="sites"
+                            role="tab"
+                            aria-selected="false">
+                        <i class="bi bi-geo-alt"></i>
+                        Sites
+                    </button>
+
+                    <button type="button"
+                            class="configuration-tab"
+                            data-tab="tipos-actividades"
+                            role="tab"
+                            aria-selected="false">
+                        <i class="bi bi-list-task"></i>
+                        Tipos de actividades
+                    </button>
+
+                    <button type="button"
+                            class="configuration-tab"
+                            data-tab="equipos"
+                            role="tab"
+                            aria-selected="false">
+                        <i class="bi bi-tools"></i>
+                        Equipos
+                    </button>
+
+                    <button type="button"
+                            class="configuration-tab"
+                            data-tab="materiales"
+                            role="tab"
+                            aria-selected="false">
+                        <i class="bi bi-box-seam"></i>
+                        Materiales
+                    </button>
+
+                </div>
+
+                <!-- PANEL PERSONAL -->
+                <div class="configuration-panel active"
+                     id="panel-personal"
+                     role="tabpanel">
+
+                    <div class="panel-toolbar">
+                        <div>
+                            <h3>Personal registrado</h3>
+                            <p>Consulta, busca y administra los registros de personal.</p>
+                        </div>
+
+                        <button type="button"
+                                class="btn btn-primary"
+                                id="btnNuevoPersonal">
+                            <i class="bi bi-plus-lg"></i>
+                            Nuevo personal
+                        </button>
+                    </div>
+
+                    <div class="personal-toolbar">
+                        <div class="personal-search">
+                            <i class="bi bi-search"></i>
+                            <input type="search"
+                                   id="buscarPersonal"
+                                   class="form-control"
+                                   placeholder="Buscar por nombres, apellidos o documento..."
+                                   aria-label="Buscar personal">
+                        </div>
+
+                        <select id="filtroEstado"
+                                class="form-select personal-filter"
+                                aria-label="Filtrar por estado">
+                            <option value="todos">Todos los estados</option>
+                            <option value="activo">Activos</option>
+                            <option value="inactivo">Inactivos</option>
+                        </select>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="admin-table personal-table">
+                            <thead>
+                                <tr>
+                                    <th>Personal</th>
+                                    <th>Documento de identidad</th>
+                                    <th>Estado</th>
+                                    <th class="text-end">Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="personalTablaBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="personal-card-footer">
+                        <span id="contadorPersonal">0 registros</span>
+                    </div>
+                </div>
+
+                <!-- PANEL CLIENTES -->
+                <div class="configuration-panel"
+                     id="panel-clientes"
+                     role="tabpanel">
+
+                    <div class="panel-toolbar">
+                        <div>
+                            <h3>Clientes registrados</h3>
+                            <p>Consulta y administra los clientes del registro de actividades.</p>
+                        </div>
+
+                        <button type="button"
+                                class="btn btn-primary"
+                                id="btnNuevoCliente">
+                            <i class="bi bi-plus-lg"></i>
+                            Nuevo cliente
+                        </button>
+                    </div>
+
+                    <div class="personal-toolbar">
+                        <div class="personal-search">
+                            <i class="bi bi-search"></i>
+                            <input type="search"
+                                   id="buscarCliente"
+                                   class="form-control"
+                                   placeholder="Buscar por nombre o RUC..."
+                                   aria-label="Buscar cliente">
+                        </div>
+
+                        <select id="filtroEstadoCliente"
+                                class="form-select personal-filter"
+                                aria-label="Filtrar por estado">
+                            <option value="todos">Todos los estados</option>
+                            <option value="activo">Activos</option>
+                            <option value="inactivo">Inactivos</option>
+                        </select>
+                    </div>
+
+                    <div class="entity-grid" id="clientesGrid"></div>
+
+                    <div class="personal-card-footer">
+                        <span id="contadorClientes">0 registros</span>
+                    </div>
+                </div>
+
+                <!-- PANEL PROYECTOS -->
+                <div class="configuration-panel"
+                     id="panel-proyectos"
+                     role="tabpanel">
+
+                    <div class="panel-toolbar">
+                        <div>
+                            <h3>Proyectos registrados</h3>
+                            <p>Consulta y administra los proyectos asociados a cada cliente.</p>
+                        </div>
+
+                        <button type="button"
+                                class="btn btn-primary"
+                                id="btnNuevoProyecto">
+                            <i class="bi bi-plus-lg"></i>
+                            Nuevo proyecto
+                        </button>
+                    </div>
+
+                    <div class="client-project-list" id="proyectosPorCliente"></div>
+                </div>
+
+                <!-- PANEL SITES -->
+                <div class="configuration-panel"
+                    id="panel-sites"
+                    role="tabpanel">
+
+                    <div class="panel-toolbar">
+                        <div>
+                            <h3>Sites registrados</h3>
+                            <p>Consulta y administra los sites asociados a cada cliente.</p>
+                        </div>
+
+                        <button type="button"
+                                class="btn btn-primary"
+                                id="btnNuevoSite">
+                            <i class="bi bi-plus-lg"></i>
+                            Nuevo site
+                        </button>
+                    </div>
+
+                    <div class="client-project-list" id="sitesPorCliente"></div>
+                </div>
+
+                <!-- PANEL TIPOS DE ACTIVIDADES -->
+                <div class="configuration-panel"
+                    id="panel-tipos-actividades"
+                    role="tabpanel">
+
+                    <div class="panel-toolbar">
+                        <div>
+                            <h3>Tipos de actividades registrados</h3>
+                            <p>Consulta y administra los tipos de actividades que podrán utilizarse en los registros.</p>
+                        </div>
+
+                        <button type="button"
+                                class="btn btn-primary"
+                                id="btnNuevoTipoActividad">
+                            <i class="bi bi-plus-lg"></i>
+                            Nuevo tipo
+                        </button>
+                    </div>
+
+                    <div class="personal-toolbar">
+
+                        <div class="personal-search">
+                            <i class="bi bi-search"></i>
+
+                            <input type="search"
+                                id="buscarTipoActividad"
+                                class="form-control"
+                                placeholder="Buscar tipo de actividad..."
+                                autocomplete="off"
+                                aria-label="Buscar tipo de actividad">
+                        </div>
+
+                        <select id="filtroEstadoTipoActividad"
+                                class="form-select personal-filter"
+                                aria-label="Filtrar por estado">
+
+                            <option value="">Todos los estados</option>
+                            <option value="activo">Activos</option>
+                            <option value="inactivo">Inactivos</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="entity-grid" id="tiposActividadesGrid"></div>
+
+                    <div class="personal-card-footer">
+                        <span id="contadorTiposActividades">0 registros</span>
+                    </div>
+
+
+                </div>
+
+                <!-- PANEL EQUIPOS -->
+                <div class="configuration-panel"
+                    id="panel-equipos"
+                    role="tabpanel">
+
+                    <div class="panel-toolbar">
+                        <div>
+                            <h3>Equipos registrados</h3>
+                            <p>Consulta, busca y administra los equipos registrados.</p>
+                        </div>
+
+                        <button type="button"
+                                class="btn btn-primary"
+                                id="btnNuevoEquipo">
+                            <i class="bi bi-plus-lg"></i>
+                            Nuevo equipo
+                        </button>
+                    </div>
+
+                    <div class="personal-toolbar">
+                        <div class="personal-search">
+                            <i class="bi bi-search"></i>
+                            <input type="search"
+                                id="buscarEquipo"
+                                class="form-control"
+                                placeholder="Buscar por nombre o Part Number..."
+                                autocomplete="off"
+                                aria-label="Buscar equipo">
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="admin-table equipos-table">
+                            <thead>
+                                <tr>
+                                    <th>Equipo</th>
+                                    <th>Part Number</th>
+                                    <th>Número de serie</th>
+                                    <th class="text-end">Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="equiposTablaBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="personal-card-footer">
+                        <span id="contadorEquipos">0 registros</span>
+                    </div>
+
+                </div>
+
+                <!-- PANEL MATERIALES -->
+                <div class="configuration-panel"
+                    id="panel-materiales"
+                    role="tabpanel">
+
+                    <div class="panel-toolbar">
+                        <div>
+                            <h3>Materiales registrados</h3>
+                            <p>Administra los materiales y sus especificaciones técnicas.</p>
+                        </div>
+
+                        <button type="button"
+                                class="btn btn-primary"
+                                id="btnNuevoMaterial">
+                            <i class="bi bi-plus-lg"></i>
+                            Nuevo material
+                        </button>
+                    </div>
+
+                    <div class="personal-toolbar">
+                        <div class="personal-search">
+                            <i class="bi bi-search"></i>
+                            <input type="search"
+                                id="buscarMaterial"
+                                class="form-control"
+                                placeholder="Buscar por material, tipo o unidad de medida..."
+                                autocomplete="off"
+                                aria-label="Buscar material">
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="admin-table materiales-table">
+                            <thead>
+                                <tr>
+                                    <th>Material</th>
+                                    <th>Tipo / especificación</th>
+                                    <th>Unidad de medida</th>
+                                    <th class="text-end">Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="materialesTablaBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="personal-card-footer">
+                        <span id="contadorMateriales">0 registros</span>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- =====================================================
+     MODAL NUEVO PERSONAL
+     ===================================================== -->
+<div class="modal fade" id="personalModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form id="personalForm" novalidate>
+
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title">Nuevo personal</h5>
+                        <p>Completa los datos del trabajador.</p>
+                    </div>
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Cerrar"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="nombres" class="form-label">
+                            Nombres
+                        </label>
+                        <input type="text"
+                               class="form-control"
+                               id="nombres"
+                               maxlength="120"
+                               placeholder="Ingresa los nombres"
+                               autocomplete="given-name"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="apellidos" class="form-label">
+                            Apellidos
+                        </label>
+                        <input type="text"
+                               class="form-control"
+                               id="apellidos"
+                               maxlength="120"
+                               placeholder="Ingresa los apellidos"
+                               autocomplete="family-name"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="documentoIdentidad" class="form-label">
+                            Documento de identidad
+                        </label>
+                        <input type="text"
+                               class="form-control"
+                               id="documentoIdentidad"
+                               maxlength="20"
+                               placeholder="DNI o carné de extranjería (opcional)">
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button"
+                            class="btn btn-light"
+                            data-bs-dismiss="modal">
+                        Cancelar
+                    </button>
+                    <button type="submit"
+                            class="btn btn-primary"
+                            id="btnGuardarPersonal">
+                        <i class="bi bi-check-lg"></i>
+                        Guardar personal
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL EDITAR PERSONAL -->
+<div class="modal fade" id="editarPersonalModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <h5 class="modal-title">Editar personal</h5>
+                    <p>Actualiza los datos del trabajador seleccionado.</p>
+                </div>
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label for="editarNombres" class="form-label">Nombres</label>
+                        <input type="text"
+                               class="form-control"
+                               id="editarNombres"
+                               maxlength="120"
+                               placeholder="Nombres"
+                               required>
+                    </div>
+
+                    <div class="col-12">
+                        <label for="editarApellidos" class="form-label">Apellidos</label>
+                        <input type="text"
+                               class="form-control"
+                               id="editarApellidos"
+                               maxlength="120"
+                               placeholder="Apellidos"
+                               required>
+                    </div>
+
+                    <div class="col-12">
+                        <label for="editarDocumentoIdentidad" class="form-label">
+                            Documento de identidad
+                        </label>
+                        <input type="text"
+                               class="form-control"
+                               id="editarDocumentoIdentidad"
+                               maxlength="20"
+                               placeholder="Documento de identidad">
+                    </div>
+
+                    <div class="col-12">
+                        <label for="editarPersonalEstado" class="form-label">Estado</label>
+                        <select class="form-select" id="editarPersonalEstado" required>
+                            <option value="true">Activo</option>
+                            <option value="false">Inactivo</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button"
+                        class="btn btn-light"
+                        data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+                <button type="button"
+                        class="btn btn-primary"
+                        id="btnActualizarPersonal">
+                    <i class="bi bi-check-lg"></i>
+                    Guardar cambios
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- MODAL ELIMINAR PERSONAL -->
+<div class="modal fade" id="eliminarPersonalModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <h5 class="modal-title">Eliminar personal</h5>
+                    <p>Confirma la eliminación del registro seleccionado.</p>
+                </div>
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="delete-confirmation">
+                    <div class="delete-confirmation-icon">
+                        <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+                    </div>
+                    <div>
+                        <strong id="eliminarPersonalNombre">¿Eliminar personal?</strong>
+                        <p>
+                            Esta acción eliminará el registro del catálogo
+                            de personal. Verifica que sea el trabajador
+                            correcto antes de continuar.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button"
+                        class="btn btn-light"
+                        data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+                <button type="button"
+                        class="btn btn-danger"
+                        id="btnConfirmarEliminarPersonal">
+                    <i class="bi bi-trash"></i>
+                    Eliminar personal
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- =====================================================
+     MODAL NUEVO CLIENTE
+     ===================================================== -->
+<div class="modal fade"
+     id="clienteModal"
+     tabindex="-1"
+     aria-labelledby="clienteModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <form id="clienteForm" novalidate>
+
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title" id="clienteModalLabel">
+                            Nuevo cliente
+                        </h5>
+                        <p>Completa los datos del cliente.</p>
+                    </div>
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Cerrar"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="nombreCliente" class="form-label">
+                            Nombre del cliente
+                        </label>
+                        <input type="text"
+                               class="form-control"
+                               id="nombreCliente"
+                               maxlength="150"
+                               placeholder="Ingresa el nombre del cliente"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="rucCliente" class="form-label">RUC</label>
+                        <input type="text"
+                               class="form-control"
+                               id="rucCliente"
+                               maxlength="11"
+                               inputmode="numeric"
+                               placeholder="Ingresa el RUC (opcional)">
+                        <small class="text-muted">
+                            Si se proporciona, debe contener 11 dígitos.
+                        </small>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button"
+                            class="btn btn-light"
+                            data-bs-dismiss="modal">
+                        Cancelar
+                    </button>
+                    <button type="submit"
+                            class="btn btn-primary"
+                            id="btnGuardarCliente">
+                        <i class="bi bi-check-lg"></i>
+                        Guardar cliente
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL VISUALIZAR CLIENTE -->
+<div class="modal fade"
+     id="verClienteModal"
+     tabindex="-1"
+     aria-labelledby="verClienteModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <h5 class="modal-title" id="verClienteModalLabel">
+                        Información del cliente
+                    </h5>
+                    <p>Consulta los datos del registro seleccionado.</p>
+                </div>
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="client-detail mb-3">
+                    <span class="client-detail-label">Nombre del cliente</span>
+                    <strong id="verClienteNombre" class="client-detail-value">-</strong>
+                </div>
+
+                <div class="client-detail mb-3">
+                    <span class="client-detail-label">RUC</span>
+                    <span id="verClienteRuc" class="client-detail-value">-</span>
+                </div>
+
+                <div class="client-detail">
+                    <span class="client-detail-label">Estado</span>
+                    <strong id="verClienteEstado" class="client-detail-value">-</strong>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button"
+                        class="btn btn-light"
+                        data-bs-dismiss="modal">
+                    Cerrar
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- MODAL EDITAR CLIENTE -->
+<div class="modal fade"
+     id="editarClienteModal"
+     tabindex="-1"
+     aria-labelledby="editarClienteModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <form id="editarClienteForm" novalidate>
+
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title" id="editarClienteModalLabel">
+                            Editar cliente
+                        </h5>
+                        <p>Actualiza los datos del cliente seleccionado.</p>
+                    </div>
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Cerrar"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="editarNombreCliente" class="form-label">
+                            Nombre del cliente
+                        </label>
+                        <input type="text"
+                               class="form-control"
+                               id="editarNombreCliente"
+                               maxlength="150"
+                               placeholder="Ingresa el nombre del cliente"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="editarRucCliente" class="form-label">RUC</label>
+                        <input type="text"
+                               class="form-control"
+                               id="editarRucCliente"
+                               maxlength="11"
+                               inputmode="numeric"
+                               placeholder="Ingresa el RUC (opcional)">
+                        <small class="text-muted">
+                            Si se proporciona, debe contener 11 dígitos.
+                        </small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="editarEstadoCliente" class="form-label">Estado</label>
+                        <select class="form-select" id="editarEstadoCliente" required>
+                            <option value="true">Activo</option>
+                            <option value="false">Inactivo</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button"
+                            class="btn btn-light"
+                            data-bs-dismiss="modal">
+                        Cancelar
+                    </button>
+                    <button type="submit"
+                            class="btn btn-primary"
+                            id="btnActualizarCliente">
+                        <i class="bi bi-check-lg"></i>
+                        Guardar cambios
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- MODAL ELIMINAR CLIENTE -->
+<div
+    class="modal fade"
+    id="eliminarClienteModal"
+    tabindex="-1"
+    aria-labelledby="eliminarClienteModalLabel"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5
+                    class="modal-title"
+                    id="eliminarClienteModalLabel"
+                >
+                    Eliminar cliente
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Cerrar"
+                ></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="text-center">
+
+                    <div class="mb-3">
+                        <i
+                            class="bi bi-trash3"
+                            style="font-size: 32px; color: #dc2626;"
+                        ></i>
+                    </div>
+
+                    <p
+                        class="mb-2"
+                        style="font-size: 14px; font-weight: 600;"
+                    >
+                        ¿Deseas eliminar este cliente?
+                    </p>
+
+                    <p
+                        id="eliminarClienteMensaje"
+                        class="text-muted mb-0"
+                        style="font-size: 13px;"
+                    >
+                        Esta acción eliminará el registro del cliente.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button
+                    type="button"
+                    class="btn btn-light"
+                    data-bs-dismiss="modal"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    type="button"
+                    class="btn btn-danger"
+                    id="btnConfirmarEliminarCliente"
+                >
+                    <i class="bi bi-trash3"></i>
+                    Eliminar cliente
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- =====================================================
+     MODAL NUEVO / EDITAR PROYECTO
+     ===================================================== -->
+<div class="modal fade"
+     id="proyectoModal"
+     tabindex="-1"
+     aria-labelledby="proyectoModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <form id="proyectoForm" novalidate>
+
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title" id="proyectoModalLabel">
+                            Nuevo proyecto
+                        </h5>
+                        <p>Completa los datos del proyecto.</p>
+                    </div>
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Cerrar"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="mb-3">
+                        <label for="clienteProyecto" class="form-label">
+                            Cliente
+                        </label>
+                        <select id="clienteProyecto"
+                                class="form-select"
+                                required>
+                            <option value="">Selecciona un cliente</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="nombreProyecto" class="form-label">
+                            Nombre del proyecto
+                        </label>
+                        <input type="text"
+                               class="form-control"
+                               id="nombreProyecto"
+                               maxlength="200"
+                               placeholder="Ingresa el nombre del proyecto"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="descripcionProyecto" class="form-label">
+                            Descripción
+                        </label>
+                        <textarea class="form-control"
+                                  id="descripcionProyecto"
+                                  rows="3"
+                                  placeholder="Descripción opcional del proyecto"></textarea>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label for="fechaInicioProyecto" class="form-label">
+                                Fecha de inicio
+                            </label>
+                            <input type="date"
+                                   class="form-control"
+                                   id="fechaInicioProyecto">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="fechaFinProyecto" class="form-label">
+                                Fecha de fin
+                            </label>
+                            <input type="date"
+                                   class="form-control"
+                                   id="fechaFinProyecto">
+                        </div>
+                    </div>
+
+                    <div class="mb-3"
+                         id="contenedorEstadoProyecto"
+                         style="display: none;">
+                        <label for="estadoProyecto" class="form-label">Estado</label>
+                        <select id="estadoProyecto" class="form-select">
+                            <option value="activo">Activo</option>
+                            <option value="inactivo">Inactivo</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button"
+                            class="btn btn-light"
+                            data-bs-dismiss="modal">
+                        Cancelar
+                    </button>
+                    <button type="submit"
+                            class="btn btn-primary"
+                            id="btnGuardarProyecto">
+                        <i class="bi bi-check-lg"></i>
+                        Guardar proyecto
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<!-- MODAL ELIMINAR PROYECTO -->
+<div
+    class="modal fade"
+    id="eliminarProyectoModal"
+    tabindex="-1"
+    aria-labelledby="eliminarProyectoModalLabel"
+    aria-hidden="true"
+>
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5
+                    class="modal-title"
+                    id="eliminarProyectoModalLabel"
+                >
+                    Eliminar proyecto
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Cerrar"
+                ></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="text-center">
+
+                    <div class="mb-3">
+                        <i
+                            class="bi bi-trash3"
+                            style="font-size: 32px; color: #dc2626;"
+                        ></i>
+                    </div>
+
+                    <p
+                        class="mb-2"
+                        style="font-size: 14px; font-weight: 600;"
+                    >
+                        ¿Deseas eliminar este proyecto?
+                    </p>
+
+                    <p
+                        id="eliminarProyectoMensaje"
+                        class="text-muted mb-0"
+                        style="font-size: 13px;"
+                    >
+                        Esta acción eliminará el registro del proyecto.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button
+                    type="button"
+                    class="btn btn-light"
+                    data-bs-dismiss="modal"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    type="button"
+                    class="btn btn-danger"
+                    id="btnConfirmarEliminarProyecto"
+                >
+                    <i class="bi bi-trash3"></i>
+                    Eliminar proyecto
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- =====================================================
+     MODAL NUEVO / EDITAR SITE
+     ===================================================== -->
+<div class="modal fade"
+     id="siteModal"
+     tabindex="-1"
+     aria-labelledby="siteModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <form id="siteForm" novalidate>
+
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title" id="siteModalLabel">
+                            Nuevo site
+                        </h5>
+                        <p>Completa los datos del site.</p>
+                    </div>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Cerrar"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="mb-3">
+                        <label for="clienteSite" class="form-label">
+                            Cliente
+                        </label>
+
+                        <select id="clienteSite"
+                                class="form-select"
+                                required>
+                            <option value="">Selecciona un cliente</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="codigoSite" class="form-label">
+                            Código
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="codigoSite"
+                               maxlength="100"
+                               placeholder="Ej. 0130012_LM_PANDO"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="nombreSite" class="form-label">
+                            Nombre
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="nombreSite"
+                               maxlength="150"
+                               placeholder="Ej. Pando"
+                               required>
+                    </div>
+
+                    <div class="mb-3"
+                         id="contenedorEstadoSite"
+                         style="display: none;">
+
+                        <label for="estadoSite" class="form-label">
+                            Estado
+                        </label>
+
+                        <select id="estadoSite" class="form-select">
+                            <option value="activo">Activo</option>
+                            <option value="inactivo">Inactivo</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button"
+                            class="btn btn-light"
+                            data-bs-dismiss="modal">
+                        Cancelar
+                    </button>
+
+                    <button type="submit"
+                            class="btn btn-primary"
+                            id="btnGuardarSite">
+                        <i class="bi bi-check-lg"></i>
+                        Guardar site
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<!-- MODAL ELIMINAR SITE -->
+<div class="modal fade"
+     id="eliminarSiteModal"
+     tabindex="-1"
+     aria-labelledby="eliminarSiteModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="eliminarSiteModalLabel">
+                    Eliminar site
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="text-center">
+
+                    <div class="mb-3">
+                        <i class="bi bi-trash3"
+                           style="font-size: 32px; color: #dc2626;"></i>
+                    </div>
+
+                    <p class="mb-2"
+                       style="font-size: 14px; font-weight: 600;">
+                        ¿Deseas eliminar este site?
+                    </p>
+
+                    <p id="eliminarSiteMensaje"
+                       class="text-muted mb-0"
+                       style="font-size: 13px;">
+                        Esta acción eliminará el registro del site.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button"
+                        class="btn btn-light"
+                        data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+
+                <button type="button"
+                        class="btn btn-danger"
+                        id="btnConfirmarEliminarSite">
+                    <i class="bi bi-trash3"></i>
+                    Eliminar site
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- MODAL NUEVO / EDITAR TIPO DE ACTIVIDAD -->
+<div class="modal fade"
+     id="tipoActividadModal"
+     tabindex="-1"
+     aria-labelledby="tipoActividadModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <form id="tipoActividadForm" novalidate>
+
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title" id="tipoActividadModalLabel">
+                            Nuevo tipo de actividad
+                        </h5>
+                        <p>Completa los datos del tipo de actividad.</p>
+                    </div>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Cerrar"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="mb-3">
+                        <label for="nombreTipoActividad" class="form-label">
+                            Nombre
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="nombreTipoActividad"
+                               maxlength="150"
+                               placeholder="Ingresa el nombre del tipo"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="descripcionTipoActividad" class="form-label">
+                            Descripción
+                        </label>
+
+                        <textarea class="form-control"
+                                  id="descripcionTipoActividad"
+                                  rows="3"
+                                  placeholder="Ingresa una descripción (opcional)"></textarea>
+                    </div>
+
+                    <div class="mb-3"
+                         id="contenedorEstadoTipoActividad"
+                         style="display: none;">
+
+                        <label for="estadoTipoActividad" class="form-label">
+                            Estado
+                        </label>
+
+                        <select class="form-select" id="estadoTipoActividad">
+                            <option value="activo">Activo</option>
+                            <option value="inactivo">Inactivo</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-light"
+                            data-bs-dismiss="modal">
+                        Cancelar
+                    </button>
+
+                    <button type="submit"
+                            class="btn btn-primary"
+                            id="btnGuardarTipoActividad">
+                        <i class="bi bi-check-lg"></i>
+                        Guardar tipo
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- MODAL VER TIPO DE ACTIVIDAD -->
+<div class="modal fade"
+     id="verTipoActividadModal"
+     tabindex="-1"
+     aria-labelledby="verTipoActividadModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title" id="verTipoActividadModalLabel">
+                    Información del tipo de actividad
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div class="row g-3">
+
+                    <div class="col-md-8">
+
+                        <div class="client-detail">
+
+                            <span class="client-detail-label">
+                                Nombre del tipo de actividad
+                            </span>
+
+                            <strong
+                                id="verNombreTipoActividad"
+                                class="client-detail-value">
+                                -
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <div class="client-detail">
+
+                            <span class="client-detail-label">
+                                Estado
+                            </span>
+
+                            <strong
+                                id="verEstadoTipoActividad"
+                                class="client-detail-value">
+                                -
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <div class="client-detail">
+
+                            <span class="client-detail-label">
+                                Descripción
+                            </span>
+
+                            <span
+                                id="verDescripcionTipoActividad"
+                                class="client-detail-value">
+                                -
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-light"
+                        data-bs-dismiss="modal">
+                    Cerrar
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- MODAL ELIMINAR TIPO DE ACTIVIDAD -->
+<div class="modal fade"
+     id="eliminarTipoActividadModal"
+     tabindex="-1"
+     aria-labelledby="eliminarTipoActividadModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="eliminarTipoActividadModalLabel">
+                    Eliminar tipo de actividad
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="text-center">
+
+                    <div class="mb-3">
+                        <i class="bi bi-trash3"
+                           style="font-size: 32px; color: #dc2626;"></i>
+                    </div>
+
+                    <p class="mb-2"
+                       style="font-size: 14px; font-weight: 600;">
+                        ¿Deseas eliminar este tipo de actividad?
+                    </p>
+
+                    <p id="eliminarTipoActividadMensaje"
+                       class="text-muted mb-0"
+                       style="font-size: 13px;">
+                        Esta acción eliminará el registro.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-light"
+                        data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+
+                <button type="button"
+                        class="btn btn-danger"
+                        id="btnConfirmarEliminarTipoActividad">
+                    <i class="bi bi-trash3"></i>
+                    Eliminar tipo
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- MODAL NUEVO / EDITAR EQUIPO -->
+<div class="modal fade"
+     id="equipoModal"
+     tabindex="-1"
+     aria-labelledby="equipoModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <form id="equipoForm" novalidate>
+
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title" id="equipoModalLabel">
+                            Nuevo equipo
+                        </h5>
+                        <p>Completa los datos del equipo.</p>
+                    </div>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Cerrar"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="mb-3">
+                        <label for="nombreEquipo" class="form-label">
+                            Nombre del equipo
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="nombreEquipo"
+                               maxlength="150"
+                               placeholder="Ingresa el nombre del equipo"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="partNumberEquipo" class="form-label">
+                            Part Number
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="partNumberEquipo"
+                               maxlength="100"
+                               placeholder="Ingresa el Part Number"
+                               required>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input"
+                               type="checkbox"
+                               id="tieneSerialEquipo">
+
+                        <label class="form-check-label"
+                               for="tieneSerialEquipo">
+                            El equipo tiene número de serie
+                        </label>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button"
+                            class="btn btn-light"
+                            data-bs-dismiss="modal">
+                        Cancelar
+                    </button>
+
+                    <button type="submit"
+                            class="btn btn-primary"
+                            id="btnGuardarEquipo">
+                        <i class="bi bi-check-lg"></i>
+                        Guardar equipo
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- MODAL ELIMINAR EQUIPO -->
+<div class="modal fade"
+     id="eliminarEquipoModal"
+     tabindex="-1"
+     aria-labelledby="eliminarEquipoModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <h5 class="modal-title" id="eliminarEquipoModalLabel">
+                        Eliminar equipo
+                    </h5>
+                    <p>Confirma la eliminación del registro seleccionado.</p>
+                </div>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="delete-confirmation">
+
+                    <div class="delete-confirmation-icon">
+                        <i class="bi bi-exclamation-triangle"
+                           aria-hidden="true"></i>
+                    </div>
+
+                    <div>
+                        <strong id="eliminarEquipoMensaje">
+                            ¿Eliminar equipo?
+                        </strong>
+
+                        <p>
+                            Esta acción eliminará el registro del catálogo
+                            de equipos. Verifica que sea el equipo correcto
+                            antes de continuar.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button"
+                        class="btn btn-light"
+                        data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+
+                <button type="button"
+                        class="btn btn-danger"
+                        id="btnConfirmarEliminarEquipo">
+                    <i class="bi bi-trash"></i>
+                    Eliminar equipo
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- MODAL NUEVO / EDITAR MATERIAL -->
+<div class="modal fade"
+     id="materialModal"
+     tabindex="-1"
+     aria-labelledby="materialModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <form id="materialForm" novalidate>
+
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title" id="materialModalLabel">
+                            Nuevo material
+                        </h5>
+                        <p>Completa los datos del material.</p>
+                    </div>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Cerrar"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="mb-3">
+                        <label for="nombreMaterial" class="form-label">
+                            Nombre del material
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="nombreMaterial"
+                               maxlength="150"
+                               placeholder="Ej. Patch cord de fibra óptica"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="tipoEspecificacionMaterial"
+                               class="form-label">
+                            Tipo / especificación
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="tipoEspecificacionMaterial"
+                               maxlength="200"
+                               placeholder="Ej. LC/UPC - SC/APC, Simplex"
+                               required>
+
+                        <small class="text-muted">
+                            Indica la variante o característica técnica
+                            del material.
+                        </small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="unidadMedidaMaterial"
+                               class="form-label">
+                            Unidad de medida
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="unidadMedidaMaterial"
+                               maxlength="50"
+                               list="unidadesMedidaSugeridas"
+                               placeholder="Ej. Metros, Unidades, Rollos"
+                               required>
+
+                        <datalist id="unidadesMedidaSugeridas">
+                            <option value="Metros">
+                            <option value="Unidades">
+                            <option value="Rollos">
+                            <option value="Cajas">
+                            <option value="Kits">
+                            <option value="Paquetes">
+                        </datalist>
+
+                        <small class="text-muted">
+                            Puedes seleccionar una unidad sugerida
+                            o ingresar otra.
+                        </small>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button"
+                            class="btn btn-light"
+                            data-bs-dismiss="modal">
+                        Cancelar
+                    </button>
+
+                    <button type="submit"
+                            class="btn btn-primary"
+                            id="btnGuardarMaterial">
+                        <i class="bi bi-check-lg"></i>
+                        Guardar material
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- MODAL ELIMINAR MATERIAL -->
+<div class="modal fade"
+     id="eliminarMaterialModal"
+     tabindex="-1"
+     aria-labelledby="eliminarMaterialModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <h5 class="modal-title" id="eliminarMaterialModalLabel">
+                        Eliminar material
+                    </h5>
+                    <p>Confirma la eliminación del registro seleccionado.</p>
+                </div>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="delete-confirmation">
+
+                    <div class="delete-confirmation-icon">
+                        <i class="bi bi-exclamation-triangle"
+                           aria-hidden="true"></i>
+                    </div>
+
+                    <div>
+                        <strong id="eliminarMaterialMensaje">
+                            ¿Eliminar material?
+                        </strong>
+
+                        <p>
+                            Esta acción eliminará el registro del catálogo
+                            de materiales. Verifica que sea el material
+                            correcto antes de continuar.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button"
+                        class="btn btn-light"
+                        data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+
+                <button type="button"
+                        class="btn btn-danger"
+                        id="btnConfirmarEliminarMaterial">
+                    <i class="bi bi-trash"></i>
+                    Eliminar material
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="../../shared/js/campos-obligatorios.js"></script>
+<script src="../../shared/js/notificaciones.js"></script>
+<script src="../../shared/js/activities-api.js"></script>
+
+<script src="../../shared/js/skeleton.js"></script>
+
+<script src="js/catalogos.js"></script>
+<script src="js/personal.js"></script>
+<script src="js/clientes.js"></script>
+<script src="js/proyectos.js"></script>
+<script src="js/sites.js"></script>
+<script src="js/tipos-actividades.js"></script>
+<script src="js/equipos.js"></script>
+<script src="js/materiales.js"></script>
+<script src="../../shared/js/sidebar.js"></script>
+
+</body>
+</html>

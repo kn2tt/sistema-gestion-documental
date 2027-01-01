@@ -3,11 +3,18 @@
 
     const logoutButton = document.getElementById("logoutButton");
 
-    if (!logoutButton) return;
+    if (
+        !logoutButton ||
+        window.__centroNotificacionesInicializado
+    ) {
+        return;
+    }
+
+    window.__centroNotificacionesInicializado = true;
 
     const API_URL = (
         logoutButton.dataset.apiUrl ||
-        "https://sistema-gestion-documental-dtnr.onrender.com"
+        "http://127.0.0.1:8000"
     ).replace(/\/$/, "");
 
     const rutaActual = window.location.pathname;
@@ -18,13 +25,27 @@
             ? "documentador"
             : "tecnico";
 
+    const coincidenciaRol = rutaActual.match(
+        /\/(administrador|tecnico|documentador)\//
+    );
+
+    const baseRol = coincidenciaRol
+        ? rutaActual.substring(
+            0,
+            coincidenciaRol.index + coincidenciaRol[0].length
+        )
+        : "";
+
     // =========================================
     // CARGAR ESTILOS
     // =========================================
 
     const enlaceCSS = document.createElement("link");
     enlaceCSS.rel = "stylesheet";
-    enlaceCSS.href = "../shared/css/centro-notificaciones.css";
+    enlaceCSS.href = new URL(
+        "../css/centro-notificaciones.css",
+        document.currentScript.src
+    ).href;
 
     document.head.appendChild(enlaceCSS);
 
@@ -183,52 +204,97 @@
         );
     }
 
+
     function formatearFecha(fecha) {
         if (!fecha) return "";
 
-        const valor = new Date(fecha);
+        // El backend almacena las fechas sin zona horaria,
+        // pero sus valores representan UTC.
+        let fechaUTC = String(fecha).trim();
+
+        const tieneZonaHoraria = /(?:Z|[+-]\d{2}:\d{2})$/i.test(fechaUTC);
+
+        if (!tieneZonaHoraria) {
+            fechaUTC += "Z";
+        }
+
+        const valor = new Date(fechaUTC);
 
         if (Number.isNaN(valor.getTime())) {
             return "";
         }
 
         return valor.toLocaleString("es-PE", {
+            timeZone: "America/Lima",
             day: "2-digit",
             month: "short",
             year: "numeric",
             hour: "2-digit",
-            minute: "2-digit"
+            minute: "2-digit",
+            hour12: true
         });
     }
+
 
     function obtenerDestino(notificacion) {
         const id = notificacion.entidad_id;
 
-        if (!id || notificacion.entidad_tipo !== "asignacion") {
-            if (rol === "administrador") {
-                return "dashboard.html";
-            }
+        // =========================================
+        // REGISTRO DE ACTIVIDADES
+        // =========================================
 
-            return "asignaciones.html";
+        if (
+            id &&
+            notificacion.entidad_tipo === "actividad"
+        ) {
+            return (
+                `${baseRol}actividades/detalle.html` +
+                `?id=${encodeURIComponent(id)}`
+            );
+        }
+
+        // =========================================
+        // NOTIFICACIONES GENERALES
+        // =========================================
+
+        if (
+            !id ||
+            notificacion.entidad_tipo !== "asignacion"
+        ) {
+            return rol === "administrador"
+                ? `${baseRol}dashboard.html`
+                : `${baseRol}asignaciones.html`;
         }
 
         const parametro = `?id=${encodeURIComponent(id)}`;
+
+        // =========================================
+        // CHECKLIST
+        // =========================================
 
         if (
             rol === "administrador" &&
             notificacion.tipo === "checklist_enviado"
         ) {
-            return `detalle-evidencias.html${parametro}`;
+            return `${baseRol}detalle-evidencias.html${parametro}`;
         }
+
+        // =========================================
+        // DOCUMENTOS
+        // =========================================
 
         if (
             rol === "administrador" &&
             notificacion.tipo === "documento_cargado"
         ) {
-            return `detalle-documentos.html${parametro}`;
+            return `${baseRol}detalle-documentos.html${parametro}`;
         }
 
-        return `detalle-asignacion.html${parametro}`;
+        // =========================================
+        // ASIGNACIONES
+        // =========================================
+
+        return `${baseRol}detalle-asignacion.html${parametro}`;
     }
 
     async function solicitar(url, opciones = {}) {
@@ -552,7 +618,29 @@
             item.fecha_creacion
         );
 
-        contenido.append(titulo, mensaje, fecha);
+        contenido.appendChild(titulo);
+
+        if (item.normalizacion_pendiente) {
+            const advertencia = document.createElement("span");
+
+            advertencia.className = "notification-normalization-warning";
+
+            advertencia.innerHTML = `
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                        d="M10.35 3.85a1.9 1.9 0 0 1 3.3 0l7.1 12.3a1.9 1.9 0 0 1-1.65 2.85H4.9a1.9 1.9 0 0 1-1.65-2.85z"
+                    />
+                    <path d="M12 8v4.8"/>
+                    <circle cx="12" cy="16.1" r=".75"/>
+                </svg>
+
+                <span>Requiere normalización</span>
+            `;
+
+            contenido.appendChild(advertencia);
+        }
+
+        contenido.append(mensaje, fecha);
 
         const indicador = document.createElement("span");
         indicador.className = "notification-center-unread-dot";
@@ -570,9 +658,7 @@
         );
 
         boton.addEventListener("click", async function () {
-            if (
-                elemento.classList.contains("is-removing")
-            ) {
+            if (elemento.classList.contains("is-removing")) {
                 return;
             }
 
@@ -585,14 +671,45 @@
                         }
                     );
                 }
+
+                // El administrador no debe abrir actividades
+                // que ya fueron observadas y devueltas al técnico.
+                if (
+                    rol === "administrador" &&
+                    item.entidad_tipo === "actividad" &&
+                    item.entidad_id
+                ) {
+                    const registro = await solicitar(
+                        `/actividades/registros/admin/${encodeURIComponent(item.entidad_id)}`
+                    );
+
+                    if (!registro) {
+                        return;
+                    }
+
+                    if (registro.estado === "observado") {
+                        window.mostrarNotificacion(
+                            "Esta actividad fue observada y devuelta al técnico para su corrección. Ya no se encuentra pendiente de revisión.",
+                            "warning"
+                        );
+
+                        return;
+                    }
+                }
+
+                window.location.href = obtenerDestino(item);
+
             } catch (error) {
                 console.error(
-                    "No se pudo marcar la notificación como leída:",
+                    "No se pudo validar el destino de la notificación:",
                     error
                 );
-            }
 
-            window.location.href = obtenerDestino(item);
+                window.mostrarNotificacion(
+                    error.message || "No se pudo verificar el estado de la actividad.",
+                    "error"
+                );
+            }
         });
 
         elemento.append(

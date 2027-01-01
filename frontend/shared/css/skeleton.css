@@ -1,81 +1,344 @@
-
-/* =========================================
+/* =========================================================
    SKELETON LOADING - SISTEMA COMPARTIDO
-   ========================================= */
+   Base visual para todos los módulos y componentes.
+   ========================================================= */
+
+:root {
+    --skeleton-base: #e9edf2;
+    --skeleton-highlight: #f8fafc;
+    --skeleton-radius: 5px;
+    --skeleton-duration: 1.4s;
+}
+
+:root[data-theme="claro"] {
+    --skeleton-base: #e9edf2;
+    --skeleton-highlight: #f8fafc;
+}
+
+:root[data-theme="oscuro"] {
+    --skeleton-base: #263449;
+    --skeleton-highlight: #334155;
+}
+
+/* =========================================================
+   SUPERFICIES ANIMADAS
+   ========================================================= */
 
 .skeleton-value,
 .skeleton-line-text,
 .skeleton-cell,
 .skeleton-block,
-.skeleton-circle {
-    background: linear-gradient(
+.skeleton-circle,
+.skeleton-line,
+.skeleton-placeholder,
+.skeleton-icon,
+.skeleton-short,
+.skeleton-title,
+.skeleton-medium,
+.skeleton-status,
+.skeleton-label,
+.skeleton-file,
+.skeleton-footer-text,
+.skeleton-button,
+.skeleton-code,
+.skeleton-subtitle,
+.skeleton-person-name,
+.skeleton-avatar,
+.skeleton-progress-text,
+.skeleton-progress-bar,
+.skeleton-caption,
+.skeleton-details-toggle,
+.document-client-skeleton-icon,
+.document-client-skeleton-line {
+    background-color: var(--skeleton-base) !important;
+    background-image: linear-gradient(
         100deg,
-        #e9edf2 25%,
-        #dfe4ea 45%,
-        #e9edf2 65%
-    );
-    background-size: 200% 100%;
-    animation: skeleton-shimmer 1.4s ease-in-out infinite;
+        var(--skeleton-base) 25%,
+        var(--skeleton-highlight) 45%,
+        var(--skeleton-base) 65%
+    ) !important;
+    background-size: 200% 100% !important;
+    animation: skeleton-shimmer var(--skeleton-duration) ease-in-out infinite !important;
 }
 
-/* Valores numéricos */
+/* =========================================================
+   VALORES
+   ========================================================= */
 
 .skeleton-value {
     display: block;
     width: 48px;
     height: 25px;
-    border-radius: 5px;
+    border-radius: var(--skeleton-radius);
     color: transparent !important;
 }
-
-/* Textos */
 
 .skeleton-line-text {
     display: inline-block;
     min-width: 175px;
     min-height: 15px;
-    border-radius: 5px;
+    border-radius: var(--skeleton-radius);
     color: transparent !important;
 }
 
-/* Celdas de tablas */
+/* =========================================================
+   TABLAS
+   ========================================================= */
 
 .skeleton-cell {
     position: relative;
+    display: block;
     overflow: hidden;
     width: 85%;
-    height: 15px;
     min-width: 55px;
-    border-radius: 5px;
+    height: 15px;
+    border-radius: var(--skeleton-radius);
 }
 
-/* Bloques genéricos */
+/* Evita la segunda animación que tenía Asignaciones. */
 
-.skeleton-block {
-    display: block;
-    width: 100%;
-    min-height: 16px;
-    border-radius: 5px;
+.skeleton-cell::after {
+    content: none !important;
+    animation: none !important;
 }
-
-/* Elementos circulares: avatares e iconos */
-
-.skeleton-circle {
-    display: inline-block;
-    width: 40px;
-    height: 40px;
-    flex-shrink: 0;
-    border-radius: 50%;
-}
-
-/* Filas de tablas */
 
 .skeleton-row td {
     padding-top: 14px;
     padding-bottom: 14px;
 }
 
-/* Animación */
+/* =========================================================
+   BLOQUES
+   ========================================================= */
+
+.skeleton-block,
+.skeleton-placeholder {
+    display: block;
+    width: 100%;
+    min-height: 16px;
+    border-radius: var(--skeleton-radius);
+}
+
+.skeleton-line {
+    display: block;
+    width: 100%;
+    height: 14px;
+    border-radius: var(--skeleton-radius);
+}
+
+/* =========================================================
+   AVATARES E ICONOS
+   ========================================================= */
+
+.skeleton-circle {
+    display: inline-block;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+/* =========================================================
+   INDICADORES Y TARJETAS DE RESUMEN
+   ========================================================= */
+
+.stat-card.is-loading .stat-icon,
+.stat-card.is-loading .stat-value,
+.stat-card.is-loading .stat-footer span,
+.summary-card.is-loading .summary-icon,
+.summary-card.is-loading strong,
+.assignment-client-card.is-loading .assignment-client-icon,
+.assignment-client-card.is-loading .assignment-client-info h2,
+.assignment-client-card.is-loading .assignment-client-info p,
+.document-client-card.is-loading .document-client-icon,
+.document-client-card.is-loading .document-client-info h2,
+.document-client-card.is-loading .document-client-info p,
+.evidence-client-card.is-loading .evidence-client-icon,
+.evidence-client-card.is-loading .evidence-client-info h2,
+.evidence-client-card.is-loading .evidence-client-info p {
+    background-color: var(--skeleton-base) !important;
+    background-image: linear-gradient(
+        100deg,
+        var(--skeleton-base) 25%,
+        var(--skeleton-highlight) 45%,
+        var(--skeleton-base) 65%
+    ) !important;
+    background-size: 200% 100% !important;
+    animation: skeleton-shimmer var(--skeleton-duration) ease-in-out infinite !important;
+    color: transparent !important;
+}
+
+.stat-card.is-loading .stat-value {
+    display: block;
+    border-radius: var(--skeleton-radius);
+}
+
+.stat-card.is-loading .stat-footer span {
+    border-radius: 4px;
+}
+
+.summary-card.is-loading strong {
+    border-radius: var(--skeleton-radius);
+}
+
+.assignment-client-card.is-loading .assignment-client-info h2,
+.document-client-card.is-loading .document-client-info h2,
+.evidence-client-card.is-loading .evidence-client-info h2 {
+    border-radius: var(--skeleton-radius);
+}
+
+/* =========================================================
+   DETALLES DE ACTIVIDADES
+   ========================================================= */
+
+.activities-detail-skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.activities-skeleton-fields {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.activities-skeleton-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.activities-skeleton-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 18px;
+    border-top: 1px solid var(--skeleton-base);
+}
+
+.activities-skeleton-history {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.activities-skeleton-history-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.activities-skeleton-history-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 9px;
+}
+
+/* =========================================================
+   CATÁLOGOS DE ACTIVIDADES
+   ========================================================= */
+
+.skeleton-catalog-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    min-width: 0;
+    min-height: 115px;
+    padding: 18px;
+    border: 1px solid var(--skeleton-base);
+    border-radius: 12px;
+    pointer-events: none;
+}
+
+.skeleton-catalog-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.skeleton-catalog-content .skeleton-block:nth-child(1) {
+    width: 70%;
+    height: 14px;
+}
+
+.skeleton-catalog-content .skeleton-block:nth-child(2) {
+    width: 48%;
+    height: 11px;
+}
+
+.skeleton-catalog-content .skeleton-block:nth-child(3) {
+    width: 90%;
+    height: 11px;
+}
+
+/* =========================================================
+   INDICADORES: GRÁFICOS
+   ========================================================= */
+
+.chart-container.is-loading canvas {
+    visibility: hidden;
+}
+
+.chart-container.is-loading::after {
+    content: "";
+    position: absolute;
+    background-image: linear-gradient(
+        100deg,
+        var(--skeleton-base) 25%,
+        var(--skeleton-highlight) 45%,
+        var(--skeleton-base) 65%
+    );
+    background-size: 200% 100%;
+    animation: skeleton-shimmer var(--skeleton-duration) ease-in-out infinite;
+}
+
+/* Gráfico circular */
+
+.chart-doughnut.is-loading::after {
+    width: 145px;
+    height: 145px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    -webkit-mask: radial-gradient(transparent 53%, #000 55%);
+    mask: radial-gradient(transparent 53%, #000 55%);
+}
+
+/* Gráfico de barras */
+
+.chart-bar.is-loading::after {
+    inset: 18px 12px 10px;
+    border-radius: 7px;
+    background-image:
+        linear-gradient(to top, var(--skeleton-base) 0 55%, transparent 55%),
+        linear-gradient(to top, var(--skeleton-base) 0 80%, transparent 80%),
+        linear-gradient(to top, var(--skeleton-base) 0 40%, transparent 40%),
+        linear-gradient(to top, var(--skeleton-base) 0 68%, transparent 68%),
+        linear-gradient(
+            100deg,
+            var(--skeleton-base) 25%,
+            var(--skeleton-highlight) 45%,
+            var(--skeleton-base) 65%
+        );
+    background-size:
+        12% 100%,
+        12% 100%,
+        12% 100%,
+        12% 100%,
+        200% 100%;
+    background-repeat: no-repeat;
+    background-position: 5% bottom, 30% bottom, 55% bottom, 80% bottom, 0 0;
+}
+
+/* =========================================================
+   ANIMACIÓN ÚNICA
+   ========================================================= */
 
 @keyframes skeleton-shimmer {
     0% {
@@ -87,14 +350,266 @@
     }
 }
 
-/* Accesibilidad */
+/* =========================================================
+   ACCESIBILIDAD
+   ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
     .skeleton-value,
     .skeleton-line-text,
     .skeleton-cell,
     .skeleton-block,
-    .skeleton-circle {
-        animation: none;
+    .skeleton-circle,
+    .skeleton-line,
+    .skeleton-placeholder,
+    .skeleton-icon,
+    .skeleton-short,
+    .skeleton-title,
+    .skeleton-medium,
+    .skeleton-status,
+    .skeleton-label,
+    .skeleton-file,
+    .skeleton-footer-text,
+    .skeleton-button,
+    .skeleton-code,
+    .skeleton-subtitle,
+    .skeleton-person-name,
+    .skeleton-avatar,
+    .skeleton-progress-text,
+    .skeleton-progress-bar,
+    .skeleton-caption,
+    .skeleton-details-toggle,
+    .document-client-skeleton-icon,
+    .document-client-skeleton-line,
+    .stat-card.is-loading .stat-icon,
+    .stat-card.is-loading .stat-value,
+    .stat-card.is-loading .stat-footer span,
+    .summary-card.is-loading .summary-icon,
+    .summary-card.is-loading strong,
+    .assignment-client-card.is-loading .assignment-client-icon,
+    .assignment-client-card.is-loading .assignment-client-info h2,
+    .assignment-client-card.is-loading .assignment-client-info p,
+    .document-client-card.is-loading .document-client-icon,
+    .document-client-card.is-loading .document-client-info h2,
+    .document-client-card.is-loading .document-client-info p,
+    .evidence-client-card.is-loading .evidence-client-icon,
+    .evidence-client-card.is-loading .evidence-client-info h2,
+    .evidence-client-card.is-loading .evidence-client-info p,
+    .chart-container.is-loading::after {
+        animation: none !important;
+    }
+}
+
+@media (max-width: 700px) {
+    .activities-skeleton-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .activities-skeleton-fields {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.indicator-skeleton-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 11px 3px;
+    border-bottom: 1px solid var(--skeleton-base);
+}
+
+.indicator-skeleton-row .skeleton-line {
+    width: 60%;
+    height: 12px;
+}
+
+.indicator-skeleton-row .skeleton-value {
+    width: 35px;
+    height: 16px;
+}
+
+.indicator-skeleton-alert {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--skeleton-base);
+}
+
+.indicator-skeleton-alert .skeleton-circle {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+}
+
+.indicator-skeleton-alert .activities-skeleton-history-content {
+    flex: 1;
+}
+
+
+/* =========================================================
+   SKELETONS CON ESTRUCTURA DE COMPONENTES REALES
+   ========================================================= */
+
+/* Animación compartida para los nuevos componentes */
+
+.skeleton-shape {
+    display: block;
+    flex-shrink: 0;
+    background-color: var(--skeleton-base) !important;
+    background-image: linear-gradient(
+        100deg,
+        var(--skeleton-base) 25%,
+        var(--skeleton-highlight) 45%,
+        var(--skeleton-base) 65%
+    ) !important;
+    background-size: 200% 100% !important;
+    animation: skeleton-shimmer
+        var(--skeleton-duration)
+        ease-in-out infinite !important;
+    border-radius: var(--skeleton-radius);
+    pointer-events: none;
+}
+
+/* =========================================================
+   CLIENTES: ENTITY CARD
+   ========================================================= */
+
+#panel-clientes .entity-card .skeleton-icon-square {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border-radius: 9px;
+}
+
+#panel-clientes .entity-card-content .skeleton-text-title {
+    width: 65%;
+    height: 13px;
+    margin-bottom: 8px;
+}
+
+#panel-clientes .entity-card-content .skeleton-text {
+    width: 75%;
+    height: 10px;
+    margin-bottom: 6px;
+}
+
+#panel-clientes .entity-card-content .skeleton-text-short {
+    width: 38%;
+    height: 10px;
+}
+
+#panel-clientes .skeleton-action {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+}
+
+/* =========================================================
+   TIPOS DE ACTIVIDADES: INSTALLATION CARD
+   ========================================================= */
+
+#panel-tipos-actividades .installation-card {
+    min-height: 115px;
+}
+
+#panel-tipos-actividades .skeleton-icon-square {
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+}
+
+#panel-tipos-actividades .skeleton-text-title {
+    width: 65%;
+    height: 13px;
+    margin-bottom: 8px;
+}
+
+#panel-tipos-actividades .skeleton-text {
+    width: 85%;
+    height: 10px;
+    margin-bottom: 6px;
+}
+
+#panel-tipos-actividades .skeleton-text-short {
+    width: 38%;
+    height: 10px;
+}
+
+#panel-tipos-actividades .skeleton-action {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+}
+
+/* =========================================================
+   PROYECTOS Y SITES: TARJETA AGRUPADA
+   ========================================================= */
+
+.client-project-card .skeleton-client-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+}
+
+.client-project-card .skeleton-project-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.client-project-card .skeleton-text-title {
+    width: 145px;
+    max-width: 100%;
+    height: 13px;
+    margin-bottom: 7px;
+}
+
+.client-project-card .skeleton-text {
+    width: 105px;
+    max-width: 85%;
+    height: 10px;
+}
+
+.client-project-card .skeleton-status {
+    width: 45px;
+    height: 12px;
+    border-radius: 5px;
+}
+
+.client-project-card .skeleton-action {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+}
+
+.client-project-card .skeleton-action-button {
+    width: 78px;
+    height: 29px;
+    border-radius: 6px;
+}
+
+/* Elementos internos */
+
+.client-project-card .skeleton-project-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+}
+
+.client-project-card .project-item-header {
+    min-height: 62px;
+}
+
+/* =========================================================
+   ACCESIBILIDAD
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton-shape {
+        animation: none !important;
     }
 }

@@ -686,3 +686,218 @@
 .btn-observe-document:hover {
     background: #bb2d3b;
 }
+
+/* =========================================
+   SKELETON DE DETALLE DOCUMENTAL
+   ========================================= */
+
+.document-detail-skeleton {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 115px;
+    padding: 22px;
+}
+
+.document-skeleton-icon {
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    border-radius: 10px;
+}
+
+.document-skeleton-information {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.document-skeleton-title {
+    width: 45%;
+    height: 13px;
+    border-radius: 4px;
+}
+
+.document-skeleton-description {
+    width: 65%;
+    height: 10px;
+    border-radius: 4px;
+}
+
+.document-skeleton-button {
+    width: 145px;
+    height: 36px;
+    border-radius: 7px;
+}
+
+.checklist-detail-skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px 23px;
+}
+
+.checklist-skeleton-heading {
+    width: 35%;
+    height: 13px;
+    border-radius: 4px;
+    margin-bottom: 3px;
+}
+
+.checklist-skeleton-row {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 0;
+    border-top: 1px solid #f0f2f5;
+}
+
+.checklist-skeleton-icon {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    border-radius: 9px;
+}
+
+.checklist-skeleton-lines {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.checklist-skeleton-lines .skeleton-placeholder {
+    width: 75%;
+    height: 11px;
+    border-radius: 4px;
+}
+
+.checklist-skeleton-lines .skeleton-placeholder:last-child {
+    width: 45%;
+    height: 9px;
+}
+
+.checklist-skeleton-status {
+    width: 75px;
+    height: 23px;
+    border-radius: 15px;
+}
+
+@media (max-width: 600px) {
+    .document-detail-skeleton {
+        flex-wrap: wrap;
+    }
+
+    .document-skeleton-button {
+        margin-left: 60px;
+    }
+
+    .checklist-skeleton-status {
+        display: none;
+    }
+}
+
+/* =====================================================
+   CORRECCIÓN DE VISIBILIDAD DE LOS SKELETONS
+   ===================================================== */
+
+.document-loading[hidden],
+.checklist-loading[hidden] {
+    display: none !important;
+}
+
+/* =========================================
+   SKELETONS: INFORMACIÓN DE ASIGNACIÓN
+   ========================================= */
+
+.info-card-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.info-card.is-loading .info-card-value {
+    display: none;
+}
+
+.info-skeleton-line {
+    display: none;
+    width: 78%;
+    height: 13px;
+    border-radius: 5px;
+    background: var(--skeleton-base);
+    background-image: linear-gradient(
+        100deg,
+        var(--skeleton-base) 25%,
+        var(--skeleton-highlight) 45%,
+        var(--skeleton-base) 65%
+    );
+    background-size: 200% 100%;
+    animation: skeleton-shimmer var(--skeleton-duration) ease-in-out infinite;
+}
+
+.info-card.is-loading .info-skeleton-line {
+    display: block;
+}
+
+.info-card:nth-child(2).is-loading .info-skeleton-line {
+    width: 62%;
+}
+
+.info-card:nth-child(3).is-loading .info-skeleton-line {
+    width: 88%;
+}
+
+.info-skeleton-technicians {
+    display: none;
+    flex-direction: column;
+    gap: 7px;
+    width: 100%;
+}
+
+.info-card.is-loading .info-skeleton-technicians {
+    display: flex;
+}
+
+.info-skeleton-technicians .info-skeleton-line {
+    width: 82%;
+    height: 10px;
+}
+
+.info-skeleton-technicians .info-skeleton-line:last-child {
+    width: 58%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .info-skeleton-line {
+        animation: none;
+    }
+}
+
+/* =========================================
+   SKELETONS: RESUMEN DEL CHECKLIST
+   ========================================= */
+
+.summary-card.is-loading-summary strong {
+    display: block;
+    width: 42px;
+    height: 21px;
+    border-radius: 5px;
+    color: transparent !important;
+    background-color: var(--skeleton-base) !important;
+    background-image: linear-gradient(
+        100deg,
+        var(--skeleton-base) 25%,
+        var(--skeleton-highlight) 45%,
+        var(--skeleton-base) 65%
+    ) !important;
+    background-size: 200% 100% !important;
+    animation: skeleton-shimmer var(--skeleton-duration) ease-in-out infinite !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .summary-card.is-loading-summary strong {
+        animation: none !important;
+    }
+}

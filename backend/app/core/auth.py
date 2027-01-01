@@ -92,3 +92,40 @@ def require_csrf(
         )
 
     return auth_session
+
+
+
+def require_csrf_for_unsafe(
+    request: Request,
+    auth_session: AuthenticatedSession = Depends(
+        get_authenticated_session
+    ),
+    csrf_token: str | None = Header(
+        default=None,
+        alias="X-CSRF-Token",
+    ),
+    db: Session = Depends(get_db),
+) -> AuthenticatedSession:
+
+    metodos_protegidos = {
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+    }
+
+    if request.method.upper() not in metodos_protegidos:
+        return auth_session
+
+    valid = AuthService(db).verify_csrf_token(
+        auth_session,
+        csrf_token,
+    )
+
+    if not valid:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Token CSRF inválido o ausente.",
+        )
+
+    return auth_session

@@ -4850,3 +4850,246 @@
         flex-direction: column;
     }
 }
+
+
+/* =========================================================
+   TEMA OSCURO - FORMULARIO DE PLANTILLAS CHECKLIST
+   Corregir superficies blancas de requerimientos e ítems.
+   ========================================================= */
+
+:root[data-theme="oscuro"] #manageChecklistTemplatesModal .checklist-template-body {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+}
+
+/* Superficie principal de cada requerimiento fotográfico */
+
+:root[data-theme="oscuro"] #manageChecklistTemplatesModal .checklist-template-requirement-group {
+    background: #172437 !important;
+    border: 1px solid #334155 !important;
+    border-radius: 12px !important;
+    color: #e2e8f0 !important;
+    box-shadow: none !important;
+}
+
+/* Encabezado del requerimiento */
+
+:root[data-theme="oscuro"] #manageChecklistTemplatesModal .checklist-template-requirement-header {
+    background: transparent !important;
+    border-bottom-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] #manageChecklistTemplatesModal .checklist-template-requirement-header h5 {
+    color: #f1f5f9 !important;
+    font-family: inherit !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+
+:root[data-theme="oscuro"] #manageChecklistTemplatesModal .checklist-template-requirement-header p {
+    color: #aebed0 !important;
+    font-family: inherit !important;
+    font-size: 12px !important;
+}
+
+/* Ítems específicos */
+
+:root[data-theme="oscuro"] #manageChecklistTemplatesModal .checklist-template-form-item {
+    background: #1e293b !important;
+    border: 1px solid #334155 !important;
+    border-radius: 10px !important;
+    color: #e2e8f0 !important;
+    box-shadow: none !important;
+}
+
+:root[data-theme="oscuro"] #manageChecklistTemplatesModal .checklist-template-form-item.is-collapsed {
+    background: #243247 !important;
+    border-color: #475569 !important;
+}
+
+/* Resumen del ítem */
+
+:root[data-theme="oscuro"] #manageChecklistTemplatesModal .checklist-template-item-summary {
+    background: transparent !important;
+}
+
+:root[data-theme="oscuro"] #manageChecklistTemplatesModal .checklist-template-item-summary-title {
+    color: #e2e8f0 !important;
+    font-family: inherit !important;
+    font-size: 13px !important;
+}
+
+/* Campos de edición */
+
+:root[data-theme="oscuro"] #manageChecklistTemplatesModal .checklist-template-item-fields {
+    background: transparent !important;
+    border-top-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] #manageChecklistTemplatesModal .checklist-template-form-item .form-label {
+    color: #cbd5e1 !important;
+    font-family: inherit !important;
+    font-size: 12px !important;
+}
+
+:root[data-theme="oscuro"] #manageChecklistTemplatesModal .checklist-template-form-item .form-control,
+:root[data-theme="oscuro"] #manageChecklistTemplatesModal .checklist-template-form-item .form-select {
+    background: #0f172a !important;
+    color: #e2e8f0 !important;
+    border-color: #475569 !important;
+    font-family: inherit !important;
+    font-size: 13px !important;
+}
+
+:root[data-theme="oscuro"] #manageChecklistTemplatesModal .checklist-template-form-item .form-control:focus,
+:root[data-theme="oscuro"] #manageChecklistTemplatesModal .checklist-template-form-item .form-select:focus {
+    background: #0f172a !important;
+    color: #f8fafc !important;
+    border-color: #60a5fa !important;
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.12) !important;
+}
+
+:root[data-theme="oscuro"] #manageChecklistTemplatesModal .checklist-template-form-item .form-check-label {
+    color: #cbd5e1 !important;
+    font-family: inherit !important;
+    font-size: 12px !important;
+}
+
+:root[data-theme="oscuro"] #manageChecklistTemplatesModal .checklist-template-form-item .form-check-input {
+    background-color: #0f172a;
+    border-color: #64748b;
+    accent-color: #60a5fa;
+}
+
+/* Botones de editar y quitar */
+
+:root[data-theme="oscuro"] #manageChecklistTemplatesModal .checklist-template-item-actions button {
+    font-family: inherit !important;
+}
+
+/* Mensaje cuando no existen requerimientos */
+
+:root[data-theme="oscuro"] #manageChecklistTemplatesModal .checklist-template-empty {
+    background: #172437 !important;
+    border-color: #475569 !important;
+    color: #aebed0 !important;
+    font-family: inherit !important;
+}
+
+/* =========================================
+   SKELETON INICIAL DE ASIGNACIÓN
+   ========================================= */
+
+.assignment-initial-skeleton {
+    padding: 4px 0 25px;
+}
+
+.assignment-initial-skeleton[hidden] {
+    display: none !important;
+}
+
+.assignment-skeleton-header {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.assignment-skeleton-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.assignment-skeleton-card,
+.assignment-skeleton-panel {
+    padding: 20px;
+    border: 1px solid #e8ebf1;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.assignment-skeleton-card {
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+}
+
+.assignment-skeleton-panels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.assignment-skeleton-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    min-height: 170px;
+}
+
+.assignment-initial-skeleton .skeleton-line {
+    display: block;
+    width: 100%;
+    height: 13px;
+    border-radius: 5px;
+    background: linear-gradient(
+        100deg,
+        #e9edf2 25%,
+        #dfe4ea 45%,
+        #e9edf2 65%
+    );
+    background-size: 200% 100%;
+    animation: assignment-skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+.assignment-initial-skeleton .skeleton-width-small {
+    width: 25%;
+}
+
+.assignment-initial-skeleton .skeleton-width-medium {
+    width: 60%;
+}
+
+.assignment-initial-skeleton .skeleton-width-large {
+    width: 85%;
+}
+
+@keyframes assignment-skeleton-shimmer {
+    0% {
+        background-position: 100% 0;
+    }
+
+    100% {
+        background-position: -100% 0;
+    }
+}
+
+@media (max-width: 900px) {
+    .assignment-skeleton-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .assignment-skeleton-grid,
+    .assignment-skeleton-panels {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================================
+   MOSTRAR ÚNICAMENTE EL SKELETON DURANTE LA CARGA
+   ===================================================== */
+
+.page-content.is-loading > :not(#assignmentInitialSkeleton) {
+    display: none !important;
+}
+
+.page-content.is-loading #assignmentInitialSkeleton {
+    display: block;
+}

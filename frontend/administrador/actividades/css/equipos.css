@@ -1,0 +1,281 @@
+/* =========================================================
+   REGISTRO DE ACTIVIDADES
+   CONFIGURACIÓN - EQUIPOS
+   ========================================================= */
+
+#panel-equipos .entity-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    overflow: visible;
+}
+
+#panel-equipos .installation-card {
+    position: relative;
+    min-width: 0;
+    overflow: visible;
+    background: #ffffff;
+}
+
+#panel-equipos .installation-card.menu-abierto {
+    z-index: 2001;
+}
+
+#panel-equipos .installation-card.menu-abierto .client-actions {
+    z-index: 2002;
+}
+
+#panel-equipos .equipo-serial-si {
+    margin-top: 4px;
+    color: #15803d;
+}
+
+#panel-equipos .equipo-serial-no {
+    margin-top: 4px;
+    color: #6b7280;
+}
+
+/* Menú de acciones */
+
+#panel-equipos .client-actions {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 auto;
+}
+
+#panel-equipos .client-actions-menu {
+    position: fixed !important;
+    z-index: 99999 !important;
+
+    display: none;
+    flex-direction: column;
+
+    width: 190px;
+    min-width: 190px;
+    max-width: calc(100vw - 20px);
+    max-height: calc(100vh - 20px);
+
+    padding: 6px;
+
+    background: #ffffff;
+    border: 1px solid #e7eaf0;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(23, 32, 51, 0.15);
+
+    overflow-y: auto;
+}
+
+#panel-equipos .client-actions-menu.show {
+    display: flex;
+}
+
+#panel-equipos .client-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 10px;
+
+    border: 0;
+    border-radius: 7px;
+
+    background: transparent;
+    color: #374151;
+
+    font-size: 12px;
+    font-weight: 500;
+    text-align: left;
+
+    cursor: pointer;
+}
+
+#panel-equipos .client-menu-item i {
+    width: 17px;
+    color: #6b7280;
+    font-size: 14px;
+    text-align: center;
+}
+
+#panel-equipos .client-menu-item:hover {
+    background: #f5f7fa;
+    color: #172033;
+}
+
+#panel-equipos .client-menu-item:hover i {
+    color: #2563eb;
+}
+
+#panel-equipos .client-menu-item:last-child {
+    color: #dc2626;
+}
+
+#panel-equipos .client-menu-item:last-child i {
+    color: #dc2626;
+}
+
+#panel-equipos .client-menu-item:last-child:hover {
+    background: #fef2f2;
+}
+
+/* Modal de consulta */
+
+#verEquipoModal .client-detail {
+    height: 100%;
+    padding: 13px 15px;
+
+    background: #f8fafc;
+    border: 1px solid #e7eaf0;
+    border-radius: 9px;
+}
+
+#verEquipoModal .client-detail-label {
+    display: block;
+    margin-bottom: 5px;
+
+    color: #6b7280;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+#verEquipoModal .client-detail-value {
+    display: block;
+
+    color: #172033;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+
+    #panel-equipos .entity-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #panel-equipos .personal-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+}
+
+/* =========================================================
+   REGISTRO DE ACTIVIDADES
+   CONFIGURACIÓN - EQUIPOS
+   ========================================================= */
+
+
+/* =========================================================
+   TABLA DE EQUIPOS
+   Reutiliza admin-table y table-user.
+   ========================================================= */
+
+.equipos-table {
+    min-width: 650px;
+}
+
+.equipos-table th:last-child,
+.equipos-table td:last-child {
+    width: 140px;
+}
+
+.equipos-table .table-user {
+    min-width: 190px;
+}
+
+.equipos-table .table-user strong {
+    color: #172033;
+}
+
+.equipos-table .table-user span {
+    color: #8a92a0;
+}
+
+
+/* =========================================================
+   ACCIONES
+   Reutiliza table-action de administración.css.
+   ========================================================= */
+
+.equipos-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+}
+
+.equipos-actions .table-action {
+    flex: 0 0 32px;
+}
+
+
+/* =========================================================
+   MODALES
+   Mismos tamaños que Personal.
+   ========================================================= */
+
+#equipoModal .modal-header p,
+#verEquipoModal .modal-header p,
+#eliminarEquipoModal .modal-header p {
+    margin: 5px 0 0;
+    color: #7a8291;
+    font-size: 12px;
+}
+
+#equipoModal .form-label,
+#verEquipoModal .form-label {
+    color: #374151;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#equipoModal .form-control {
+    font-size: 13px;
+}
+
+#equipoModal .form-check-label {
+    color: #374151;
+    font-size: 13px;
+}
+
+#verEquipoModal .equipo-detail-value {
+    color: #4b5563;
+    font-size: 13px;
+    padding: 9px 12px;
+    background: #f8f9fb;
+    border: 1px solid #e7eaf0;
+    border-radius: 7px;
+}
+
+
+/* =========================================================
+   PIE DE TABLA
+   ========================================================= */
+
+#panel-equipos .personal-card-footer {
+    padding: 13px 0 0;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    #panel-equipos .personal-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .equipos-table {
+        min-width: 650px;
+    }
+
+}

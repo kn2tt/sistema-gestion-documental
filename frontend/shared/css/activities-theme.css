@@ -1,0 +1,1130 @@
+/* =========================================================
+   REGISTRO DE ACTIVIDADES
+   TEMA OSCURO UNIFICADO
+   Se carga después de todas las hojas CSS de cada pantalla.
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. CAPAS Y MENÚS DE TRES PUNTOS
+   Se aplica a ambos temas para que ningún menú se superponga
+   a un modal de Bootstrap.
+   --------------------------------------------------------- */
+
+#panel-clientes .entity-card.menu-abierto,
+#panel-equipos .installation-card.menu-abierto,
+#panel-tipos-actividades .installation-card.menu-abierto {
+    z-index: auto !important;
+}
+
+#panel-clientes .client-actions,
+#panel-equipos .client-actions,
+#panel-tipos-actividades .client-actions {
+    z-index: auto !important;
+}
+
+#panel-clientes .client-actions-menu,
+#panel-equipos .client-actions-menu,
+#panel-tipos-actividades .client-actions-menu {
+    z-index: 1040 !important;
+}
+
+/* ---------------------------------------------------------
+   2. PALETA DEL TEMA OSCURO
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] {
+    color-scheme: dark;
+
+    --activity-bg: #0f172a;
+    --activity-surface: #1e293b;
+    --activity-surface-raised: #243247;
+    --activity-surface-soft: #172437;
+
+    --activity-border: #334155;
+    --activity-border-strong: #475569;
+
+    --activity-text: #e2e8f0;
+    --activity-text-strong: #f8fafc;
+    --activity-text-secondary: #b6c4d6;
+    --activity-text-muted: #94a3b8;
+
+    --activity-primary: #60a5fa;
+    --activity-primary-soft: #1e3a5f;
+
+    --activity-success-bg: #123b30;
+    --activity-success-text: #86efac;
+
+    --activity-warning-bg: #422b16;
+    --activity-warning-text: #fdba74;
+
+    --activity-danger-bg: #451f2a;
+    --activity-danger-text: #fda4af;
+}
+
+/* ---------------------------------------------------------
+   3. FONDO GENERAL Y ENCABEZADOS
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] body,
+:root[data-theme="oscuro"] .main-content {
+    background-color: var(--activity-bg) !important;
+    color: var(--activity-text) !important;
+}
+
+:root[data-theme="oscuro"] .admin-page,
+:root[data-theme="oscuro"] .assignments-page,
+:root[data-theme="oscuro"] .activities-page {
+    background-color: transparent !important;
+    color: var(--activity-text) !important;
+}
+
+:root[data-theme="oscuro"] .topbar {
+    background-color: var(--activity-surface) !important;
+    border-color: var(--activity-border) !important;
+    color: var(--activity-text) !important;
+}
+
+:root[data-theme="oscuro"] .breadcrumb-area,
+:root[data-theme="oscuro"] .breadcrumb-area strong,
+:root[data-theme="oscuro"] .breadcrumb-section,
+:root[data-theme="oscuro"] .topbar-user-info strong {
+    color: var(--activity-text) !important;
+}
+
+:root[data-theme="oscuro"] .breadcrumb-area i,
+:root[data-theme="oscuro"] .topbar-user-info span {
+    color: var(--activity-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .admin-page .page-header h1,
+:root[data-theme="oscuro"] .activities-page .page-header h1,
+:root[data-theme="oscuro"] .activities-page .page-header h2 {
+    color: var(--activity-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] .admin-page .page-header p,
+:root[data-theme="oscuro"] .activities-page .page-header p {
+    color: var(--activity-text-secondary) !important;
+}
+
+/* ---------------------------------------------------------
+   4. CONTENEDORES PRINCIPALES Y TARJETAS
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .configuration-card,
+:root[data-theme="oscuro"] .configuration-card-overflow,
+:root[data-theme="oscuro"] .admin-summary-card,
+:root[data-theme="oscuro"] .summary-card,
+:root[data-theme="oscuro"] .content-card,
+:root[data-theme="oscuro"] .entity-card,
+:root[data-theme="oscuro"] .installation-card,
+:root[data-theme="oscuro"] .client-project-card,
+:root[data-theme="oscuro"] .project-item,
+:root[data-theme="oscuro"] .site-item,
+:root[data-theme="oscuro"] .activities-form-card,
+:root[data-theme="oscuro"] .activities-detail-card,
+:root[data-theme="oscuro"] .activities-history-card,
+:root[data-theme="oscuro"] .activities-normalization-card,
+:root[data-theme="oscuro"] .assignment-view-card {
+    background-color: var(--activity-surface) !important;
+    color: var(--activity-text) !important;
+    border-color: var(--activity-border) !important;
+    box-shadow: none;
+}
+
+:root[data-theme="oscuro"] .configuration-header,
+:root[data-theme="oscuro"] .configuration-panel,
+:root[data-theme="oscuro"] .activities-detail-fields,
+:root[data-theme="oscuro"] .activities-detail-block {
+    background-color: var(--activity-surface) !important;
+    color: var(--activity-text) !important;
+    border-color: var(--activity-border) !important;
+}
+
+:root[data-theme="oscuro"] .configuration-header h2,
+:root[data-theme="oscuro"] .panel-toolbar h3,
+:root[data-theme="oscuro"] .activities-detail-header h2,
+:root[data-theme="oscuro"] .activities-detail-block h3 {
+    color: var(--activity-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] .configuration-header p,
+:root[data-theme="oscuro"] .panel-toolbar p,
+:root[data-theme="oscuro"] .activities-detail-header p {
+    color: var(--activity-text-secondary) !important;
+}
+
+/* ---------------------------------------------------------
+   5. NAVEGACIÓN DE CONFIGURACIÓN
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .configuration-tabs {
+    background-color: var(--activity-surface) !important;
+    border-color: var(--activity-border) !important;
+}
+
+:root[data-theme="oscuro"] .configuration-tab {
+    background-color: transparent !important;
+    color: var(--activity-text-secondary) !important;
+    border-bottom-color: transparent;
+}
+
+:root[data-theme="oscuro"] .configuration-tab:hover {
+    color: var(--activity-primary) !important;
+}
+
+:root[data-theme="oscuro"] .configuration-tab.active {
+    color: #93c5fd !important;
+    border-bottom-color: var(--activity-primary) !important;
+}
+
+/* ---------------------------------------------------------
+   6. RESÚMENES E ICONOS
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .admin-summary-card span,
+:root[data-theme="oscuro"] .summary-card span {
+    color: var(--activity-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .admin-summary-card strong,
+:root[data-theme="oscuro"] .summary-card strong {
+    color: var(--activity-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] .admin-summary-icon.users,
+:root[data-theme="oscuro"] .admin-summary-icon.clients,
+:root[data-theme="oscuro"] .admin-summary-icon.documents,
+:root[data-theme="oscuro"] .admin-summary-icon.requirements {
+    background-color: var(--activity-primary-soft) !important;
+    color: #93c5fd !important;
+}
+
+/* ---------------------------------------------------------
+   7. PERSONAL, CLIENTES, EQUIPOS Y TIPOS DE ACTIVIDAD
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .entity-card,
+:root[data-theme="oscuro"] .installation-card {
+    border: 1px solid var(--activity-border) !important;
+}
+
+:root[data-theme="oscuro"] .entity-card-icon,
+:root[data-theme="oscuro"] .installation-icon {
+    background-color: var(--activity-primary-soft) !important;
+    color: #93c5fd !important;
+}
+
+:root[data-theme="oscuro"] .entity-card-content strong,
+:root[data-theme="oscuro"] .installation-card strong,
+:root[data-theme="oscuro"] .table-user strong {
+    color: var(--activity-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] .entity-card-content span,
+:root[data-theme="oscuro"] .entity-card-content small,
+:root[data-theme="oscuro"] .installation-card span,
+:root[data-theme="oscuro"] .installation-count small,
+:root[data-theme="oscuro"] .table-user span,
+:root[data-theme="oscuro"] .personal-card-footer {
+    color: var(--activity-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .equipo-serial-no {
+    color: var(--activity-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .equipo-serial-si,
+:root[data-theme="oscuro"] .client-status-active,
+:root[data-theme="oscuro"] .tipo-actividad-status-active {
+    color: #86efac !important;
+}
+
+:root[data-theme="oscuro"] .client-status-inactive,
+:root[data-theme="oscuro"] .tipo-actividad-status-inactive {
+    color: #fda4af !important;
+}
+
+/* ---------------------------------------------------------
+   8. PROYECTOS, SITES Y SUBPROYECTOS
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .client-project-header,
+:root[data-theme="oscuro"] .project-item-header,
+:root[data-theme="oscuro"] .site-header,
+:root[data-theme="oscuro"] .subproject-item {
+    background-color: var(--activity-surface) !important;
+    color: var(--activity-text) !important;
+    border-color: var(--activity-border) !important;
+}
+
+:root[data-theme="oscuro"] .client-project-main strong,
+:root[data-theme="oscuro"] .project-item-main strong,
+:root[data-theme="oscuro"] .site-main-info strong {
+    color: var(--activity-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] .client-project-main span,
+:root[data-theme="oscuro"] .project-item-main span,
+:root[data-theme="oscuro"] .site-main-info span,
+:root[data-theme="oscuro"] .site-counter {
+    color: var(--activity-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .client-project-body {
+    background-color: var(--activity-surface-soft) !important;
+    border-color: var(--activity-border) !important;
+}
+
+:root[data-theme="oscuro"] .project-item,
+:root[data-theme="oscuro"] .site-item {
+    background-color: var(--activity-surface-raised) !important;
+    border-color: var(--activity-border) !important;
+}
+
+:root[data-theme="oscuro"] .project-item-icon,
+:root[data-theme="oscuro"] .site-icon {
+    background-color: #334155 !important;
+    color: #cbd5e1 !important;
+}
+
+/* ---------------------------------------------------------
+   9. BUSCADORES, FILTROS Y TABLAS
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .personal-search .form-control,
+:root[data-theme="oscuro"] .personal-filter,
+:root[data-theme="oscuro"] .activities-search .form-control {
+    background-color: var(--activity-bg) !important;
+    color: var(--activity-text) !important;
+    border-color: var(--activity-border-strong) !important;
+}
+
+:root[data-theme="oscuro"] .personal-search .form-control::placeholder,
+:root[data-theme="oscuro"] .activities-search .form-control::placeholder {
+    color: var(--activity-text-muted) !important;
+    opacity: 1;
+}
+
+:root[data-theme="oscuro"] .personal-search > i,
+:root[data-theme="oscuro"] .activities-search > i {
+    color: var(--activity-text-muted) !important;
+}
+
+:root[data-theme="oscuro"] .admin-table,
+:root[data-theme="oscuro"] .personal-table,
+:root[data-theme="oscuro"] .equipos-table,
+:root[data-theme="oscuro"] .materiales-table,
+:root[data-theme="oscuro"] .activities-table {
+    background-color: var(--activity-surface) !important;
+    color: var(--activity-text) !important;
+    border-color: var(--activity-border) !important;
+}
+
+:root[data-theme="oscuro"] .admin-table thead th,
+:root[data-theme="oscuro"] .activities-table thead th {
+    background-color: var(--activity-surface-soft) !important;
+    color: var(--activity-text-secondary) !important;
+    border-color: var(--activity-border) !important;
+}
+
+:root[data-theme="oscuro"] .admin-table tbody td,
+:root[data-theme="oscuro"] .activities-table tbody td {
+    background-color: var(--activity-surface) !important;
+    color: var(--activity-text) !important;
+    border-color: var(--activity-border) !important;
+}
+
+:root[data-theme="oscuro"] .admin-table tbody td strong,
+:root[data-theme="oscuro"] .activities-table tbody td strong {
+    color: var(--activity-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] .admin-table tbody tr:hover td,
+:root[data-theme="oscuro"] .activities-table tbody tr:hover td {
+    background-color: var(--activity-surface-raised) !important;
+    color: var(--activity-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] .table-responsive {
+    background-color: transparent !important;
+}
+
+:root[data-theme="oscuro"] .table-action {
+    color: var(--activity-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .table-action:hover {
+    background-color: #334155 !important;
+    color: #93c5fd !important;
+}
+
+/* ---------------------------------------------------------
+   10. MENÚS DE TRES PUNTOS
+   Mismo tamaño, distribución y comportamiento en los módulos.
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] #panel-clientes .client-actions-menu,
+:root[data-theme="oscuro"] #panel-equipos .client-actions-menu,
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-actions-menu {
+    position: fixed !important;
+    z-index: 1040 !important;
+
+    min-width: 190px;
+    width: 190px;
+    max-width: calc(100vw - 20px);
+    max-height: calc(100vh - 20px);
+
+    padding: 6px;
+
+    background-color: var(--activity-surface) !important;
+    color: var(--activity-text) !important;
+
+    border: 1px solid var(--activity-border) !important;
+    border-radius: 10px;
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+}
+
+:root[data-theme="oscuro"] #panel-clientes .client-menu-item,
+:root[data-theme="oscuro"] #panel-equipos .client-menu-item,
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 10px;
+
+    border: 0;
+    border-radius: 7px;
+
+    background: transparent !important;
+    color: var(--activity-text) !important;
+
+    font-size: 12px;
+    font-weight: 500;
+    text-align: left;
+}
+
+:root[data-theme="oscuro"] #panel-clientes .client-menu-item i,
+:root[data-theme="oscuro"] #panel-equipos .client-menu-item i,
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-menu-item i {
+    width: 17px;
+    color: var(--activity-text-secondary) !important;
+    font-size: 14px;
+    text-align: center;
+}
+
+:root[data-theme="oscuro"] #panel-clientes .client-menu-item:hover,
+:root[data-theme="oscuro"] #panel-equipos .client-menu-item:hover,
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-menu-item:hover {
+    background-color: #334155 !important;
+    color: var(--activity-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] #panel-clientes .client-menu-item:hover i,
+:root[data-theme="oscuro"] #panel-equipos .client-menu-item:hover i,
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-menu-item:hover i {
+    color: #93c5fd !important;
+}
+
+:root[data-theme="oscuro"] #panel-clientes .client-menu-item:last-child,
+:root[data-theme="oscuro"] #panel-equipos .client-menu-item:last-child,
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-menu-item:last-child,
+:root[data-theme="oscuro"] #panel-clientes .client-menu-item:last-child i,
+:root[data-theme="oscuro"] #panel-equipos .client-menu-item:last-child i,
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-menu-item:last-child i {
+    color: #fda4af !important;
+}
+
+:root[data-theme="oscuro"] #panel-clientes .client-menu-item:last-child:hover,
+:root[data-theme="oscuro"] #panel-equipos .client-menu-item:last-child:hover,
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-menu-item:last-child:hover {
+    background-color: #451f2a !important;
+}
+
+/* ---------------------------------------------------------
+   11. DETALLES DE CLIENTES, EQUIPOS Y TIPOS
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .client-detail,
+:root[data-theme="oscuro"] .equipo-detail-value {
+    background-color: var(--activity-surface-soft) !important;
+    color: var(--activity-text) !important;
+    border-color: var(--activity-border) !important;
+}
+
+:root[data-theme="oscuro"] .client-detail-label {
+    color: var(--activity-text-muted) !important;
+}
+
+:root[data-theme="oscuro"] .client-detail-value {
+    color: var(--activity-text-strong) !important;
+}
+
+/* ---------------------------------------------------------
+   12. FORMULARIOS Y CONTROLES
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .activities-page .form-label,
+:root[data-theme="oscuro"] .activities-page .form-check-label,
+:root[data-theme="oscuro"] .activities-page .form-text,
+:root[data-theme="oscuro"] .modal .form-label {
+    color: var(--activity-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .activities-page .form-control,
+:root[data-theme="oscuro"] .activities-page .form-select,
+:root[data-theme="oscuro"] .activities-page textarea,
+:root[data-theme="oscuro"] .modal .form-control,
+:root[data-theme="oscuro"] .modal .form-select,
+:root[data-theme="oscuro"] .modal textarea {
+    background-color: var(--activity-bg) !important;
+    color: var(--activity-text) !important;
+    border-color: var(--activity-border-strong) !important;
+}
+
+:root[data-theme="oscuro"] .activities-page .form-control::placeholder,
+:root[data-theme="oscuro"] .activities-page textarea::placeholder,
+:root[data-theme="oscuro"] .modal .form-control::placeholder,
+:root[data-theme="oscuro"] .modal textarea::placeholder {
+    color: var(--activity-text-muted) !important;
+    opacity: 1;
+}
+
+:root[data-theme="oscuro"] .activities-page .form-control:focus,
+:root[data-theme="oscuro"] .activities-page .form-select:focus,
+:root[data-theme="oscuro"] .modal .form-control:focus,
+:root[data-theme="oscuro"] .modal .form-select:focus {
+    background-color: var(--activity-bg) !important;
+    color: var(--activity-text-strong) !important;
+    border-color: var(--activity-primary) !important;
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.15) !important;
+}
+
+:root[data-theme="oscuro"] .activities-page .form-control:disabled,
+:root[data-theme="oscuro"] .activities-page .form-select:disabled,
+:root[data-theme="oscuro"] .activities-page .form-control[readonly] {
+    background-color: #263449 !important;
+    color: var(--activity-text-secondary) !important;
+    border-color: var(--activity-border) !important;
+    opacity: 1;
+}
+
+:root[data-theme="oscuro"] .activities-page option,
+:root[data-theme="oscuro"] .modal option {
+    background-color: var(--activity-surface) !important;
+    color: var(--activity-text) !important;
+}
+
+:root[data-theme="oscuro"] .activities-page .form-check-input {
+    background-color: var(--activity-bg);
+    border-color: var(--activity-border-strong);
+}
+
+:root[data-theme="oscuro"] .activities-page .form-check-input:checked {
+    background-color: #2563eb;
+    border-color: #60a5fa;
+}
+
+/* ---------------------------------------------------------
+   13. FORMULARIO DE REGISTRO Y CORRECCIÓN
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .activities-form-card,
+:root[data-theme="oscuro"] .activities-section {
+    background-color: var(--activity-surface) !important;
+    color: var(--activity-text) !important;
+    border-color: var(--activity-border) !important;
+}
+
+:root[data-theme="oscuro"] .activities-section-heading h2 {
+    color: var(--activity-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] .activities-section-heading p {
+    color: var(--activity-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .activities-section-icon {
+    background-color: var(--activity-primary-soft) !important;
+    color: #93c5fd !important;
+}
+
+:root[data-theme="oscuro"] .activities-multiselect {
+    background-color: var(--activity-surface) !important;
+    border-color: var(--activity-border) !important;
+}
+
+:root[data-theme="oscuro"] .activities-multiselect-header {
+    background-color: var(--activity-surface-soft) !important;
+    border-color: var(--activity-border) !important;
+}
+
+:root[data-theme="oscuro"] .activities-multiselect-header strong,
+:root[data-theme="oscuro"] .activities-selected-item strong {
+    color: var(--activity-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] .activities-multiselect-header span,
+:root[data-theme="oscuro"] .activities-selected-item span {
+    color: var(--activity-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .activities-multiselect-clear {
+    color: var(--activity-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .activities-multiselect-clear:hover {
+    background-color: var(--activity-primary-soft) !important;
+    color: #bfdbfe !important;
+}
+
+:root[data-theme="oscuro"] .activities-multiselect-search {
+    border-color: var(--activity-border) !important;
+}
+
+:root[data-theme="oscuro"] .activities-multiselect-option {
+    color: var(--activity-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .activities-multiselect-option:hover {
+    background-color: var(--activity-surface-raised) !important;
+    color: var(--activity-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] .activities-multiselect-option:has(input:checked) {
+    background-color: var(--activity-primary-soft) !important;
+    color: #bfdbfe !important;
+}
+
+:root[data-theme="oscuro"] .activities-multiselect-empty {
+    color: var(--activity-text-muted) !important;
+}
+
+:root[data-theme="oscuro"] .activities-selected-item,
+:root[data-theme="oscuro"] .activities-file-item,
+:root[data-theme="oscuro"] .activities-existing-item {
+    background-color: var(--activity-surface-soft) !important;
+    color: var(--activity-text) !important;
+    border-color: var(--activity-border) !important;
+}
+
+:root[data-theme="oscuro"] .activities-file-item small,
+:root[data-theme="oscuro"] .activities-existing-information {
+    color: var(--activity-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .activities-existing-note {
+    color: var(--activity-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .activities-radio-option span {
+    background-color: var(--activity-surface-soft) !important;
+    border-color: var(--activity-border) !important;
+    color: var(--activity-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .activities-radio-option input:checked + span {
+    background-color: var(--activity-primary-soft) !important;
+    border-color: var(--activity-primary) !important;
+    color: #bfdbfe !important;
+}
+
+:root[data-theme="oscuro"] .activities-form-footer {
+    background-color: var(--activity-surface-soft) !important;
+    border-color: var(--activity-border) !important;
+}
+
+:root[data-theme="oscuro"] .activities-observation,
+:root[data-theme="oscuro"] .activities-detail-observation {
+    background-color: var(--activity-warning-bg) !important;
+    border-color: #854d0e !important;
+    color: #fed7aa !important;
+}
+
+:root[data-theme="oscuro"] .activities-observation strong,
+:root[data-theme="oscuro"] .activities-detail-observation strong {
+    color: #fdba74 !important;
+}
+
+:root[data-theme="oscuro"] .activities-observation p,
+:root[data-theme="oscuro"] .activities-detail-observation p {
+    color: #fed7aa !important;
+}
+
+/* ---------------------------------------------------------
+   14. BANDEJAS, ESTADOS Y DETALLES DE ACTIVIDADES
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .activities-list-toolbar {
+    background-color: var(--activity-surface-soft) !important;
+    border-color: var(--activity-border) !important;
+}
+
+:root[data-theme="oscuro"] .activities-list-heading strong,
+:root[data-theme="oscuro"] .activities-record-name strong {
+    color: var(--activity-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] .activities-list-heading span,
+:root[data-theme="oscuro"] .activities-record-name span,
+:root[data-theme="oscuro"] .activities-table-footer {
+    color: var(--activity-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-status {
+    background-color: var(--activity-primary-soft) !important;
+    border-color: #31577f !important;
+    color: var(--activity-text) !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-status strong {
+    color: #bfdbfe !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-status span {
+    color: var(--activity-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-status.observado {
+    background-color: var(--activity-warning-bg) !important;
+    border-color: #854d0e !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-status.observado strong {
+    color: #fdba74 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-status.aprobado {
+    background-color: var(--activity-success-bg) !important;
+    border-color: #16634d !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-status.aprobado strong {
+    color: var(--activity-success-text) !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-header {
+    background-color: var(--activity-surface-soft) !important;
+    border-color: var(--activity-border) !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-header h2 {
+    color: var(--activity-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-header p,
+:root[data-theme="oscuro"] .activities-detail-fields span {
+    color: var(--activity-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-fields strong {
+    color: var(--activity-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-block h3 {
+    color: var(--activity-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-block p,
+:root[data-theme="oscuro"] .activities-detail-list {
+    color: var(--activity-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-block p strong {
+    color: var(--activity-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-empty,
+:root[data-theme="oscuro"] .activities-loading {
+    color: var(--activity-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-other {
+    color: var(--activity-text) !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-other p {
+    color: var(--activity-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .activities-evidence-item {
+    background-color: var(--activity-surface-soft) !important;
+    border-color: var(--activity-border) !important;
+    color: var(--activity-text) !important;
+}
+
+:root[data-theme="oscuro"] .activities-evidence-item small {
+    color: var(--activity-text-secondary) !important;
+}
+
+/* ---------------------------------------------------------
+   15. HISTORIAL Y NORMALIZACIÓN
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .activities-history-list {
+    background-color: var(--activity-surface) !important;
+    color: var(--activity-text) !important;
+}
+
+:root[data-theme="oscuro"] .activities-history-title strong {
+    color: var(--activity-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] .activities-history-title span {
+    background-color: #334155 !important;
+    color: var(--activity-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .activities-history-content p,
+:root[data-theme="oscuro"] .activities-history-content small {
+    color: var(--activity-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .activities-history-observation {
+    background-color: var(--activity-warning-bg) !important;
+    border-color: #854d0e !important;
+    color: #fed7aa !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-item {
+    background-color: var(--activity-surface-soft) !important;
+    border-color: var(--activity-border) !important;
+    color: var(--activity-text) !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-item-header strong {
+    color: var(--activity-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-item-header div > span {
+    color: var(--activity-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-original {
+    background-color: var(--activity-surface-raised) !important;
+    color: var(--activity-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-controls .form-label,
+:root[data-theme="oscuro"] .activities-normalization-controls .form-check-label {
+    color: var(--activity-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-resolved {
+    color: #86efac !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-indicator {
+    background-color: var(--activity-warning-bg) !important;
+    border: 1px solid #854d0e !important;
+    color: #fbbf24 !important;
+    box-shadow: none !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-indicator svg {
+    stroke: currentColor !important;
+}
+
+/* ---------------------------------------------------------
+   16. MODALES: NUEVO, EDITAR, VER, ELIMINAR,
+   NORMALIZACIÓN, APROBAR, OBSERVAR Y CONFIRMAR
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .modal-content,
+:root[data-theme="oscuro"] .modal-header,
+:root[data-theme="oscuro"] .modal-body,
+:root[data-theme="oscuro"] .modal-footer {
+    background-color: var(--activity-surface) !important;
+    color: var(--activity-text) !important;
+    border-color: var(--activity-border) !important;
+}
+
+:root[data-theme="oscuro"] .modal-title,
+:root[data-theme="oscuro"] .modal-header h5 {
+    color: var(--activity-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] .modal-header p,
+:root[data-theme="oscuro"] .modal-body p,
+:root[data-theme="oscuro"] .modal-body small,
+:root[data-theme="oscuro"] .modal-body span {
+    color: var(--activity-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .modal .text-muted {
+    color: var(--activity-text-muted) !important;
+}
+
+:root[data-theme="oscuro"] .modal .client-detail,
+:root[data-theme="oscuro"] .modal .equipo-detail-value {
+    background-color: var(--activity-surface-soft) !important;
+    color: var(--activity-text) !important;
+    border-color: var(--activity-border) !important;
+}
+
+:root[data-theme="oscuro"] .modal .btn-light {
+    background-color: #334155 !important;
+    border-color: #475569 !important;
+    color: var(--activity-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] .modal .btn-light:hover {
+    background-color: #475569 !important;
+    border-color: #64748b !important;
+    color: #ffffff !important;
+}
+
+:root[data-theme="oscuro"] .modal .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+:root[data-theme="oscuro"] .activities-approve-confirmation {
+    background-color: var(--activity-primary-soft) !important;
+    border-color: #31577f !important;
+}
+
+:root[data-theme="oscuro"] .activities-approve-confirmation strong {
+    color: #dbeafe !important;
+}
+
+:root[data-theme="oscuro"] .activities-approve-confirmation p {
+    color: var(--activity-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .activities-approve-confirmation-icon {
+    background-color: #1e3a5f !important;
+    color: #93c5fd !important;
+}
+
+/* ---------------------------------------------------------
+   17. ESTADOS, PESTAÑAS Y BOTONES DE ACTIVIDADES
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .activities-status-tab {
+    color: var(--activity-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .activities-status-tab span {
+    background-color: #334155 !important;
+    color: var(--activity-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .activities-status-tab:hover,
+:root[data-theme="oscuro"] .activities-status-tab.active {
+    background-color: var(--activity-primary-soft) !important;
+    border-color: #31577f !important;
+    color: #bfdbfe !important;
+}
+
+:root[data-theme="oscuro"] .activities-status-tab.active span {
+    background-color: #31577f !important;
+    color: #dbeafe !important;
+}
+
+:root[data-theme="oscuro"] .activity-status-pendiente {
+    background-color: var(--activity-primary-soft) !important;
+    color: #93c5fd !important;
+}
+
+:root[data-theme="oscuro"] .activity-status-observado {
+    background-color: var(--activity-warning-bg) !important;
+    color: #fdba74 !important;
+}
+
+:root[data-theme="oscuro"] .activity-status-aprobado {
+    background-color: var(--activity-success-bg) !important;
+    color: var(--activity-success-text) !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-trigger {
+    background-color: var(--activity-primary-soft) !important;
+    border-color: #31577f !important;
+    color: #93c5fd !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-trigger:hover {
+    background-color: #23466b !important;
+    border-color: var(--activity-primary) !important;
+    color: #ffffff !important;
+}
+
+:root[data-theme="oscuro"] .btn-activity-observe {
+    background-color: var(--activity-primary-soft) !important;
+    border-color: var(--activity-primary) !important;
+    color: #bfdbfe !important;
+}
+
+:root[data-theme="oscuro"] .btn-activity-observe:hover {
+    background-color: #294d76 !important;
+    color: #ffffff !important;
+}
+
+/* ---------------------------------------------------------
+   18. ESTADOS DE TEXTO Y UTILIDADES BOOTSTRAP
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .activities-page .text-muted,
+:root[data-theme="oscuro"] .admin-page .text-muted {
+    color: var(--activity-text-muted) !important;
+}
+
+:root[data-theme="oscuro"] .activities-page .text-dark,
+:root[data-theme="oscuro"] .admin-page .text-dark,
+:root[data-theme="oscuro"] .activities-page .text-body,
+:root[data-theme="oscuro"] .admin-page .text-body {
+    color: var(--activity-text) !important;
+}
+
+:root[data-theme="oscuro"] .activities-page .border,
+:root[data-theme="oscuro"] .activities-page .border-top,
+:root[data-theme="oscuro"] .activities-page .border-bottom,
+:root[data-theme="oscuro"] .admin-page .border,
+:root[data-theme="oscuro"] .admin-page .border-top,
+:root[data-theme="oscuro"] .admin-page .border-bottom {
+    border-color: var(--activity-border) !important;
+}
+
+/* ---------------------------------------------------------
+   19. PAGINACIÓN Y DESPLEGABLES
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .activities-page .dropdown-menu,
+:root[data-theme="oscuro"] .admin-page .dropdown-menu {
+    background-color: var(--activity-surface) !important;
+    border-color: var(--activity-border) !important;
+}
+
+:root[data-theme="oscuro"] .activities-page .dropdown-item,
+:root[data-theme="oscuro"] .admin-page .dropdown-item {
+    color: var(--activity-text) !important;
+}
+
+:root[data-theme="oscuro"] .activities-page .dropdown-item:hover,
+:root[data-theme="oscuro"] .admin-page .dropdown-item:hover {
+    background-color: var(--activity-surface-raised) !important;
+    color: var(--activity-text-strong) !important;
+}
+
+:root[data-theme="oscuro"] .activities-page .pagination .page-link,
+:root[data-theme="oscuro"] .admin-page .pagination .page-link {
+    background-color: var(--activity-surface) !important;
+    border-color: var(--activity-border) !important;
+    color: var(--activity-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .activities-page .pagination .page-item.active .page-link,
+:root[data-theme="oscuro"] .admin-page .pagination .page-item.active .page-link {
+    background-color: #2563eb !important;
+    border-color: #2563eb !important;
+    color: #ffffff !important;
+}
+
+/* ---------------------------------------------------------
+   20. RESPONSIVE Y ELEMENTOS FINALES
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .activities-page .activities-empty-state,
+:root[data-theme="oscuro"] .activities-page .activities-empty-state span,
+:root[data-theme="oscuro"] .activities-page .activities-empty-state strong {
+    color: var(--activity-text-secondary) !important;
+}
+
+:root[data-theme="oscuro"] .activities-page .activities-existing-information i,
+:root[data-theme="oscuro"] .activities-page .activities-file-item > i {
+    color: #93c5fd !important;
+}
+
+:root[data-theme="oscuro"] .activities-page .activities-history-marker {
+    background-color: var(--activity-surface) !important;
+    border-color: var(--activity-primary) !important;
+}
+
+:root[data-theme="oscuro"] .activities-page .activities-history-item:not(:last-child)::before {
+    background-color: var(--activity-border-strong) !important;
+}
+
+:root[data-theme="oscuro"] .activities-page .activities-loading {
+    color: var(--activity-text-secondary) !important;
+}
+
+
+/* =========================================================
+   MENÚS DE CONFIGURACIÓN
+   Contenedor exterior y filas interiores diferenciadas.
+   Replica el menú de Gestión Documental.
+   ========================================================= */
+
+:root[data-theme="oscuro"] #panel-clientes .client-actions-menu,
+:root[data-theme="oscuro"] #panel-equipos .client-actions-menu,
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-actions-menu {
+    background: #172437 !important;
+    border: 1px solid #334155 !important;
+    border-radius: 10px !important;
+    padding: 6px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.30) !important;
+}
+
+/* Cada opción debe verse como una superficie independiente */
+
+:root[data-theme="oscuro"] #panel-clientes .client-menu-item,
+:root[data-theme="oscuro"] #panel-equipos .client-menu-item,
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-menu-item {
+    min-height: 38px !important;
+    margin: 2px 0 !important;
+    padding: 8px 10px !important;
+    border: 0 !important;
+    border-radius: 7px !important;
+    background: #1e293b !important;
+    color: #cbd5e1 !important;
+    font-family: inherit !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+}
+
+/* Iconos */
+
+:root[data-theme="oscuro"] #panel-clientes .client-menu-item i,
+:root[data-theme="oscuro"] #panel-equipos .client-menu-item i,
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-menu-item i {
+    color: #94a3b8 !important;
+}
+
+/* Hover de cada fila */
+
+:root[data-theme="oscuro"] #panel-clientes .client-menu-item:hover,
+:root[data-theme="oscuro"] #panel-equipos .client-menu-item:hover,
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-menu-item:hover {
+    background: #334155 !important;
+    color: #f8fafc !important;
+}
+
+:root[data-theme="oscuro"] #panel-clientes .client-menu-item:hover i,
+:root[data-theme="oscuro"] #panel-equipos .client-menu-item:hover i,
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-menu-item:hover i {
+    color: #93c5fd !important;
+}
+
+/* Acción de eliminar */
+
+:root[data-theme="oscuro"] #panel-clientes .client-menu-item:last-child,
+:root[data-theme="oscuro"] #panel-equipos .client-menu-item:last-child,
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-menu-item:last-child {
+    color: #fda4af !important;
+}
+
+:root[data-theme="oscuro"] #panel-clientes .client-menu-item:last-child i,
+:root[data-theme="oscuro"] #panel-equipos .client-menu-item:last-child i,
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-menu-item:last-child i {
+    color: #fda4af !important;
+}
+
+:root[data-theme="oscuro"] #panel-clientes .client-menu-item:last-child:hover,
+:root[data-theme="oscuro"] #panel-equipos .client-menu-item:last-child:hover,
+:root[data-theme="oscuro"] #panel-tipos-actividades .client-menu-item:last-child:hover {
+    background: #451f2a !important;
+    color: #fecdd3 !important;
+}

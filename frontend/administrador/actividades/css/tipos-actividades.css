@@ -1,0 +1,202 @@
+/* =========================================================
+   REGISTRO DE ACTIVIDADES
+   CONFIGURACIÓN - TIPOS DE ACTIVIDADES
+
+   Reutiliza los estilos originales de Gestión Documental:
+   installation-card, client-actions y personal-toolbar.
+   ========================================================= */
+
+
+/* =========================================================
+   TARJETAS
+   ========================================================= */
+
+#panel-tipos-actividades .entity-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    overflow: visible;
+}
+
+#panel-tipos-actividades .installation-card {
+    position: relative;
+    min-width: 0;
+    overflow: visible;
+    background: #ffffff;
+}
+
+/* Las tarjetas no deben crear capas por encima de los modales */
+#panel-tipos-actividades .installation-card.menu-abierto {
+    z-index: auto !important;
+}
+
+#panel-tipos-actividades .installation-card.menu-abierto .client-actions {
+    z-index: auto !important;
+}
+
+/* El menú flota por encima del contenido normal,
+   pero siempre por debajo de los modales Bootstrap */
+#panel-tipos-actividades .client-actions-menu {
+    position: fixed !important;
+    z-index: 1040 !important;
+}
+
+/* Estado */
+
+#panel-tipos-actividades .tipo-actividad-status-active {
+    margin-top: 4px;
+    color: #15803d;
+}
+
+#panel-tipos-actividades .tipo-actividad-status-inactive {
+    margin-top: 4px;
+    color: #dc2626;
+}
+
+
+/* =========================================================
+   MENÚ DE TRES PUNTOS
+   Mismo diseño que Clientes y Alcances.
+   ========================================================= */
+
+#panel-tipos-actividades .client-actions {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 auto;
+}
+
+#panel-tipos-actividades .client-actions-menu {
+    position: fixed !important;
+    z-index: 99999 !important;
+
+    display: none;
+    flex-direction: column;
+
+    width: 190px;
+    min-width: 190px;
+    max-width: calc(100vw - 20px);
+    max-height: calc(100vh - 20px);
+
+    padding: 6px;
+
+    background: #ffffff;
+    border: 1px solid #e7eaf0;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(23, 32, 51, 0.15);
+
+    overflow-y: auto;
+}
+
+#panel-tipos-actividades .client-actions-menu.show {
+    display: flex;
+}
+
+#panel-tipos-actividades .client-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 10px;
+
+    border: 0;
+    border-radius: 7px;
+
+    background: transparent;
+    color: #374151;
+
+    font-size: 12px;
+    font-weight: 500;
+    text-align: left;
+
+    cursor: pointer;
+}
+
+#panel-tipos-actividades .client-menu-item i {
+    width: 17px;
+    color: #6b7280;
+    font-size: 14px;
+    text-align: center;
+}
+
+#panel-tipos-actividades .client-menu-item:hover {
+    background: #f5f7fa;
+    color: #172033;
+}
+
+#panel-tipos-actividades .client-menu-item:hover i {
+    color: #2563eb;
+}
+
+/* Eliminar */
+
+#panel-tipos-actividades .client-menu-item:last-child {
+    color: #dc2626;
+}
+
+#panel-tipos-actividades .client-menu-item:last-child i {
+    color: #dc2626;
+}
+
+#panel-tipos-actividades .client-menu-item:last-child:hover {
+    background: #fef2f2;
+}
+
+
+/* =========================================================
+   MODAL VER TIPO DE ACTIVIDAD
+   Mismo diseño de detalle que Clientes.
+   ========================================================= */
+
+#verTipoActividadModal .client-detail {
+    height: 100%;
+    padding: 13px 15px;
+
+    background: #f8fafc;
+    border: 1px solid #e7eaf0;
+    border-radius: 9px;
+}
+
+#verTipoActividadModal .client-detail-label {
+    display: block;
+    margin-bottom: 5px;
+
+    color: #6b7280;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+#verTipoActividadModal .client-detail-value {
+    display: block;
+
+    color: #172033;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    #panel-tipos-actividades .entity-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #panel-tipos-actividades .personal-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    #panel-tipos-actividades .personal-filter {
+        width: 100%;
+        min-width: 0;
+    }
+
+}

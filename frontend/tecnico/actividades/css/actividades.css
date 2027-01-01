@@ -1,0 +1,2513 @@
+
+/* =========================================================
+   REGISTRO DE ACTIVIDADES - TÉCNICO
+   Identidad visual de Gestión Documental
+   ========================================================= */
+
+.activities-page {
+    min-height: calc(100vh - 72px);
+}
+
+.activities-page .page-header {
+    margin-bottom: 22px;
+}
+
+.activities-page .page-header .btn {
+    white-space: nowrap;
+}
+
+.activities-form-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.activities-section {
+    padding: 23px 25px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.activities-section:last-child {
+    border-bottom: 0;
+}
+
+.activities-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 19px;
+}
+
+.activities-section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 17px;
+}
+
+.activities-section-heading h2 {
+    margin: 0 0 4px;
+    color: #172033;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.activities-section-heading p {
+    margin: 0;
+    color: #8a92a0;
+    font-size: 12px;
+}
+
+.activities-section .form-label {
+    margin-bottom: 7px;
+    color: #374151;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.activities-section .form-control,
+.activities-section .form-select {
+    min-height: 40px;
+    border-color: #dfe4eb;
+    border-radius: 7px;
+    color: #374151;
+    font-size: 13px;
+    box-shadow: none;
+}
+
+.activities-section textarea.form-control {
+    min-height: auto;
+    resize: vertical;
+}
+
+.activities-section .form-control:focus,
+.activities-section .form-select:focus {
+    border-color: #93b4f8;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.09);
+}
+
+.activities-section select[multiple] {
+    min-height: 115px;
+}
+
+.activities-section .form-text {
+    display: block;
+    margin-top: 6px;
+    color: #8a92a0;
+    font-size: 11px;
+}
+
+.activities-section .form-check-label {
+    color: #596273;
+    font-size: 12px;
+}
+
+/* =========================================================
+   SELECTORES MÚLTIPLES
+   ========================================================= */
+
+.activities-native-select {
+    display: none !important;
+}
+
+.activities-multiselect {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid #dfe4eb;
+    border-radius: 8px;
+    background: #ffffff;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.activities-multiselect:focus-within {
+    border-color: #93b4f8;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.09);
+}
+
+.activities-multiselect-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 13px;
+    border-bottom: 1px solid #edf0f4;
+    background: #fbfcfd;
+}
+
+.activities-multiselect-information {
+    min-width: 0;
+}
+
+.activities-multiselect-header strong,
+.activities-multiselect-header span {
+    display: block;
+}
+
+.activities-multiselect-header strong {
+    color: #374151;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.activities-multiselect-header span {
+    margin-top: 3px;
+    color: #8a92a0;
+    font-size: 11px;
+}
+
+.activities-multiselect-clear {
+    flex-shrink: 0;
+    padding: 6px 9px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 600;
+    transition: background .15s ease, color .15s ease;
+}
+
+.activities-multiselect-clear:hover {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.activities-multiselect-search {
+    position: relative;
+    padding: 10px 11px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.activities-multiselect-search > i {
+    position: absolute;
+    top: 50%;
+    left: 23px;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 12px;
+    pointer-events: none;
+}
+
+.activities-multiselect-search .form-control {
+    min-height: 36px;
+    height: 36px;
+    padding-left: 33px;
+    border-color: #e7eaf0;
+    border-radius: 6px;
+    font-size: 12px;
+    box-shadow: none;
+}
+
+.activities-multiselect-search .form-control:focus {
+    border-color: #93b4f8;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.08);
+}
+
+.activities-multiselect-options {
+    max-height: 190px;
+    overflow-y: auto;
+    padding: 5px;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+.activities-multiselect-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 36px;
+    margin: 0;
+    padding: 7px 9px;
+    border-radius: 6px;
+    color: #475569;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 400;
+    transition: background .15s ease, color .15s ease;
+}
+
+.activities-multiselect-option:hover {
+    background: #f8fafc;
+}
+
+.activities-multiselect-option input {
+    flex: 0 0 15px;
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: #2563eb;
+    cursor: pointer;
+}
+
+.activities-multiselect-option:has(input:checked) {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.activities-multiselect-option span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.activities-multiselect-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 20px 10px;
+    color: #94a3b8;
+    font-size: 12px;
+    text-align: center;
+}
+
+.activities-multiselect-empty i {
+    font-size: 18px;
+}
+
+/* =========================================================
+   PIE DE FORMULARIO
+   ========================================================= */
+
+.activities-form-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    padding: 18px 25px;
+    background: #fbfcfd;
+    border-top: 1px solid #edf0f4;
+}
+
+.activities-form-footer .btn {
+    min-height: 39px;
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   ESTADO DE LA ACTIVIDAD
+   ========================================================= */
+
+.activities-radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.activities-radio-option {
+    cursor: pointer;
+}
+
+.activities-radio-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.activities-radio-option span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 9px 14px;
+    border: 1px solid #dfe4eb;
+    border-radius: 8px;
+    color: #596273;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .15s ease;
+}
+
+.activities-radio-option input:checked + span {
+    border-color: #93b4f8;
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+/* =========================================================
+   EQUIPOS Y MATERIALES SELECCIONADOS
+   ========================================================= */
+
+.activities-selected-list {
+    display: grid;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.activities-selected-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 13px;
+    border: 1px solid #e7eaf0;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.activities-selected-item > div {
+    min-width: 0;
+}
+
+.activities-selected-item strong,
+.activities-selected-item span {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.activities-selected-item strong {
+    color: #374151;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.activities-selected-item span {
+    margin-top: 3px;
+    color: #8a92a0;
+    font-size: 11px;
+}
+
+/* =========================================================
+   EVIDENCIAS
+   ========================================================= */
+
+.activities-file-list {
+    display: grid;
+    gap: 7px;
+    margin-top: 12px;
+}
+
+.activities-file-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 11px;
+    border: 1px solid #e7eaf0;
+    border-radius: 7px;
+    color: #596273;
+    font-size: 12px;
+}
+
+.activities-file-item > i {
+    color: #2563eb;
+}
+
+.activities-file-item span {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.activities-file-item small {
+    color: #8a92a0;
+    white-space: nowrap;
+}
+
+.activities-existing-note {
+    margin: 11px 0 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.activities-existing-note i {
+    margin-right: 5px;
+    color: #2563eb;
+}
+
+/* =========================================================
+   OBSERVACIONES
+   ========================================================= */
+
+.activities-observation {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding: 15px 17px;
+    border: 1px solid #fed7aa;
+    border-radius: 9px;
+    background: #fff7ed;
+}
+
+.activities-observation-icon {
+    color: #ea580c;
+    font-size: 19px;
+}
+
+.activities-observation strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #9a3412;
+    font-size: 13px;
+}
+
+.activities-observation p {
+    margin: 0;
+    color: #7c2d12;
+    font-size: 12px;
+    white-space: pre-line;
+}
+
+/* =========================================================
+   LISTADO Y ESTADOS
+   ========================================================= */
+
+.activities-summary {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.activities-list-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 18px 20px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.activities-status-tabs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.activities-status-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 35px;
+    padding: 7px 11px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.activities-status-tab span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    border-radius: 10px;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 10px;
+}
+
+.activities-status-tab:hover,
+.activities-status-tab.active {
+    border-color: #dbeafe;
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.activities-status-tab.active span {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.activities-search {
+    position: relative;
+    width: min(300px, 100%);
+}
+
+.activities-search > i {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.activities-search .form-control {
+    height: 37px;
+    padding-left: 35px;
+    border-color: #e2e8f0;
+    font-size: 12px;
+    box-shadow: none;
+}
+
+.activities-table {
+    min-width: 850px;
+}
+
+.activities-record-name strong,
+.activities-record-name span {
+    display: block;
+}
+
+.activities-record-name strong {
+    color: #374151;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.activities-record-name span {
+    margin-top: 4px;
+    color: #8a92a0;
+    font-size: 11px;
+}
+
+.activity-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.activity-status-pendiente {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.activity-status-observado {
+    background: #fff7ed;
+    color: #c2410c;
+}
+
+.activity-status-aprobado {
+    background: #ecfdf5;
+    color: #047857;
+}
+
+.activities-table-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 13px 20px;
+    color: #8a92a0;
+    font-size: 11px;
+}
+
+.activities-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 32px 15px;
+    color: #94a3b8;
+    text-align: center;
+}
+
+.activities-empty-state > i {
+    font-size: 25px;
+}
+
+.activities-empty-state strong {
+    color: #475569;
+    font-size: 13px;
+}
+
+.activities-empty-state span {
+    font-size: 11px;
+}
+
+/* =========================================================
+   DETALLE
+   ========================================================= */
+
+.activities-detail-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 17px;
+    padding: 14px 17px;
+    border: 1px solid #dbeafe;
+    border-radius: 9px;
+    background: #eff6ff;
+}
+
+.activities-detail-status.observado {
+    border-color: #fed7aa;
+    background: #fff7ed;
+}
+
+.activities-detail-status.aprobado {
+    border-color: #a7f3d0;
+    background: #ecfdf5;
+}
+
+.activities-detail-status strong,
+.activities-detail-status span {
+    display: block;
+}
+
+.activities-detail-status strong {
+    color: #1e293b;
+    font-size: 13px;
+}
+
+.activities-detail-status span {
+    margin-top: 3px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.activities-detail-status .btn {
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.activities-detail-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.activities-detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px 23px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.activities-detail-header h2 {
+    margin: 0 0 4px;
+    color: #172033;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.activities-detail-header p {
+    margin: 0;
+    color: #8a92a0;
+    font-size: 12px;
+}
+
+.activities-detail-fields {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    padding: 21px 23px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.activities-detail-fields span,
+.activities-detail-fields strong {
+    display: block;
+}
+
+.activities-detail-fields span {
+    margin-bottom: 5px;
+    color: #8a92a0;
+    font-size: 11px;
+}
+
+.activities-detail-fields strong {
+    color: #374151;
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.activities-detail-block {
+    padding: 19px 23px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.activities-detail-block:last-child {
+    border-bottom: 0;
+}
+
+.activities-detail-block h3 {
+    margin: 0 0 12px;
+    color: #374151;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.activities-detail-block p {
+    margin: 0 0 8px;
+    color: #596273;
+    font-size: 12px;
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
+.activities-detail-description {
+    white-space: pre-line;
+}
+
+.activities-detail-list {
+    margin: 0;
+    padding-left: 19px;
+    color: #596273;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.activities-evidence-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 9px;
+}
+
+.activities-evidence-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    padding: 11px;
+    border: 1px solid #e7eaf0;
+    border-radius: 8px;
+    background: #fff;
+    color: #475569;
+    text-align: left;
+}
+
+.activities-evidence-item:hover {
+    border-color: #93b4f8;
+    background: #f8fbff;
+}
+
+.activities-evidence-item > i {
+    color: #2563eb;
+    font-size: 17px;
+}
+
+.activities-evidence-item span {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 11px;
+}
+
+.activities-evidence-item small {
+    color: #94a3b8;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.activities-loading {
+    padding: 30px;
+    color: #8a92a0;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* =========================================================
+   BANDEJA E HISTORIAL ADMINISTRATIVO
+   ========================================================= */
+
+.activities-list-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 220px;
+}
+
+.activities-list-heading strong {
+    color: #172033;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.activities-list-heading span {
+    color: #8a92a0;
+    font-size: 11px;
+}
+
+.activities-review-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.activities-review-actions .btn {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.activities-history-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.activities-history-list {
+    padding: 20px 24px;
+}
+
+.activities-history-item {
+    position: relative;
+    display: flex;
+    gap: 13px;
+    padding-bottom: 22px;
+}
+
+.activities-history-item:last-child {
+    padding-bottom: 0;
+}
+
+.activities-history-item:not(:last-child)::before {
+    position: absolute;
+    top: 12px;
+    bottom: -1px;
+    left: 5px;
+    width: 1px;
+    background: #e2e8f0;
+    content: "";
+}
+
+.activities-history-marker {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 11px;
+    width: 11px;
+    height: 11px;
+    margin-top: 4px;
+    border: 2px solid #2563eb;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.activities-history-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.activities-history-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.activities-history-title strong {
+    color: #374151;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.activities-history-title span {
+    padding: 3px 7px;
+    border-radius: 5px;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 10px;
+}
+
+.activities-history-content p {
+    margin: 6px 0;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.activities-history-content p i {
+    margin: 0 5px;
+    color: #94a3b8;
+}
+
+.activities-history-observation {
+    margin: 8px 0;
+    padding: 9px 11px;
+    border-left: 3px solid #f59e0b;
+    border-radius: 4px;
+    background: #fff7ed;
+    color: #7c2d12;
+    font-size: 11px;
+    white-space: pre-line;
+}
+
+.activities-history-content small {
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+#modalObservar .modal-title {
+    color: #172033;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+#modalObservar .form-label {
+    color: #374151;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#modalObservar textarea {
+    font-size: 13px;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 992px) {
+    .activities-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .activities-detail-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .activities-section {
+        padding: 18px 16px;
+    }
+
+    .activities-form-footer {
+        padding: 15px 16px;
+    }
+
+    .activities-list-toolbar {
+        align-items: stretch;
+        padding: 14px;
+    }
+
+    .activities-search {
+        width: 100%;
+    }
+
+    .activities-detail-header,
+    .activities-detail-status {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .activities-detail-fields {
+        gap: 15px;
+        padding: 17px;
+    }
+
+    .activities-list-heading {
+        min-width: 100%;
+    }
+
+    .activities-review-actions {
+        width: 100%;
+    }
+
+    .activities-review-actions .btn {
+        flex: 1;
+    }
+
+    .activities-history-list {
+        padding: 17px;
+    }
+}
+
+@media (max-width: 576px) {
+    .activities-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .activities-detail-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .activities-status-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .activities-status-tab {
+        justify-content: center;
+    }
+
+    .activities-form-footer {
+        flex-direction: column-reverse;
+    }
+
+    .activities-form-footer .btn {
+        width: 100%;
+    }
+
+    .activities-multiselect-header {
+        align-items: flex-start;
+    }
+
+    .activities-multiselect-options {
+        max-height: 165px;
+    }
+}
+
+/* =========================================================
+   ENCABEZADO DE MIS REGISTROS
+   ========================================================= */
+
+.activities-page .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.activities-page .page-header .primary-button {
+    flex-shrink: 0;
+    text-decoration: none;
+    font-family: inherit;
+}
+
+
+/* =========================================================
+   TARJETAS DE FILTRO
+   ========================================================= */
+
+.activities-status-views {
+    margin-top: 0;
+    margin-bottom: 22px;
+}
+
+.activities-status-views .assignment-view-card {
+    gap: 12px;
+    padding: 17px;
+    font-family: inherit;
+}
+
+.activities-status-views .assignment-view-icon {
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    font-size: 19px;
+}
+
+.activities-status-views .assignment-view-content {
+    gap: 5px;
+}
+
+.activities-status-views .assignment-view-content strong {
+    font-size: 14px;
+}
+
+.activities-status-views .assignment-view-content small {
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   BUSCADOR
+   ========================================================= */
+
+.activities-page .activities-list-toolbar {
+    padding: 14px 18px;
+}
+
+.activities-page .activities-search {
+    width: min(360px, 100%);
+}
+
+
+/* =========================================================
+   DETALLE DE ACTIVIDAD
+   Integración visual con Gestión Documental
+   ========================================================= */
+
+.activities-detail-page {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.activities-detail-page .page-header {
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-direction: column;
+    margin-bottom: 24px;
+    text-align: left;
+}
+
+.activities-detail-page .page-header h1 {
+    font-size: 28px;
+    line-height: 1.3;
+}
+
+.activities-detail-page .page-header p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.activities-detail-page .activities-detail-status {
+    margin-bottom: 20px;
+    padding: 17px 20px;
+}
+
+.activities-detail-page .activities-detail-card {
+    width: 100%;
+    min-width: 0;
+    border-radius: 12px;
+}
+
+.activities-detail-page .activities-detail-header {
+    padding: 22px 25px;
+}
+
+.activities-detail-page .activities-detail-header h2 {
+    font-size: 16px;
+}
+
+.activities-detail-page .activities-detail-header p {
+    font-size: 13px;
+}
+
+.activities-detail-page .activities-detail-fields {
+    padding: 23px 25px;
+    gap: 22px;
+}
+
+.activities-detail-page .activities-detail-fields span {
+    font-size: 12px;
+}
+
+.activities-detail-page .activities-detail-fields strong {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.activities-detail-page .activities-detail-block {
+    padding: 22px 25px;
+}
+
+.activities-detail-page .activities-detail-block h3 {
+    margin-bottom: 13px;
+    font-size: 14px;
+}
+
+.activities-detail-page .activities-detail-block p,
+.activities-detail-page .activities-detail-list {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.activities-detail-page .activities-detail-description {
+    overflow-wrap: anywhere;
+}
+
+.activities-detail-page .table-responsive {
+    width: 100%;
+    margin: 0;
+}
+
+.activities-detail-page .activities-evidence-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+.activities-detail-page .activities-evidence-item {
+    min-width: 0;
+}
+
+.activities-detail-page .activities-loading {
+    padding: 35px;
+}
+
+@media (max-width: 768px) {
+    .activities-detail-page {
+        padding: 20px 16px;
+    }
+
+    .activities-detail-page .activities-detail-header,
+    .activities-detail-page .activities-detail-fields,
+    .activities-detail-page .activities-detail-block {
+        padding: 17px;
+    }
+
+    .activities-detail-page .activities-detail-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .activities-detail-page .activities-detail-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .activities-detail-page .page-header .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .activities-detail-page .activities-evidence-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Motivo de observación en el detalle del técnico */
+
+.activities-detail-observation {
+    margin: 20px 25px 0;
+    padding: 18px 20px;
+    border-color: #fdba74;
+    border-radius: 10px;
+    background: #fff7ed;
+}
+
+.activities-detail-observation .activities-observation-icon {
+    flex-shrink: 0;
+    font-size: 22px;
+}
+
+.activities-detail-observation strong {
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.activities-detail-observation p {
+    color: #7c2d12;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+    .activities-detail-observation {
+        margin: 15px 16px 0;
+        padding: 15px;
+    }
+}
+
+
+/* Encabezado del detalle: botón superior al título */
+
+.activities-detail-page .activities-detail-page-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    width: 100%;
+    text-align: left;
+}
+
+.activities-detail-page .activities-detail-page-header > div {
+    width: 100%;
+    text-align: left;
+}
+
+.activities-detail-page .activities-detail-page-header .title-row {
+    display: block;
+    width: 100%;
+    text-align: left;
+}
+
+.activities-detail-page-header .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 16px;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.activities-detail-page-header .back-link:hover {
+    color: #2563eb;
+}
+
+.activities-detail-page-header .title-row {
+    display: flex;
+    align-items: flex-start;
+}
+
+.activities-detail-page-header h1 {
+    margin-bottom: 6px;
+}
+
+
+/* =========================================================
+   RESUMEN ADMINISTRATIVO DE ACTIVIDADES
+========================================================= */
+
+.activities-page .activities-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Textos cuando no existen equipos o materiales */
+.activities-detail-empty {
+    display: inline-block;
+    color: #8a92a0;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   BOTONES DE REVISIÓN
+   Identidad visual de Gestión Documental
+========================================================= */
+
+/* Aprobar y devolver: azul principal */
+.btn-activity-approve,
+.btn-activity-return {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 37px;
+    padding: 8px 14px;
+    border: 1px solid #2563eb;
+    border-radius: 7px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+.btn-activity-approve:hover,
+.btn-activity-return:hover {
+    border-color: #1d4ed8;
+    background: #1d4ed8;
+    color: #ffffff;
+}
+
+.btn-activity-approve:disabled,
+.btn-activity-return:disabled {
+    opacity: .7;
+    cursor: wait;
+}
+
+/* Observar: azul delineado */
+.btn-activity-observe {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 37px;
+    padding: 8px 14px;
+    border: 1px solid #2563eb;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background .2s ease, color .2s ease;
+}
+
+.btn-activity-observe:hover {
+    background: #eff6ff;
+    border-color: #2563eb;
+    color: #1d4ed8;
+}
+
+.btn-activity-observe:disabled {
+    opacity: .7;
+    cursor: wait;
+}
+
+/* Confirmación de aprobación */
+/* Confirmación de aprobación */
+.activities-approve-confirmation {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 15px;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    background: #eff6ff;
+}
+
+.activities-approve-confirmation-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 18px;
+}
+
+.activities-approve-confirmation strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #172033;
+    font-size: 14px;
+}
+
+.activities-approve-confirmation p {
+    margin: 0;
+    color: #596273;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+@media (max-width: 992px) {
+    .activities-page .activities-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .activities-page .activities-summary {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================================
+   RESUMEN EXCLUSIVO DE MIS REGISTROS - TÉCNICO
+========================================================= */
+
+.activities-page .activities-my-records-summary {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 992px) {
+    .activities-page .activities-my-records-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .activities-page .activities-my-records-summary {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================================
+   EVIDENCIAS EXISTENTES DURANTE LA CORRECCIÓN
+   ========================================================= */
+
+.activities-existing-list {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.activities-existing-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid #e7eaf0;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.activities-existing-information {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    color: #475569;
+    font-size: 12px;
+}
+
+.activities-existing-information i {
+    flex-shrink: 0;
+    color: #2563eb;
+}
+
+.activities-existing-information span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.activities-existing-item .btn {
+    flex-shrink: 0;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* Mantener los colores originales durante el procesamiento */
+
+.btn.btn-activity-approve:disabled,
+.btn.btn-activity-approve[aria-busy="true"],
+.btn.btn-activity-return:disabled,
+.btn.btn-activity-return[aria-busy="true"] {
+    border-color: #2563eb;
+    background-color: #2563eb;
+    color: #ffffff;
+    opacity: .7;
+    cursor: wait;
+}
+
+.btn.btn-activity-approve:disabled:hover,
+.btn.btn-activity-return:disabled:hover {
+    border-color: #2563eb;
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   NORMALIZACIÓN DE DATOS MANUALES
+========================================================= */
+
+.activities-normalization-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.activities-normalization-list {
+    display: grid;
+    gap: 15px;
+    padding: 22px 25px;
+}
+
+.activities-normalization-item {
+    padding: 17px;
+    border: 1px solid #e7eaf0;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.activities-normalization-item-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.activities-normalization-item-header strong,
+.activities-normalization-item-header span {
+    display: block;
+}
+
+.activities-normalization-item-header strong {
+    color: #374151;
+    font-size: 13px;
+}
+
+.activities-normalization-item-header div > span {
+    margin-top: 4px;
+    color: #8a92a0;
+    font-size: 11px;
+}
+
+.activities-normalization-original {
+    display: grid;
+    gap: 5px;
+    padding: 12px;
+    border-radius: 7px;
+    background: #f8fafc;
+    color: #596273;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.activities-normalization-controls {
+    display: grid;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.activities-normalization-controls .form-label {
+    margin-bottom: -4px;
+    color: #374151;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.activities-normalization-controls .form-select {
+    font-size: 12px;
+}
+
+.activities-normalization-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.activities-normalization-resolved {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 13px;
+    color: #047857;
+    font-size: 12px;
+}
+
+@media (max-width: 576px) {
+    .activities-normalization-list {
+        padding: 15px;
+    }
+
+    .activities-normalization-item {
+        padding: 13px;
+    }
+
+    .activities-normalization-item-header {
+        align-items: flex-start;
+    }
+}
+
+
+.activities-normalization-controls [hidden] {
+    display: none !important;
+}
+
+.activities-normalization-controls .form-control {
+    font-size: 12px;
+}
+
+.activities-normalization-controls .form-check-label {
+    font-size: 12px;
+    color: #596273;
+}
+
+.activities-normalization-controls .form-check-input {
+    cursor: pointer;
+}
+
+
+
+/* =========================================================
+   NORMALIZACIÓN DE DATOS - REVISIÓN ADMINISTRATIVA
+   ========================================================= */
+
+.activities-normalization {
+    margin-top: 8px;
+    font-family: inherit;
+}
+
+.activities-normalization-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 5px 9px;
+    border: 1px solid #dbeafe;
+    border-radius: 6px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease;
+}
+
+.activities-normalization-trigger:hover {
+    border-color: #93b4f8;
+    background: #dbeafe;
+}
+
+.activities-normalization-panel {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.activities-normalization-content {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 17px;
+    border: 1px solid #e7eaf0;
+    border-radius: 8px;
+    background: #fbfcfe;
+}
+
+.activities-normalization-field {
+    min-width: 0;
+    width: 100%;
+}
+
+.activities-normalization-field .form-label {
+    display: block;
+    margin-bottom: 7px;
+    color: #374151;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.activities-normalization-field .form-control,
+.activities-normalization-field .form-select {
+    width: 100%;
+    min-height: 39px;
+    border-color: #dfe4eb;
+    border-radius: 7px;
+    color: #374151;
+    font-family: inherit;
+    font-size: 12px;
+    box-shadow: none;
+}
+
+.activities-normalization-field .form-control:focus,
+.activities-normalization-field .form-select:focus {
+    border-color: #93b4f8;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.09);
+}
+
+.activities-normalization-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 9px;
+    padding-top: 3px;
+}
+
+.activities-normalization-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    min-height: 34px;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.activities-normalization-field [data-campo] {
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.activities-normalization-field .form-check-label {
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.activities-review-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+}
+
+.activities-review-actions .btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+@media (max-width: 576px) {
+    .activities-normalization-content {
+        padding: 13px;
+    }
+
+    .activities-normalization-actions {
+        gap: 7px;
+    }
+
+    .activities-normalization-actions .btn {
+        padding: 7px 9px;
+    }
+
+    .activities-review-actions {
+        width: 100%;
+    }
+
+    .activities-review-actions .btn {
+        flex: 1 1 0;
+    }
+}
+
+
+/* =========================================================
+   INDICADOR DE NORMALIZACIÓN EN BANDEJAS ADMINISTRATIVAS
+   ========================================================= */
+
+.activities-table tbody tr.requires-normalization td:first-child {
+    border-left: 3px solid #f59e0b;
+}
+
+.activities-record-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.activities-normalization-indicator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 21px;
+    width: 21px;
+    height: 21px;
+    border-radius: 6px;
+    background: #fff7ed;
+    color: #d97706;
+    cursor: help;
+}
+
+.activities-normalization-indicator svg {
+    width: 16px;
+    height: 16px;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.activities-normalization-indicator svg circle {
+    fill: currentColor;
+    stroke: none;
+}
+
+
+/* =========================================================
+   MODAL DE NORMALIZACIÓN
+========================================================= */
+
+.activities-normalization-modal .modal-dialog {
+    max-width: 720px;
+}
+
+.activities-normalization-modal .modal-body {
+    padding: 22px 24px;
+}
+
+.activities-normalization-modal .modal-title {
+    color: #172033;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.activities-normalization-modal .modal-header p {
+    margin-top: 5px;
+    font-size: 12px;
+}
+
+.activities-normalization-modal .modal-footer {
+    padding: 15px 24px;
+    border-top: 1px solid #edf0f4;
+}
+
+.activities-normalization-original-summary {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding: 15px;
+    border: 1px solid #e7eaf0;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+.activities-normalization-original-summary > strong {
+    color: #374151;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.activities-normalization-original-summary > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.activities-normalization-original-summary > div > span {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+}
+
+.activities-normalization-original-summary small {
+    color: #8a92a0;
+    font-size: 11px;
+}
+
+.activities-normalization-original-summary > div > span > strong {
+    color: #374151;
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.activities-normalization-modal .activities-normalization-content {
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.activities-detail-other {
+    margin-top: 10px;
+}
+
+.activities-detail-page .activities-detail-other p {
+    margin: 0;
+    color: #596273;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.activities-detail-page .activities-detail-other p strong {
+    color: #374151;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+@media (max-width: 576px) {
+    .activities-normalization-modal .modal-body {
+        padding: 16px;
+    }
+
+    .activities-normalization-modal .modal-footer {
+        padding: 13px 16px;
+    }
+
+    .activities-normalization-original-summary > div {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+/* =========================================================
+   REGISTRO DE ACTIVIDADES - TEMA OSCURO
+   Bandejas, detalle, historial y normalización
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. BANDEJAS: PENDIENTES Y APROBADAS
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .activities-page > .configuration-card,
+:root[data-theme="oscuro"] .activities-page .configuration-card {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .activities-list-toolbar {
+    background: #172437 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .activities-list-heading strong {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .activities-list-heading span {
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] .activities-search .form-control {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    border-color: #475569 !important;
+}
+
+:root[data-theme="oscuro"] .activities-search .form-control::placeholder {
+    color: #94a3b8 !important;
+}
+
+:root[data-theme="oscuro"] .activities-search > i {
+    color: #94a3b8 !important;
+}
+
+:root[data-theme="oscuro"] .activities-table thead th {
+    background: #172437 !important;
+    color: #cbd5e1 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .activities-table tbody td {
+    background: #1e293b !important;
+    color: #cbd5e1 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .activities-table tbody tr:hover td {
+    background: #29394f !important;
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .activities-record-name strong {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .activities-record-name span {
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] .activities-table-footer {
+    color: #aebed0 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .activities-empty-state strong {
+    color: #e2e8f0 !important;
+}
+
+:root[data-theme="oscuro"] .activities-empty-state span {
+    color: #aebed0 !important;
+}
+
+/* ---------------------------------------------------------
+   2. ESTADO SUPERIOR DEL DETALLE
+   "Pendiente de revisión · Actividad #..."
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .activities-detail-status {
+    background: #172f4b !important;
+    border-color: #31577f !important;
+    color: #e2e8f0 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-status strong {
+    color: #bfdbfe !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-status span {
+    color: #cbd5e1 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-status.observado {
+    background: #422b16 !important;
+    border-color: #854d0e !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-status.observado strong {
+    color: #fdba74 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-status.aprobado {
+    background: #123b30 !important;
+    border-color: #16634d !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-status.aprobado strong {
+    color: #86efac !important;
+}
+
+/* ---------------------------------------------------------
+   3. INFORMACIÓN GENERAL DE LA ACTIVIDAD
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .activities-detail-card {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-header {
+    background: #172437 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-header h2 {
+    color: #f8fafc !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-header p {
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-fields {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-fields span {
+    color: #94a3b8 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-fields strong {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-block {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-block h3 {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-block p,
+:root[data-theme="oscuro"] .activities-detail-list {
+    color: #cbd5e1 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-block p strong {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-empty {
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-other {
+    color: #e2e8f0 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-other p {
+    color: #cbd5e1 !important;
+}
+
+/* ---------------------------------------------------------
+   4. TABLAS DE EQUIPOS Y MATERIALES
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .activities-detail-card .admin-table {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-card .admin-table thead th {
+    background: #172437 !important;
+    color: #cbd5e1 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-card .admin-table tbody td {
+    background: #1e293b !important;
+    color: #cbd5e1 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .activities-detail-card .admin-table tbody tr:hover td {
+    background: #29394f !important;
+    color: #ffffff !important;
+}
+
+/* ---------------------------------------------------------
+   5. EVIDENCIAS FOTOGRÁFICAS
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .activities-evidence-item {
+    background: #172437 !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+:root[data-theme="oscuro"] .activities-evidence-item:hover {
+    background: #29394f !important;
+    border-color: #60a5fa !important;
+    color: #ffffff !important;
+}
+
+:root[data-theme="oscuro"] .activities-evidence-item > i {
+    color: #93c5fd !important;
+}
+
+:root[data-theme="oscuro"] .activities-evidence-item small {
+    color: #aebed0 !important;
+}
+
+/* ---------------------------------------------------------
+   6. HISTORIAL DE REVISIÓN
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .activities-history-card {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .activities-history-list {
+    background: #1e293b !important;
+}
+
+:root[data-theme="oscuro"] .activities-history-item:not(:last-child)::before {
+    background: #475569 !important;
+}
+
+:root[data-theme="oscuro"] .activities-history-marker {
+    background: #1e293b !important;
+    border-color: #60a5fa !important;
+}
+
+:root[data-theme="oscuro"] .activities-history-title strong {
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .activities-history-title span {
+    background: #334155 !important;
+    color: #cbd5e1 !important;
+}
+
+:root[data-theme="oscuro"] .activities-history-content p {
+    color: #cbd5e1 !important;
+}
+
+:root[data-theme="oscuro"] .activities-history-content p i {
+    color: #94a3b8 !important;
+}
+
+:root[data-theme="oscuro"] .activities-history-content small {
+    color: #94a3b8 !important;
+}
+
+:root[data-theme="oscuro"] .activities-history-observation {
+    background: #422b16 !important;
+    border-color: #d97706 !important;
+    color: #fed7aa !important;
+}
+
+/* ---------------------------------------------------------
+   7. NORMALIZACIÓN: CONTENIDO DEL DETALLE
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .activities-normalization-content {
+    background: #172437 !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-field {
+    color: #e2e8f0 !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-field .form-label {
+    color: #e2e8f0 !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-field .form-control,
+:root[data-theme="oscuro"] .activities-normalization-field .form-select {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    border-color: #475569 !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-field option {
+    background: #1e293b !important;
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-controls {
+    color: #cbd5e1 !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-controls .form-check-label {
+    color: #cbd5e1 !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-controls .form-check-input {
+    background-color: #0f172a;
+    border-color: #64748b;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-controls .form-check-input:checked {
+    background-color: #2563eb;
+    border-color: #60a5fa;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-original-summary {
+    background: #1e293b !important;
+    border-color: #475569 !important;
+    color: #e2e8f0 !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-original-summary strong,
+:root[data-theme="oscuro"] .activities-normalization-original-summary span,
+:root[data-theme="oscuro"] .activities-normalization-original-summary p,
+:root[data-theme="oscuro"] .activities-normalization-original-summary div {
+    color: #cbd5e1 !important;
+}
+
+/* ---------------------------------------------------------
+   8. MODAL DE NORMALIZACIÓN
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .activities-normalization-modal .modal-content,
+:root[data-theme="oscuro"] .activities-normalization-modal .modal-header,
+:root[data-theme="oscuro"] .activities-normalization-modal .modal-body,
+:root[data-theme="oscuro"] .activities-normalization-modal .modal-footer {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-modal .modal-title {
+    color: #f8fafc !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-modal .modal-header p {
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-modal .modal-body {
+    color: #cbd5e1 !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-modal .form-label {
+    color: #e2e8f0 !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-modal .form-control,
+:root[data-theme="oscuro"] .activities-normalization-modal .form-select,
+:root[data-theme="oscuro"] .activities-normalization-modal textarea {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    border-color: #475569 !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-modal .form-control::placeholder,
+:root[data-theme="oscuro"] .activities-normalization-modal textarea::placeholder {
+    color: #94a3b8 !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-modal option {
+    background: #1e293b !important;
+    color: #f1f5f9 !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-modal .btn-light {
+    background: #334155 !important;
+    color: #f1f5f9 !important;
+    border-color: #475569 !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-modal .btn-light:hover {
+    background: #475569 !important;
+    color: #ffffff !important;
+}
+
+/* ---------------------------------------------------------
+   9. INDICADOR DE DATOS PENDIENTES DE NORMALIZACIÓN
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .activities-normalization-indicator {
+    background: #422b16 !important;
+    color: #fbbf24 !important;
+    border: 1px solid #854d0e !important;
+    box-shadow: none !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-indicator svg {
+    stroke: currentColor !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-indicator svg circle {
+    fill: currentColor !important;
+}
+
+/* Botón para normalizar un dato */
+:root[data-theme="oscuro"] .activities-normalization-trigger {
+    background: #172f4b !important;
+    border-color: #31577f !important;
+    color: #93c5fd !important;
+}
+
+:root[data-theme="oscuro"] .activities-normalization-trigger:hover {
+    background: #23466b !important;
+    border-color: #60a5fa !important;
+    color: #ffffff !important;
+}
+
+/* ---------------------------------------------------------
+   10. MODALES DE APROBACIÓN Y OBSERVACIÓN
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] #modalAprobar .modal-content,
+:root[data-theme="oscuro"] #modalObservar .modal-content,
+:root[data-theme="oscuro"] #modalAprobar .modal-header,
+:root[data-theme="oscuro"] #modalObservar .modal-header,
+:root[data-theme="oscuro"] #modalAprobar .modal-body,
+:root[data-theme="oscuro"] #modalObservar .modal-body,
+:root[data-theme="oscuro"] #modalAprobar .modal-footer,
+:root[data-theme="oscuro"] #modalObservar .modal-footer {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+
+:root[data-theme="oscuro"] #modalAprobar .modal-title,
+:root[data-theme="oscuro"] #modalObservar .modal-title {
+    color: #f8fafc !important;
+}
+
+:root[data-theme="oscuro"] #modalAprobar .modal-header p,
+:root[data-theme="oscuro"] #modalObservar .modal-header p {
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] #modalObservar .form-label {
+    color: #e2e8f0 !important;
+}
+
+:root[data-theme="oscuro"] #modalObservar textarea {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    border-color: #475569 !important;
+}
+
+:root[data-theme="oscuro"] #modalObservar textarea::placeholder {
+    color: #94a3b8 !important;
+}
+
+:root[data-theme="oscuro"] #modalAprobar .activities-approve-confirmation {
+    background: #172f4b !important;
+    border-color: #31577f !important;
+}
+
+:root[data-theme="oscuro"] #modalAprobar .activities-approve-confirmation strong {
+    color: #dbeafe !important;
+}
+
+:root[data-theme="oscuro"] #modalAprobar .activities-approve-confirmation p {
+    color: #cbd5e1 !important;
+}
+
+:root[data-theme="oscuro"] #modalAprobar .activities-approve-confirmation-icon {
+    background: #1e3a5f !important;
+    color: #93c5fd !important;
+}
+
+/* Botón observar */
+:root[data-theme="oscuro"] .btn-activity-observe {
+    background: #1e3a5f !important;
+    border-color: #60a5fa !important;
+    color: #bfdbfe !important;
+}
+
+:root[data-theme="oscuro"] .btn-activity-observe:hover {
+    background: #294d76 !important;
+    color: #ffffff !important;
+}
+
+/* ---------------------------------------------------------
+   11. ESTADOS Y TEXTOS SECUNDARIOS
+   --------------------------------------------------------- */
+
+:root[data-theme="oscuro"] .activities-page .text-muted,
+:root[data-theme="oscuro"] .activities-detail-page .text-muted {
+    color: #aebed0 !important;
+}
+
+:root[data-theme="oscuro"] .activity-status-pendiente {
+    background: #172f4b !important;
+    color: #93c5fd !important;
+}
+
+:root[data-theme="oscuro"] .activity-status-observado {
+    background: #422b16 !important;
+    color: #fdba74 !important;
+}
+
+:root[data-theme="oscuro"] .activity-status-aprobado {
+    background: #123b30 !important;
+    color: #86efac !important;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 600px) {
+    .activities-page .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .activities-page .page-header .primary-button {
+        width: 100%;
+    }
+}

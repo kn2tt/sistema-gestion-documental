@@ -8,7 +8,7 @@
    1. CONFIGURACIÓN GENERAL
    ========================================================= */
 
-const API_URL = "https://sistema-gestion-documental-dtnr.onrender.com";
+const API_URL = "http://127.0.0.1:8000";
 
 // Realizar peticiones al backend enviando la cookie de sesión.
 async function apiFetch(url, opciones = {}) {
@@ -932,6 +932,8 @@ async function cargarUsuarios() {
             totalUsuarios.textContent = usuarios.length;
         }
 
+        finalizarSkeletonResumenConfiguracion("totalUsuarios");
+
         tabla.innerHTML = "";
 
         usuarios.forEach(
@@ -1346,6 +1348,10 @@ async function cargarUsuarios() {
         ordenarTablaUsuarios();
 
     } catch (error) {
+
+        tabla.innerHTML = "";
+
+        finalizarSkeletonResumenConfiguracion("totalUsuarios");
 
         console.error(
             "Error al cargar usuarios:",
@@ -1828,6 +1834,8 @@ async function cargarClientes() {
             totalClientes.textContent = clientes.length;
         }
 
+        finalizarSkeletonResumenConfiguracion("totalClientes");
+
         clientesActuales =
             clientes;
 
@@ -2060,6 +2068,10 @@ async function cargarClientes() {
         );
 
     } catch (error) {
+
+        contenedor.innerHTML = "";
+
+        finalizarSkeletonResumenConfiguracion("totalClientes");
 
         console.error(
             "Error al cargar clientes:",
@@ -6144,6 +6156,8 @@ async function cargarProyectos() {
 
     } catch (error) {
 
+        contenedor.innerHTML = "";
+
         console.error(
             "Error al cargar proyectos y sites:",
             error
@@ -8594,6 +8608,8 @@ async function cargarTiposDocumento() {
             totalTiposDocumento.textContent = tiposDocumento.length;
         }
 
+        finalizarSkeletonResumenConfiguracion("totalTiposDocumento");
+
         const lista =
             document.getElementById(
                 "listaTiposDocumento"
@@ -8737,6 +8753,10 @@ async function cargarTiposDocumento() {
         );
 
     } catch (error) {
+
+        document.getElementById("listaTiposDocumento").innerHTML = "";
+
+        finalizarSkeletonResumenConfiguracion("totalTiposDocumento");
 
         console.error(
             "Error al cargar tipos de documento:",
@@ -9451,9 +9471,47 @@ async function cargarPlantillas() {
     const contenedor = document.getElementById("listaPlantillas");
 
     contenedor.innerHTML = `
-        <div class="text-muted">
-            <i class="bi bi-arrow-repeat"></i>
-            Cargando plantillas...
+        <div class="template-loading-skeleton" aria-hidden="true">
+
+            <div class="template-loading-group">
+
+                <div class="skeleton-placeholder template-skeleton-heading"></div>
+
+                <div class="template-loading-row">
+                    <div class="skeleton-placeholder template-skeleton-icon"></div>
+
+                    <div class="template-skeleton-lines">
+                        <div class="skeleton-placeholder"></div>
+                        <div class="skeleton-placeholder"></div>
+                    </div>
+                </div>
+
+                <div class="template-loading-row">
+                    <div class="skeleton-placeholder template-skeleton-icon"></div>
+
+                    <div class="template-skeleton-lines">
+                        <div class="skeleton-placeholder"></div>
+                        <div class="skeleton-placeholder"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="template-loading-group">
+
+                <div class="skeleton-placeholder template-skeleton-heading"></div>
+
+                <div class="template-loading-row">
+                    <div class="skeleton-placeholder template-skeleton-icon"></div>
+
+                    <div class="template-skeleton-lines">
+                        <div class="skeleton-placeholder"></div>
+                        <div class="skeleton-placeholder"></div>
+                    </div>
+                </div>
+
+            </div>
+
         </div>
     `;
 
@@ -11472,6 +11530,8 @@ async function cargarAlcances() {
 
     } catch (error) {
 
+        document.getElementById("listaAlcances").innerHTML = "";
+        
         console.error(
             "Error al cargar alcances:",
             error
@@ -12526,6 +12586,8 @@ async function cargarRequisitos() {
             totalRequisitos.textContent = requisitos.length;
         }
 
+        finalizarSkeletonResumenConfiguracion("totalRequisitos");
+
         const tiposDocumento = 
             await respuestaTiposDocumento.json();
 
@@ -12966,6 +13028,8 @@ async function cargarRequisitos() {
         });
 
     } catch (error) {
+
+        finalizarSkeletonResumenConfiguracion("totalRequisitos");
 
         console.error(
             "Error al cargar requisitos fotográficos:",
@@ -13794,11 +13858,388 @@ document
         }
     });
 
+
+
+function finalizarSkeletonResumenConfiguracion(idContador) {
+    const contador = document.getElementById(idContador);
+
+    if (!contador) {
+        return;
+    }
+
+    const tarjeta = contador.closest(".admin-summary-card");
+
+    if (tarjeta) {
+        tarjeta.classList.remove("is-loading-summary");
+    }
+}
+
+
+/* =========================================================
+   SKELETONS INICIALES DE CONFIGURACIÓN
+   ========================================================= */
+
+
+function mostrarSkeletonConfiguracion(idContenedor, tipo) {
+    const contenedor = document.getElementById(idContenedor);
+
+    if (!contenedor) {
+        return;
+    }
+
+    const forma = (clase, ancho = "") => `
+        <div
+            class="skeleton-shape ${clase}"
+            ${ancho ? `style="width:${ancho}"` : ""}
+        ></div>
+    `;
+
+    /*
+     * USUARIOS
+     * Reproduce las seis columnas de la tabla real.
+     */
+    const skeletonUsuario = `
+        <tr class="config-skeleton-table-row" aria-hidden="true">
+            <td>
+                <div class="config-user-skeleton">
+                    ${forma("config-user-avatar")}
+                    <div class="config-user-lines">
+                        ${forma("config-user-name")}
+                        ${forma("config-user-id")}
+                    </div>
+                </div>
+            </td>
+
+            <td>${forma("config-table-line config-table-email")}</td>
+
+            <td>${forma("config-table-line config-table-role")}</td>
+
+            <td>${forma("config-table-status")}</td>
+
+            <td>${forma("config-table-line config-table-access")}</td>
+
+            <td>
+                <div class="config-table-actions">
+                    ${forma("config-table-action")}
+                    ${forma("config-table-action")}
+                </div>
+            </td>
+        </tr>
+    `;
+
+    /*
+     * CLIENTES
+     * Reproduce entity-card: icono, información y menú.
+     */
+    const skeletonCliente = `
+        <div class="entity-card config-client-skeleton" aria-hidden="true">
+
+            ${forma("skeleton-icon-square")}
+
+            <div class="entity-card-content">
+                ${forma("skeleton-text-title")}
+                ${forma("skeleton-text")}
+                ${forma("skeleton-text-short")}
+            </div>
+
+            ${forma("skeleton-action")}
+
+        </div>
+    `;
+
+    /*
+     * TIPOS DE DOCUMENTO
+     * Reproduce config-list-item: una fila, no una tarjeta.
+     */
+    const skeletonTipoDocumento = `
+        <div class="config-list-item config-type-skeleton" aria-hidden="true">
+
+            ${forma("config-type-icon")}
+
+            <div class="config-list-info">
+                ${forma("config-type-title")}
+                ${forma("config-type-description")}
+            </div>
+
+            ${forma("config-type-status")}
+
+            <div class="config-type-actions">
+                ${forma("config-type-action")}
+                ${forma("config-type-action")}
+            </div>
+
+        </div>
+    `;
+
+    /*
+     * PROYECTOS Y SITES
+     * Reproduce la jerarquía cliente > proyecto > site.
+     */
+    const skeletonProyecto = `
+        <article class="client-project-card config-project-skeleton" aria-hidden="true">
+
+            <div class="client-project-header">
+
+                <div class="client-project-main">
+                    ${forma("skeleton-client-icon")}
+
+                    <div class="skeleton-project-info">
+                        ${forma("skeleton-text-title")}
+                        ${forma("skeleton-text")}
+                    </div>
+                </div>
+
+                <div class="client-project-actions">
+                    ${forma("skeleton-action-button")}
+                    ${forma("skeleton-action")}
+                </div>
+
+            </div>
+
+            <div class="client-project-body config-project-skeleton-body">
+
+                <div class="project-item">
+
+                    <div class="project-item-header">
+
+                        <div class="project-item-main">
+                            ${forma("skeleton-project-icon")}
+
+                            <div class="skeleton-project-info">
+                                ${forma("skeleton-text-title")}
+                                ${forma("skeleton-text")}
+                            </div>
+                        </div>
+
+                        <div class="project-item-actions">
+                            ${forma("skeleton-status")}
+                            ${forma("skeleton-action")}
+                        </div>
+
+                    </div>
+
+                    <div class="config-site-skeleton">
+
+                        <div class="site-header">
+
+                            <div class="site-main-info">
+                                ${forma("skeleton-site-icon")}
+
+                                <div class="skeleton-project-info">
+                                    ${forma("skeleton-text-title")}
+                                    ${forma("skeleton-text")}
+                                </div>
+                            </div>
+
+                            <div class="site-actions">
+                                ${forma("skeleton-action")}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </article>
+    `;
+
+    /*
+     * ALCANCES
+     * Reproduce installation-card: icono, tres líneas y menú.
+     */
+    const skeletonAlcance = `
+        <div class="installation-card config-installation-skeleton" aria-hidden="true">
+
+            ${forma("config-installation-icon")}
+
+            <div class="config-installation-content">
+                ${forma("config-installation-title")}
+                ${forma("config-installation-description")}
+                ${forma("config-installation-status")}
+            </div>
+
+            ${forma("skeleton-action")}
+
+        </div>
+    `;
+
+    /*
+     * REQUISITOS FOTOGRÁFICOS
+     * Reproduce alcance > requisito, no tarjetas independientes.
+     */
+    const skeletonRequisitos = `
+        <article class="client-project-card config-requirement-skeleton" aria-hidden="true">
+
+            <div class="client-project-header">
+
+                <div class="client-project-main">
+                    ${forma("skeleton-client-icon")}
+
+                    <div class="skeleton-project-info">
+                        ${forma("skeleton-text-title")}
+                        ${forma("skeleton-text")}
+                    </div>
+                </div>
+
+                <div class="client-project-actions">
+                    ${forma("skeleton-action-button")}
+                    ${forma("skeleton-action")}
+                </div>
+
+            </div>
+
+            <div class="client-project-body config-requirement-body">
+
+                <div class="project-item">
+                    <div class="project-item-header">
+
+                        <div class="project-item-main">
+                            ${forma("skeleton-project-icon")}
+
+                            <div class="config-requirement-lines">
+                                ${forma("config-requirement-title")}
+                                ${forma("config-requirement-description")}
+                                <div class="config-requirement-tags">
+                                    ${forma("config-requirement-tag")}
+                                    ${forma("config-requirement-tag")}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-item-actions">
+                            ${forma("config-requirement-badge")}
+                            ${forma("config-requirement-badge")}
+                            ${forma("config-requirement-action")}
+                            ${forma("config-requirement-action")}
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-item-header">
+
+                        <div class="project-item-main">
+                            ${forma("skeleton-project-icon")}
+
+                            <div class="config-requirement-lines">
+                                ${forma("config-requirement-title")}
+                                ${forma("config-requirement-description")}
+                                <div class="config-requirement-tags">
+                                    ${forma("config-requirement-tag")}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-item-actions">
+                            ${forma("config-requirement-badge")}
+                            ${forma("config-requirement-badge")}
+                            ${forma("config-requirement-action")}
+                            ${forma("config-requirement-action")}
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </article>
+    `;
+
+    switch (tipo) {
+
+        case "tabla":
+            contenedor.innerHTML = Array.from(
+                { length: 5 },
+                () => skeletonUsuario
+            ).join("");
+            break;
+
+        case "tarjetas":
+            contenedor.innerHTML = Array.from(
+                { length: 6 },
+                () => skeletonCliente
+            ).join("");
+            break;
+
+        case "arbol":
+            contenedor.innerHTML = Array.from(
+                { length: 3 },
+                () => skeletonProyecto
+            ).join("");
+            break;
+
+        case "lista":
+            contenedor.innerHTML = Array.from(
+                { length: 4 },
+                () => skeletonTipoDocumento
+            ).join("");
+            break;
+
+        case "alcances":
+            contenedor.innerHTML = Array.from(
+                { length: 4 },
+                () => skeletonAlcance
+            ).join("");
+            break;
+
+        case "requisitos":
+            contenedor.classList.remove("requirement-list");
+            contenedor.classList.add("client-project-list");
+
+            contenedor.innerHTML = Array.from(
+                { length: 3 },
+                () => skeletonRequisitos
+            ).join("");
+            break;
+
+        default:
+            contenedor.innerHTML = "";
+    }
+}
+
 /* =========================================================
    20. INICIALIZACIÓN
    ========================================================= */
 
 configurarOrdenamientoUsuarios();
+
+/* MOSTRAR SKELETONS ANTES DE CONSULTAR LA API */
+
+mostrarSkeletonConfiguracion(
+    "usuariosTablaBody",
+    "tabla"
+);
+
+mostrarSkeletonConfiguracion(
+    "clientesGrid",
+    "tarjetas"
+);
+
+mostrarSkeletonConfiguracion(
+    "clientProjectList",
+    "arbol"
+);
+
+mostrarSkeletonConfiguracion(
+    "listaTiposDocumento",
+    "lista"
+);
+
+mostrarSkeletonConfiguracion(
+    "listaAlcances",
+    "alcances"
+);
+
+mostrarSkeletonConfiguracion(
+    "listaRequisitos",
+    "requisitos"
+);
+
+/* CARGAR INFORMACIÓN */
 
 cargarUsuarios();
 cargarClientes();

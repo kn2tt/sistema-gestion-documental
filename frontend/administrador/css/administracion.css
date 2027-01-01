@@ -2996,3 +2996,602 @@
 #panel-usuarios .user-sort-button i.bi-arrow-down {
     color: #2563eb;
 }
+
+/* =========================================
+   SKELETON DE PLANTILLAS
+   ========================================= */
+
+.template-loading-skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.template-loading-group {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding: 17px;
+    border: 1px solid #e8ebf1;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.template-skeleton-heading {
+    width: 35%;
+    height: 13px;
+    border-radius: 4px;
+    margin-bottom: 3px;
+}
+
+.template-loading-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+}
+
+.template-skeleton-icon {
+    width: 35px;
+    height: 35px;
+    flex: 0 0 35px;
+    border-radius: 8px;
+}
+
+.template-skeleton-lines {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.template-skeleton-lines .skeleton-placeholder {
+    width: 65%;
+    height: 11px;
+    border-radius: 4px;
+}
+
+.template-skeleton-lines .skeleton-placeholder:last-child {
+    width: 40%;
+    height: 9px;
+}
+
+/* =====================================================
+   SKELETONS DE LOS MÓDULOS DE CONFIGURACIÓN
+   ===================================================== */
+
+
+/* =========================================================
+   SKELETONS DE CONFIGURACIÓN
+   Cada estructura reproduce su componente real.
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   USUARIOS: FILAS DE TABLA
+   --------------------------------------------------------- */
+
+.config-skeleton-table-row td {
+    padding-top: 14px;
+    padding-bottom: 14px;
+    vertical-align: middle;
+}
+
+.config-user-skeleton {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 190px;
+}
+
+.config-user-avatar {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    border-radius: 50%;
+}
+
+.config-user-lines {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.config-user-name {
+    width: 125px;
+    max-width: 90%;
+    height: 11px;
+}
+
+.config-user-id {
+    width: 55px;
+    height: 9px;
+}
+
+.config-table-line {
+    height: 11px;
+}
+
+.config-table-email {
+    width: 135px;
+    max-width: 90%;
+}
+
+.config-table-role {
+    width: 85px;
+}
+
+.config-table-access {
+    width: 95px;
+}
+
+.config-table-status {
+    width: 65px;
+    height: 23px;
+    border-radius: 20px;
+}
+
+.config-table-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.config-table-action {
+    width: 29px;
+    height: 29px;
+    border-radius: 7px;
+}
+
+/* ---------------------------------------------------------
+   CLIENTES: ENTITY CARD
+   --------------------------------------------------------- */
+
+#panel-clientes .config-client-skeleton {
+    min-height: 76px;
+}
+
+#panel-clientes .config-client-skeleton .skeleton-icon-square {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border-radius: 9px;
+}
+
+#panel-clientes .config-client-skeleton .entity-card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+}
+
+#panel-clientes .config-client-skeleton .skeleton-text-title {
+    width: 65%;
+    height: 13px;
+}
+
+#panel-clientes .config-client-skeleton .skeleton-text {
+    width: 75%;
+    height: 10px;
+}
+
+#panel-clientes .config-client-skeleton .skeleton-text-short {
+    width: 38%;
+    height: 9px;
+}
+
+#panel-clientes .config-client-skeleton .skeleton-action {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+}
+
+/* ---------------------------------------------------------
+   TIPOS DE DOCUMENTO: CONFIG LIST ITEM
+   --------------------------------------------------------- */
+
+#panel-documentos .config-type-skeleton {
+    min-height: 70px;
+    padding: 13px 15px;
+    border-bottom: 1px solid #eef0f3;
+}
+
+#panel-documentos .config-type-icon {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    border-radius: 8px;
+}
+
+#panel-documentos .config-type-skeleton .config-list-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+#panel-documentos .config-type-title {
+    width: 155px;
+    max-width: 75%;
+    height: 12px;
+}
+
+#panel-documentos .config-type-description {
+    width: 210px;
+    max-width: 90%;
+    height: 10px;
+}
+
+#panel-documentos .config-type-status {
+    width: 65px;
+    height: 23px;
+    flex: 0 0 65px;
+    border-radius: 20px;
+}
+
+#panel-documentos .config-type-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+#panel-documentos .config-type-action {
+    width: 29px;
+    height: 29px;
+    border-radius: 7px;
+}
+
+/* ---------------------------------------------------------
+   PROYECTOS Y SITES: ESTRUCTURA ANIDADA
+   --------------------------------------------------------- */
+
+#panel-proyectos .config-project-skeleton {
+    overflow: hidden;
+}
+
+#panel-proyectos .config-project-skeleton .client-project-header {
+    min-height: 72px;
+}
+
+#panel-proyectos .config-project-skeleton .skeleton-client-icon {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    border-radius: 9px;
+}
+
+#panel-proyectos .config-project-skeleton .skeleton-project-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+#panel-proyectos .config-project-skeleton .skeleton-text-title {
+    width: 145px;
+    max-width: 100%;
+    height: 13px;
+}
+
+#panel-proyectos .config-project-skeleton .skeleton-text {
+    width: 105px;
+    max-width: 85%;
+    height: 10px;
+}
+
+#panel-proyectos .config-project-skeleton .skeleton-action-button {
+    width: 78px;
+    height: 29px;
+    border-radius: 6px;
+}
+
+#panel-proyectos .config-project-skeleton .skeleton-action {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+}
+
+#panel-proyectos .config-project-skeleton-body {
+    display: block !important;
+    padding: 0 15px 15px;
+}
+
+#panel-proyectos .config-project-skeleton .project-item {
+    margin-top: 12px;
+}
+
+#panel-proyectos .config-project-skeleton .project-item-header {
+    min-height: 62px;
+}
+
+#panel-proyectos .config-project-skeleton .skeleton-project-icon {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    border-radius: 8px;
+}
+
+#panel-proyectos .config-project-skeleton .project-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#panel-proyectos .config-project-skeleton .skeleton-status {
+    width: 45px;
+    height: 12px;
+    border-radius: 5px;
+}
+
+#panel-proyectos .config-site-skeleton {
+    margin: 0 12px 12px;
+    border: 1px solid #e7eaf0;
+    border-radius: 9px;
+    background: #ffffff;
+}
+
+#panel-proyectos .config-site-skeleton .site-header {
+    min-height: 60px;
+}
+
+#panel-proyectos .config-site-skeleton .skeleton-site-icon {
+    width: 35px;
+    height: 35px;
+    flex: 0 0 35px;
+    border-radius: 8px;
+}
+
+#panel-proyectos .config-site-skeleton .skeleton-action {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+}
+
+/* ---------------------------------------------------------
+   ALCANCES: INSTALLATION CARD
+   --------------------------------------------------------- */
+
+#panel-alcances .config-installation-skeleton {
+    min-height: 88px;
+}
+
+#panel-alcances .config-installation-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    border-radius: 9px;
+}
+
+#panel-alcances .config-installation-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+#panel-alcances .config-installation-title {
+    width: 65%;
+    height: 13px;
+}
+
+#panel-alcances .config-installation-description {
+    width: 90%;
+    height: 10px;
+}
+
+#panel-alcances .config-installation-status {
+    width: 42%;
+    height: 9px;
+}
+
+/* ---------------------------------------------------------
+   REQUISITOS: ALCANCE > REQUISITOS ANIDADOS
+   --------------------------------------------------------- */
+
+#panel-requisitos .config-requirement-skeleton {
+    overflow: hidden;
+}
+
+#panel-requisitos .config-requirement-skeleton .client-project-header {
+    min-height: 72px;
+}
+
+#panel-requisitos .config-requirement-skeleton .skeleton-client-icon {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    border-radius: 9px;
+}
+
+#panel-requisitos .config-requirement-skeleton .skeleton-project-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+#panel-requisitos .config-requirement-skeleton .skeleton-text-title {
+    width: 145px;
+    max-width: 100%;
+    height: 13px;
+}
+
+#panel-requisitos .config-requirement-skeleton .skeleton-text {
+    width: 105px;
+    height: 10px;
+}
+
+#panel-requisitos .config-requirement-skeleton .skeleton-action-button {
+    width: 78px;
+    height: 29px;
+    border-radius: 6px;
+}
+
+#panel-requisitos .config-requirement-skeleton .skeleton-action {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+}
+
+#panel-requisitos .config-requirement-body {
+    display: block !important;
+    padding: 0 15px 15px;
+}
+
+#panel-requisitos .config-requirement-body .project-item {
+    margin-top: 12px;
+}
+
+#panel-requisitos .config-requirement-body .project-item-header {
+    align-items: center;
+    min-height: 85px;
+}
+
+#panel-requisitos .config-requirement-body .skeleton-project-icon {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    border-radius: 8px;
+}
+
+#panel-requisitos .config-requirement-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+#panel-requisitos .config-requirement-title {
+    width: 145px;
+    max-width: 90%;
+    height: 12px;
+}
+
+#panel-requisitos .config-requirement-description {
+    width: 190px;
+    max-width: 90%;
+    height: 10px;
+}
+
+#panel-requisitos .config-requirement-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+#panel-requisitos .config-requirement-tag {
+    width: 65px;
+    height: 19px;
+    border-radius: 5px;
+}
+
+#panel-requisitos .config-requirement-body .project-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+#panel-requisitos .config-requirement-badge {
+    width: 65px;
+    height: 21px;
+    border-radius: 20px;
+}
+
+#panel-requisitos .config-requirement-action {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+}
+
+/* ---------------------------------------------------------
+   RESPONSIVE
+   --------------------------------------------------------- */
+
+@media (max-width: 900px) {
+    #panel-clientes .entity-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    #panel-clientes .entity-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #panel-proyectos .config-project-skeleton .client-project-header,
+    #panel-requisitos .config-requirement-skeleton .client-project-header {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    #panel-proyectos .config-project-skeleton .client-project-actions,
+    #panel-requisitos .config-requirement-skeleton .client-project-actions {
+        margin-left: 54px;
+    }
+
+    #panel-proyectos .config-project-skeleton-body,
+    #panel-requisitos .config-requirement-body {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    #panel-requisitos .config-requirement-body .project-item-header {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    #panel-requisitos .config-requirement-body .project-item-actions {
+        margin-left: 47px;
+    }
+}
+
+@media (max-width: 600px) {
+    #panel-proyectos .config-site-skeleton {
+        margin-right: 6px;
+        margin-left: 6px;
+    }
+
+    #panel-proyectos .config-project-skeleton .project-item-header {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    #panel-proyectos .config-project-skeleton .project-item-actions {
+        margin-left: 47px;
+    }
+}
+
+
+/* =========================================================
+   SKELETONS DE LOS CONTADORES DE CONFIGURACIÓN
+   ========================================================= */
+
+.admin-summary-card.is-loading-summary strong {
+    display: block;
+    width: 43px;
+    height: 25px;
+    border-radius: 5px;
+    color: transparent !important;
+
+    background-color: var(--skeleton-base) !important;
+    background-image: linear-gradient(
+        100deg,
+        var(--skeleton-base) 25%,
+        var(--skeleton-highlight) 45%,
+        var(--skeleton-base) 65%
+    ) !important;
+
+    background-size: 200% 100% !important;
+    animation: skeleton-shimmer var(--skeleton-duration) ease-in-out infinite !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-summary-card.is-loading-summary strong {
+        animation: none !important;
+    }
+}
