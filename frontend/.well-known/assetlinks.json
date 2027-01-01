@@ -1,14 +1,15 @@
 [
-    {
-        "relation": [
-            "delegate_permission/common.handle_all_urls"
-        ],
-        "target": {
-            "namespace": "android_app",
-            "package_name": "com.example.app_evidencias",
-            "sha256_cert_fingerprints": [
-                "12:F9:B5:23:D3:DF:DD:3F:82:9C:95:56:DB:9A:1D:91:FB:51:29:7F:27:FB:F7:9A:E8:2F:7A:06:4B:06:3E:E0"
-            ]
-        }
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.example.app_evidencias",
+      "sha256_cert_fingerprints": [
+        "12:F9:B5:23:D3:DF:DD:3F:82:9C:95:56:DB:9A:1D:91:FB:51:29:7F:27:FB:F7:9A:E8:2F:7A:06:4B:06:3E:E0",
+        "E7:E9:2C:67:E1:2D:DF:3E:6A:75:75:E4:42:AD:85:39:3A:98:6D:B7:BB:11:B3:A5:94:A6:2F:19:11:E6:D5:FD"
+      ]
     }
+  }
 ]
