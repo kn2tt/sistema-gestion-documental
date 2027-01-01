@@ -1553,6 +1553,32 @@ async function cargarAsignacion() {
 }
 
 
+/* =====================================================
+   SIDEBAR
+   ===================================================== */
+
+const sidebar = document.getElementById("sidebar");
+const mobileMenuButton = document.getElementById("mobileMenuButton");
+const sidebarOverlay = document.getElementById("sidebarOverlay");
+
+function openSidebar() {
+    sidebar?.classList.add("show");
+    sidebarOverlay?.classList.add("show");
+}
+
+function closeSidebar() {
+    sidebar?.classList.remove("show");
+    sidebarOverlay?.classList.remove("show");
+}
+
+mobileMenuButton?.addEventListener("click", openSidebar);
+sidebarOverlay?.addEventListener("click", closeSidebar);
+
+document.querySelectorAll(".sidebar .nav-item").forEach(item => {
+    item.addEventListener("click", closeSidebar);
+});
+
+
 /* =========================================
    INICIALIZACIÓN
    ========================================= */
