@@ -8,7 +8,7 @@
    1. CONFIGURACIÓN GENERAL
    ========================================================= */
 
-const SITES_API_URL = "http://127.0.0.1:8000";
+const SITES_API_URL = "https://sistema-gestion-documental-dtnr.onrender.com";
 
 const SITES_ENDPOINT =
     `${SITES_API_URL}/actividades/sites/`;

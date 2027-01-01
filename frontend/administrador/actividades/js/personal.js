@@ -8,7 +8,7 @@
    1. CONFIGURACIÓN GENERAL
    ========================================================= */
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://sistema-gestion-documental-dtnr.onrender.com";
 const PERSONAL_ENDPOINT = `${API_URL}/actividades/personal/`;
 
 

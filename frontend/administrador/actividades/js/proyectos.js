@@ -8,7 +8,7 @@
    1. CONFIGURACIÓN GENERAL
    ========================================================= */
 
-const PROYECTOS_API_URL = "http://127.0.0.1:8000";
+const PROYECTOS_API_URL = "https://sistema-gestion-documental-dtnr.onrender.com";
 
 const PROYECTOS_ENDPOINT =
     `${PROYECTOS_API_URL}/actividades/proyectos/`;

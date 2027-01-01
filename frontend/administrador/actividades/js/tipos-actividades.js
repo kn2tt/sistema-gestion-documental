@@ -8,7 +8,7 @@
    1. CONFIGURACIÓN GENERAL
    ========================================================= */
 
-const TIPOS_ACTIVIDADES_API_URL = "http://127.0.0.1:8000";
+const TIPOS_ACTIVIDADES_API_URL = "https://sistema-gestion-documental-dtnr.onrender.com";
 
 const TIPOS_ACTIVIDADES_ENDPOINT =
     `${TIPOS_ACTIVIDADES_API_URL}/actividades/tipos/`;

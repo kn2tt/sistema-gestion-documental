@@ -1,7 +1,7 @@
 (function () {
     "use strict";
 
-    const API_URL = "http://127.0.0.1:8000";
+    const API_URL = "https://sistema-gestion-documental-dtnr.onrender.com";
     const BASE = `${API_URL}/actividades`;
 
     const params = new URLSearchParams(window.location.search);

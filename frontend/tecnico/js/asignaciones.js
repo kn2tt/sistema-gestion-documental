@@ -2,7 +2,7 @@
    CONFIGURACIÓN
    ========================================= */
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://sistema-gestion-documental-dtnr.onrender.com";
 
 const ASIGNACIONES_POR_PAGINA = 10;
 

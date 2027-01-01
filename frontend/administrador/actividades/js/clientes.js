@@ -8,7 +8,7 @@
    1. CONFIGURACIÓN GENERAL
    ========================================================= */
 
-const CLIENTES_API_URL = "http://127.0.0.1:8000";
+const CLIENTES_API_URL = "https://sistema-gestion-documental-dtnr.onrender.com";
 const CLIENTES_ENDPOINT = `${CLIENTES_API_URL}/actividades/clientes/`;
 
 

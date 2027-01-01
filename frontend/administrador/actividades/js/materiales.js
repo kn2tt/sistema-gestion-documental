@@ -3,7 +3,7 @@
    CONFIGURACIÓN - MATERIALES
    ========================================================= */
 
-const MATERIALES_API_URL = "http://127.0.0.1:8000";
+const MATERIALES_API_URL = "https://sistema-gestion-documental-dtnr.onrender.com";
 
 const MATERIALES_ENDPOINT =
     `${MATERIALES_API_URL}/actividades/materiales/`;
